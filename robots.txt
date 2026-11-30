@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/photography/temp-
+
+Sitemap: https://brigmedia.in/sitemap.xml

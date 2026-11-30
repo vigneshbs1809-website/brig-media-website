@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Lost in the Frame | Brig Media</title>
+  <meta name="description" content="Even great stories take a wrong turn sometimes. Return to Brig Media.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=2">
+  <style>
+    @font-face {
+      font-family: "General Sans";
+      src: url("/General-Sans-500-1.woff2") format("woff2"),
+           url("/General-Sans-500-2.woff") format("woff");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-steel: #19252E;
+      --copper: #DEA47A;
+      --copper-light: #E8B994;
+      --ivory: #F6F0EA;
+      --silver: #C6CED3;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: var(--bg-steel);
+      color: var(--ivory);
+      font-family: "General Sans", Arial, sans-serif;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-404 {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      background-color: var(--bg-steel);
+    }
+
+    /* Upper Content Region */
+    .err-header {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(22px, 4.2vh, 48px) clamp(16px, 4vw, 32px) clamp(8px, 1.5vh, 18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--copper);
+      margin-bottom: clamp(8px, 1.4vh, 16px);
+    }
+
+    .brand-lockup:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 6px;
+      border-radius: 6px;
+    }
+
+    .brand-wordmark {
+      font-size: clamp(24px, 2.2vw, 34px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--copper);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.9;
+    }
+
+    .err-code {
+      margin: 0;
+      font-size: clamp(72px, 10vw, 160px);
+      font-weight: 500;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      color: var(--copper);
+    }
+
+    .err-title {
+      margin: clamp(8px, 1.4vh, 16px) 0 0;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--ivory);
+    }
+
+    .err-desc {
+      margin: clamp(8px, 1.2vh, 14px) auto 0;
+      max-width: 44ch;
+      font-size: clamp(14px, 1.2vw, 17px);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--ivory);
+      opacity: 0.92;
+    }
+
+    .err-actions {
+      margin-top: clamp(16px, 2.4vh, 26px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background-color: var(--copper);
+      color: var(--bg-steel);
+      font-size: clamp(14px, 1.05vw, 16px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      transition: background-color 240ms ease, transform 240ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--copper-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 4px;
+    }
+
+    .link-secondary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 2px;
+      color: var(--ivory);
+      font-size: clamp(14px, 1.05vw, 16px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+    }
+
+    .link-secondary > span {
+      position: relative;
+      display: inline-block;
+    }
+
+    .link-secondary > span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 1.5px;
+      background-color: var(--copper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .link-secondary:hover > span::after,
+    .link-secondary:focus-visible > span::after {
+      transform: scaleX(1);
+    }
+
+    .link-secondary:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .err-meta {
+      margin-top: clamp(10px, 1.5vh, 18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .err-caption {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      color: var(--silver);
+      opacity: 0.9;
+    }
+
+    .err-copy {
+      margin: 0;
+      font-size: 11.5px;
+      letter-spacing: 0;
+      color: var(--silver);
+      opacity: 0.78;
+    }
+
+    /* Lower Bridge Video Region */
+    .bridge-stage {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
+      mix-blend-mode: screen;
+    }
+
+    .bridge-video,
+    .bridge-fallback {
+      width: 100%;
+      height: calc(100% + 12vh);
+      height: calc(100% + 12svh);
+      display: block;
+      filter: grayscale(1) invert(1) contrast(1.24) brightness(0.74) sepia(0.08) hue-rotate(165deg);
+      object-fit: cover;
+      object-position: 50% 58%;
+      margin-top: -12vh;
+      margin-top: -12svh;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .bridge-fallback {
+      display: none;
+    }
+
+    .bridge-stage.is-fallback .bridge-video {
+      display: none;
+    }
+
+    .bridge-stage.is-fallback .bridge-fallback {
+      display: block;
+    }
+
+    /* Smooth Cart-Synchronized Entrance Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-d1 {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .page-404.is-revealed .reveal-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .page-404.is-revealed .reveal-d2 { transition-delay: 0ms; }
+    .page-404.is-revealed .reveal-d3 { transition-delay: 110ms; }
+    .page-404.is-revealed .reveal-d4 { transition-delay: 220ms; }
+    .page-404.is-revealed .reveal-d5 { transition-delay: 320ms; }
+
+    /* Tablet (< 900px) */
+    @media screen and (max-width: 899px) {
+      .err-header {
+        padding-top: clamp(20px, 3.5vh, 36px);
+      }
+      .bridge-video,
+      .bridge-fallback {
+        height: calc(100% + 8vh);
+        height: calc(100% + 8svh);
+        margin-top: -8vh;
+        margin-top: -8svh;
+        object-position: 50% 52%;
+      }
+    }
+
+    /* Mobile (< 600px) */
+    @media screen and (max-width: 599px) {
+      .err-header {
+        padding: 20px 16px 8px;
+      }
+      .err-code {
+        font-size: clamp(72px, 19vw, 96px);
+      }
+      .err-title {
+        font-size: clamp(28px, 7.5vw, 34px);
+      }
+      .err-actions {
+        gap: 8px 18px;
+      }
+      .bridge-video,
+      .bridge-fallback {
+        height: calc(100% + 5vh);
+        height: calc(100% + 5svh);
+        margin-top: -5vh;
+        margin-top: -5svh;
+        object-position: 50% 48%;
+      }
+    }
+
+    /* Very short screens or high text zoom: prioritize content access */
+    @media screen and (max-height: 620px) {
+      .page-404 {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow-y: auto;
+      }
+      .bridge-stage {
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .btn-primary,
+      .link-secondary > span::after {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-404">
+    <header class="err-header">
+      <a href="/index.html" class="brand-lockup reveal-item reveal-d1" aria-label="Brig Media Homepage">
+        <span class="brand-wordmark">Brig.</span>
+        <span class="brand-sub">BRIG MEDIA</span>
+      </a>
+
+      <h1 class="err-code reveal-item reveal-d2">404</h1>
+      <h2 class="err-title reveal-item reveal-d3">Lost in the Frame.</h2>
+      <p class="err-desc reveal-item reveal-d4">Even great stories take a wrong turn sometimes. Let's get you back in focus.</p>
+
+      <div class="err-actions reveal-item reveal-d5">
+        <a href="/index.html" class="btn-primary">Back to Homepage ↗</a>
+        <a href="/index.html#Choose" class="link-secondary"><span>Explore Our Work</span></a>
+      </div>
+
+      <div class="err-meta reveal-item reveal-d5">
+        <p class="err-caption">Wrong URL. Right creativity.</p>
+        <p class="err-copy">&copy; <span id="copyright-year">2026</span> Brig Media. All rights reserved.</p>
+      </div>
+    </header>
+
+    <div id="bridge-stage" class="bridge-stage">
+      <video
+        id="bridge-video"
+        class="bridge-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        aria-hidden="true"
+        tabindex="-1"
+        poster="/assets/404-bridge-poster.jpg"
+      >
+        <source src="/assets/404-bridge.mp4" type="video/mp4">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_144832_2b6b23aa-4416-4fcb-9df4-132349c59edc.mp4" type="video/mp4">
+      </video>
+      <img id="bridge-fallback" class="bridge-fallback" src="/assets/404-bridge-poster.jpg" alt="" aria-hidden="true">
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("copyright-year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const page = document.querySelector(".page-404");
+      const stage = document.getElementById("bridge-stage");
+      const video = document.getElementById("bridge-video");
+      const fallbackImg = document.getElementById("bridge-fallback");
+      if (!page || !stage || !video) return;
+
+      // Support direct file:// viewing in addition to nested HTTP/HTTPS 404 routes
+      if (window.location.protocol === "file:") {
+        video.poster = "assets/404-bridge-poster.jpg";
+        const sources = video.querySelectorAll("source");
+        if (sources[0]) sources[0].src = "assets/404-bridge.mp4";
+        if (fallbackImg) fallbackImg.src = "assets/404-bridge-poster.jpg";
+        document.querySelectorAll('a[href^="/index.html"]').forEach(function (a) {
+          a.setAttribute("href", a.getAttribute("href").slice(1));
+        });
+        video.load();
+      }
+
+      let revealed = false;
+      function triggerReveal() {
+        if (revealed) return;
+        revealed = true;
+        page.classList.add("is-revealed");
+      }
+
+      function ensurePlay() {
+        video.muted = true;
+        video.play().catch(function () {});
+      }
+
+      ensurePlay();
+      video.addEventListener("canplay", ensurePlay, { once: true });
+
+      // Reveal 404 & text smoothly as the stagecoach enters and moves across the bridge
+      const fallbackTimer = setTimeout(triggerReveal, 1050);
+      video.addEventListener("timeupdate", function onTime() {
+        if (video.currentTime >= 0.75) {
+          clearTimeout(fallbackTimer);
+          triggerReveal();
+          video.removeEventListener("timeupdate", onTime);
+        }
+      });
+
+      // Pause video when not visible (threshold 0.15)
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              ensurePlay();
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.15 });
+        io.observe(video);
+      }
+
+      // Static fallback if video sources fail to load
+      video.addEventListener("error", function () {
+        if (fallbackImg && fallbackImg.getAttribute("src")) {
+          stage.classList.add("is-fallback");
+        }
+        triggerReveal();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Collection — Photography | Brig Media Bengaluru</title>
+  <meta name="description" content="Explore Brig Media's curated photography collection in Bengaluru across Product &amp; Commercial, Food &amp; Hospitality, Fashion &amp; Lifestyle, Events &amp; Experiences, and Automotive." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#242422" />
+  <link rel="canonical" href="https://brigmedia.in/photography" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Brig Media" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://brigmedia.in/photography" />
+  <meta property="og:title" content="The Collection — Photography | Brig Media Bengaluru" />
+  <meta property="og:description" content="Every frame. A different perspective. Curated photography by Brig Media in Bengaluru, India." />
+  <meta property="og:image" content="https://brigmedia.in/assets/og-brig-media.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Collection — Photography | Brig Media Bengaluru" />
+  <meta name="twitter:description" content="Every frame. A different perspective. Curated photography by Brig Media in Bengaluru, India." />
+  <meta name="twitter:image" content="https://brigmedia.in/assets/og-brig-media.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://brigmedia.in/photography#webpage",
+        "url": "https://brigmedia.in/photography",
+        "name": "The Collection — Photography | Brig Media Bengaluru",
+        "description": "Every frame. A different perspective. Curated photography across Product & Commercial, Food & Hospitality, Fashion & Lifestyle, Events & Experiences, and Automotive.",
+        "isPartOf": { "@id": "https://brigmedia.in/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://brigmedia.in/" },
+          { "@type": "ListItem", "position": 2, "name": "The Collection", "item": "https://brigmedia.in/photography" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="photography.css?v=20261130d" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #242422;
+      color: #E9E5DC;
+      font-family: "General Sans", Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <main class="photo-archive-page" id="photo-archive-root">
+    <div class="ph-container">
+      <div class="ph-archive-topbar">
+        <a href="/#photography" id="ph-back-home" class="ph-back-link">
+          <span class="ph-back-arrow" aria-hidden="true">←</span>
+          <span>BACK TO HOME</span>
+        </a>
+      </div>
+
+      <header class="ph-archive-header">
+        <h1 class="ph-archive-title">The Collection.</h1>
+        <p class="ph-archive-subtitle">Every frame. A different perspective.</p>
+      </header>
+
+      <nav id="ph-filter-bar" class="ph-filter-bar" role="tablist" aria-label="Filter photography collections"></nav>
+
+      <div id="ph-masonry-grid" class="ph-archive-masonry" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="photography-data.js"></script>
+  <script src="photography-lightbox.js"></script>
+  <script>
+    (function initPhotographyArchive() {
+      const root = document.getElementById("photo-archive-root");
+      const backBtn = document.getElementById("ph-back-home");
+      const filterBar = document.getElementById("ph-filter-bar");
+      const gridEl = document.getElementById("ph-masonry-grid");
+      const data = window.BRIG_PHOTOGRAPHY;
+      if (!root || !data || !gridEl || !filterBar) return;
+
+      let activeCat = new URLSearchParams(window.location.search).get("collection") || "all";
+      if (activeCat !== "all" && !data.getCategoryById(activeCat)) activeCat = "all";
+      let lastColCount = 0;
+
+      backBtn?.addEventListener("click", () => {
+        try {
+          sessionStorage.setItem("brig_restore_scroll", "1");
+        } catch (_) {}
+      });
+
+      const getColCount = () => {
+        const w = window.innerWidth || 1440;
+        if (w >= 1024) return 3;
+        if (w >= 768) return 2;
+        return 1;
+      };
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        const items = [
+          { id: "all", title: "All Photography" },
+          ...data.categories.map((c) => ({ id: c.id, title: c.title }))
+        ];
+        items.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const active = activeCat === cat.id;
+          btn.className = "ph-filter-btn" + (active ? " is-active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(active));
+          btn.textContent = cat.title;
+          btn.addEventListener("click", () => selectCategory(cat.id));
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderGallery(animate) {
+        const list = data.getPhotosByCategory(activeCat);
+        const colCount = getColCount();
+        lastColCount = colCount;
+
+        const cat = activeCat === "all" ? null : data.getCategoryById(activeCat);
+        document.title = cat
+          ? `${cat.title} — The Collection | Brig Media`
+          : "The Collection — Photography | Brig Media Bengaluru";
+
+        const perform = () => {
+          gridEl.innerHTML = "";
+          if (!list.length) {
+            const empty = document.createElement("p");
+            empty.className = "ph-archive-empty";
+            empty.textContent = "Photographs for this collection are coming soon.";
+            gridEl.appendChild(empty);
+            gridEl.classList.remove("is-filtering");
+            return;
+          }
+
+          const cols = [];
+          const colHeights = [];
+          for (let c = 0; c < colCount; c++) {
+            const colEl = document.createElement("div");
+            colEl.className = "ph-archive-col";
+            cols.push(colEl);
+            colHeights.push(0);
+            gridEl.appendChild(colEl);
+          }
+
+          list.forEach((photo, idx) => {
+            let targetCol = 0;
+            let minH = colHeights[0];
+            for (let c = 1; c < colCount; c++) {
+              if (colHeights[c] < minH) {
+                minH = colHeights[c];
+                targetCol = c;
+              }
+            }
+            const natRatio = (photo.height || 1500) / Math.max(1, photo.width || 1000);
+            colHeights[targetCol] += natRatio;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ph-card";
+            btn.style.aspectRatio = `${photo.width} / ${photo.height}`;
+            btn.style.setProperty("--ph-delay", `${Math.min(idx * 45, 360)}ms`);
+            btn.setAttribute("aria-label", photo.alt || `Open photograph ${idx + 1}`);
+
+            const viewport = document.createElement("span");
+            viewport.className = "ph-card__viewport";
+
+            const img = document.createElement("img");
+            img.className = "ph-card__img";
+            img.src = photo.thumbSrc || photo.src;
+            if (photo.srcset) {
+              img.srcset = photo.srcset;
+              img.sizes = "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw";
+            }
+            img.width = photo.width;
+            img.height = photo.height;
+            img.alt = photo.alt || "";
+            img.loading = idx < 4 ? "eager" : "lazy";
+            img.decoding = "async";
+
+            viewport.appendChild(img);
+            btn.appendChild(viewport);
+            btn.addEventListener("click", () => {
+              if (window.BrigPhotoLightbox) {
+                window.BrigPhotoLightbox.open(list, idx, btn);
+              }
+            });
+
+            cols[targetCol].appendChild(btn);
+          });
+
+          gridEl.classList.remove("is-filtering");
+          requestAnimationFrame(() => root.classList.add("is-inview"));
+        };
+
+        if (animate) {
+          gridEl.classList.add("is-filtering");
+          setTimeout(perform, 180);
+        } else {
+          perform();
+        }
+      }
+
+      function selectCategory(catId) {
+        if (catId === activeCat) return;
+        activeCat = catId;
+        const nextUrl = catId === "all" ? window.location.pathname : `?collection=${encodeURIComponent(catId)}`;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", nextUrl);
+        }
+        renderFilters();
+        renderGallery(true);
+      }
+
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const next = getColCount();
+          if (next !== lastColCount) renderGallery(false);
+        }, 120);
+      }, { passive: true });
+
+      renderFilters();
+      renderGallery(false);
+    })();
+  </script>
+</body>
+</html>

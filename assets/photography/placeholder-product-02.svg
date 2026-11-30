@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <rect width="1200" height="1500" fill="#2A2926"/>
+  <rect x="48" y="48" width="1104" height="1404" fill="none" stroke="#55554F" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M582 750 H618 M600 732 V768" stroke="#ABA99F" stroke-width="1.5" opacity="0.65"/>
+  <text x="600" y="794" text-anchor="middle" fill="#ABA99F" font-family="Arial, sans-serif" font-size="22" letter-spacing="3">PRODUCT &amp; COMMERCIAL · 02</text>
+  <text x="600" y="824" text-anchor="middle" fill="#55554F" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">REPLACE WITH PHOTOGRAPH (1200x1500)</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200">
+  <defs>
+    <radialGradient id="g5" cx="50%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#453b32"/>
+      <stop offset="50%" stop-color="#221e1b"/>
+      <stop offset="100%" stop-color="#11100f"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#g5)"/>
+  <polygon points="480,140 180,1040 780,1040" fill="#e9e5dc" fill-opacity="0.06"/>
+  <circle cx="480" cy="360" r="140" fill="none" stroke="#e9e5dc" stroke-opacity="0.16" stroke-width="1.5"/>
+  <text x="480" y="630" text-anchor="middle" fill="#e9e5dc" fill-opacity="0.42" font-family="Arial, sans-serif" font-size="18" letter-spacing="4">TEMP · 05 · 4:5</text>
+</svg>

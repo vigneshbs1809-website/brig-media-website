@@ -1,0 +1,15 @@
+{
+  "generator": "Sitepeel 1.1.0",
+  "title": "Snapa — A New Standard for Instant Photography",
+  "source": "https://snapa.sites.uprock.pro/",
+  "viewport": {
+    "width": 1280,
+    "height": 712
+  },
+  "elementCount": 490,
+  "notes": [
+    "Scripts, frames, form values, editable text, data attributes and credential URL parameters are excluded. Review visible page text before sharing."
+  ],
+  "assetsIncluded": true,
+  "unavailableAssets": []
+}
