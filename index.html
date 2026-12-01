@@ -949,6 +949,19 @@
           </div>
         </div>
       </section>
+      <div id="faq-cutout-overlay" class="faq-cutout-overlay" aria-hidden="true">
+        <svg id="faq-cutout-svg" class="faq-transition-mask" width="100%" height="100%">
+          <defs>
+            <mask id="faq-letter-mask">
+              <rect width="100%" height="100%" fill="white" />
+              <text id="faq-cutout-mask-text" x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
+                fill="black" class="faq-mask-text">FAQ</text>
+              <rect id="faq-mask-clear" width="100%" height="100%" fill="black" opacity="0" />
+            </mask>
+          </defs>
+          <rect id="faq-cutout-charcoal" width="100%" height="100%" fill="#242422" mask="url(#faq-letter-mask)" />
+        </svg>
+      </div>
       <div id="faq-impact-layer" class="faq-impact-layer" aria-hidden="true">
         <div id="faq-impact-bg" class="faq-impact-bg"></div>
         <div id="faq-impact-frame" class="faq-impact-frame">
@@ -11947,6 +11960,147 @@
             }
             window.addEventListener("scroll", onScrollCheck, { passive: true });
             window.addEventListener("resize", onScrollCheck, { passive: true });
+          })();
+
+          // Typography Cutout Transition (Photography #photography -> FAQ #presets using literal "FAQ")
+          (function initFaqTypographyCutout() {
+            const presetsSec = document.getElementById("presets");
+            const overlay = document.getElementById("faq-cutout-overlay");
+            const maskText = document.getElementById("faq-cutout-mask-text");
+            const maskClear = document.getElementById("faq-mask-clear");
+            if (!presetsSec || !overlay || !maskText || !maskClear) return;
+
+            const presetsPin = presetsSec.querySelector(".presets_pin");
+            const realTitle = presetsSec.querySelector(".presets_title");
+            const faqTexts = Array.from(presetsSec.querySelectorAll(".presets_text"));
+            const faqFolder = presetsSec.querySelector(".faq-folder-wrap");
+
+            let geo = { transSpan: 360, baseFontSize: 280 };
+
+            const measureCutout = () => {
+              const vw = window.innerWidth || 1440;
+              const vh = window.innerHeight || 900;
+              const transSpan = vw >= 1024 ? vh * 0.42 : (vw >= 768 ? vh * 0.33 : vh * 0.28);
+              maskText.style.fontSize = "200px";
+              const refLen = maskText.getComputedTextLength() || 400;
+              const targetW = vw * (vw < 1024 ? 0.72 : 0.68);
+              const baseFontSize = Math.max(76, Math.min(1100, (200 * targetW) / Math.max(1, refLen)));
+              maskText.style.fontSize = `${baseFontSize.toFixed(1)}px`;
+              geo = { transSpan, baseFontSize };
+            };
+
+            const resetFixedPin = () => {
+              if (!presetsPin) return;
+              presetsPin.classList.remove("is-cutout-pinned");
+              presetsPin.style.position = "";
+              presetsPin.style.top = "";
+              presetsPin.style.bottom = "";
+              presetsPin.style.left = "";
+              presetsPin.style.right = "";
+              presetsPin.style.zIndex = "";
+              presetsPin.style.backgroundColor = "";
+            };
+
+            const updateCutout = () => {
+              const vw = window.innerWidth || 1440;
+              const vh = window.innerHeight || 900;
+              const isMobile = vw < 768;
+              const pRect = presetsSec.getBoundingClientRect();
+              const span = Math.max(1, geo.transSpan);
+              const startTop = vh * 0.88;
+
+              if (pRect.top > startTop) {
+                overlay.style.opacity = "0";
+                overlay.style.visibility = "hidden";
+                maskClear.setAttribute("opacity", "0");
+                resetFixedPin();
+                presetsSec.style.zIndex = "";
+                presetsSec.style.backgroundColor = "#242422";
+                if (presetsPin) presetsPin.style.opacity = "0";
+                return;
+              }
+
+              if (pRect.top <= 0) {
+                overlay.style.opacity = "0";
+                overlay.style.visibility = "hidden";
+                maskClear.setAttribute("opacity", "0");
+                resetFixedPin();
+                presetsSec.style.zIndex = "12";
+                presetsSec.style.backgroundColor = "#E8DCCB";
+                if (presetsPin) presetsPin.style.opacity = "1";
+                if (realTitle) {
+                  realTitle.style.opacity = "";
+                  realTitle.style.transform = "";
+                }
+                faqTexts.forEach((el) => {
+                  el.style.opacity = "";
+                  el.style.transform = "";
+                });
+                if (faqFolder) {
+                  faqFolder.style.opacity = "";
+                  faqFolder.style.transform = "";
+                }
+                return;
+              }
+
+              presetsSec.style.zIndex = "25";
+              if (presetsPin) {
+                presetsPin.classList.add("is-cutout-pinned");
+                presetsPin.style.position = "fixed";
+                presetsPin.style.top = "0";
+                presetsPin.style.bottom = "0";
+                presetsPin.style.left = "0";
+                presetsPin.style.right = "0";
+                presetsPin.style.zIndex = "25";
+                presetsPin.style.backgroundColor = "#E8DCCB";
+                presetsPin.style.opacity = "1";
+              }
+
+              const p = Math.min(1, Math.max(0, (startTop - pRect.top) / span));
+              presetsSec.style.backgroundColor = "#E8DCCB";
+
+              const exitOp = p >= 0.78 ? 1 - Math.min(1, (p - 0.78) / 0.22) : 1;
+              overlay.style.opacity = exitOp.toFixed(3);
+              overlay.style.visibility = exitOp > 0.005 ? "visible" : "hidden";
+
+              const p12 = Math.min(1, p / 0.45);
+              const p3 = Math.min(1, Math.max(0, (p - 0.45) / 0.30));
+              const maskScale = isMobile
+                ? (0.92 + p12 * 2.1 + Math.pow(p3, 1.5) * 9)
+                : (0.92 + p12 * 2.8 + Math.pow(p3, 1.6) * 14);
+              maskText.style.transform = `scale(${maskScale.toFixed(3)})`;
+
+              const clearP = Math.min(1, Math.max(0, (p - 0.45) / 0.30));
+              maskClear.setAttribute("opacity", clearP.toFixed(3));
+
+              if (realTitle) {
+                realTitle.style.opacity = "1";
+                realTitle.style.transform = "";
+              }
+              faqTexts.forEach((el) => {
+                el.style.transition = "none";
+                el.style.opacity = "1";
+                el.style.transform = "";
+              });
+              if (faqFolder) {
+                faqFolder.style.opacity = "1";
+                faqFolder.style.transform = "";
+              }
+            };
+
+            measureCutout();
+            updateCutout();
+            window.addEventListener("scroll", updateCutout, { passive: true });
+            window.addEventListener("resize", () => {
+              measureCutout();
+              updateCutout();
+            }, { passive: true });
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(() => {
+                measureCutout();
+                updateCutout();
+              });
+            }
           })();
 
           // Folder-to-Impact Cinematic Match Cut Transition (FAQ #presets -> Impact #impact)
