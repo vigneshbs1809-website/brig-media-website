@@ -1,0 +1,7 @@
+CLEANUP_REPORT.md
+README.md
+.git
+.gitignore
+.htaccess
+netlify.toml
+vercel.json
