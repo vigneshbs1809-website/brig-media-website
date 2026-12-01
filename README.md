@@ -192,6 +192,17 @@ Any push to the configured production branch (`main`) automatically triggers a n
 
 ---
 
+## Recent Architecture & Performance Updates
+
+- **Hero Camera Lens Zoom & HD Assets**: Upgraded desktop hero camera to `2560 × 1429` (`assets/hero-clean.webp`) and mobile to `1440 × 804` (`assets/hero-clean-mobile.webp`), bounded max zoom scale for crisp lens clarity, and shortened `.hero-lens-track` (`124svh` desktop / `120svh` mobile) to complete in ~2 scroll gestures.
+- **Services 2-Second Auto-Switching**: `#services-depth-carousel` automatically advances every `2000ms` continuously while visible, regardless of hover or scroll state.
+- **Services → Brig Haus & 1-Scroll-Per-Tab**: Shortened `.services-portal-track` (`130svh` desktop / `122svh` mobile) and `#Print` (`210svh` desktop) so Shoot, Edit, and Deliver advance ~1 tab per scroll gesture.
+- **Editorial Stagger (Brig Haus → Work) & Soft Overlap (Work → Photography)**: Replaced `#deliver-portal` and the Moving Video Card Portal with lightweight transform/opacity transitions enabled on both desktop and mobile (while keeping mobile Work pre-rotation disabled and 13 mobile videos intact).
+- **Removed Standalone Clients Section**: Removed `#client-reviews`, `#cinema-modal`, and the Photography-to-Clients portal so `#photography` flows directly into FAQ (`#presets`).
+- **Character Progression & Laptop Responsiveness**: Shortened `#mobile-app` to `250svh` desktop / `210svh` mobile (~2 scrolls per stage) and widened `.ph-container`, `.ph-header`, `.brig-haus-stack-wrap`, and `.impact-inner` to eliminate right-side empty space on 14" and 16" laptops.
+
+---
+
 ## Ownership and Copyright
 
 © Brig Media. All rights reserved.
