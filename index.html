@@ -2535,31 +2535,36 @@
 
     @media screen and (max-width: 767px) {
       #footer.footer {
-        padding: 36px 20px max(36px, env(safe-area-inset-bottom)) !important;
+        padding: 48px 22px max(56px, env(safe-area-inset-bottom)) !important;
+        min-height: 92svh !important;
+        height: auto !important;
       }
 
       #footer .footer_inner {
-        min-height: auto;
-        gap: 28px;
+        min-height: calc(92svh - 104px) !important;
+        justify-content: space-between !important;
+        gap: 36px !important;
       }
 
       #footer .footer_columns {
         grid-template-columns: 1fr 1.28fr;
-        gap: 16px 14px;
+        gap: 20px 14px;
       }
 
       #footer .footer_bg-stage {
-        background-color: #16110D !important;
+        background: radial-gradient(ellipse at 55% 52%, #4a2d15 0%, #16110D 78%) !important;
       }
 
       #footer .footer_bg-layer {
-        background-size: 138% auto !important;
-        background-position: 62% 54% !important;
-        background-color: #16110D !important;
+        background-size: 155% auto !important;
+        background-position: 60% 54% !important;
+        background-color: transparent !important;
+        -webkit-mask-image: linear-gradient(180deg, transparent 29%, #000 42%, #000 66%, transparent 79%);
+        mask-image: linear-gradient(180deg, transparent 29%, #000 42%, #000 66%, transparent 79%);
       }
 
       #footer .footer_bg-scrim {
-        background: linear-gradient(180deg, #16110D 0%, rgba(22, 17, 13, 0.38) 20%, rgba(22, 17, 13, 0.25) 52%, rgba(22, 17, 13, 0.55) 82%, #16110D 100%) !important;
+        background: linear-gradient(180deg, #16110D 0%, rgba(22, 17, 13, 0.35) 18%, rgba(22, 17, 13, 0.22) 52%, rgba(22, 17, 13, 0.52) 84%, #16110D 100%) !important;
       }
 
       #footer .footer_link {
@@ -7330,6 +7335,12 @@
         position: relative !important;
         z-index: 5 !important;
         padding: 28px var(--page-gutter) 12px !important;
+        justify-content: center !important;
+      }
+
+      #Choose .work-counter,
+      #Choose .sg-play-pill {
+        display: none !important;
       }
 
       #Choose .choose_title {
@@ -8778,7 +8789,7 @@
         ];
 
         const isMobileWorkCarousel = window.innerWidth < 768;
-        const MOBILE_WORK_INDICES = [0, 1, 2, 3, 4, 5, 7, 9, 11, 33];
+        const MOBILE_WORK_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 33];
         const ACTIVE_WORK_VIDEOS = isMobileWorkCarousel
           ? MOBILE_WORK_INDICES.map((idx) => WORK_VIDEOS[idx]).filter(Boolean)
           : WORK_VIDEOS;
@@ -8828,7 +8839,8 @@
             card.className = "sg-card";
             const posterSrc = optCloudUrl(item.poster, true);
             const videoSrc = `${optCloudUrl(item.url, false)}#t=0.1`;
-            card.innerHTML = `<div class="sg-card-tilt"><div class="sg-card-frame"><span class="sg-c-tl" style="position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-tr" style="position:absolute;top:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-br" style="position:absolute;bottom:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-bl" style="position:absolute;bottom:0;left:0;width:0;height:0;pointer-events:none;"></span><img class="sg-card-poster" src="${posterSrc}" alt="${item.text}" loading="lazy" decoding="async"><video autoplay preload="none" playsinline muted loop data-src="${videoSrc}"></video><div class="sg-play-pill">▶</div></div><div class="sg-card-title">${item.text}</div></div>`;
+            const playPillMarkup = isMobileWorkCarousel ? "" : `<div class="sg-play-pill">▶</div>`;
+            card.innerHTML = `<div class="sg-card-tilt"><div class="sg-card-frame"><span class="sg-c-tl" style="position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-tr" style="position:absolute;top:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-br" style="position:absolute;bottom:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-bl" style="position:absolute;bottom:0;left:0;width:0;height:0;pointer-events:none;"></span><img class="sg-card-poster" src="${posterSrc}" alt="${item.text}" loading="lazy" decoding="async"><video autoplay preload="none" playsinline muted loop data-src="${videoSrc}"></video>${playPillMarkup}</div><div class="sg-card-title">${item.text}</div></div>`;
             const tiltEl = card.querySelector(".sg-card-tilt");
             const posterEl = card.querySelector(".sg-card-poster");
             const vid = card.querySelector("video");
@@ -9119,7 +9131,7 @@
             const tilt = -22 * (1 - e);
             const isMobileRing = window.innerWidth < 768;
             const roll = -20 * (1 - e);
-            const radius = isMobileRing ? 820 : (460 + 1340 * e) * (1 + 0.5 * e);
+            const radius = isMobileRing ? 860 : (460 + 1340 * e) * (1 + 0.5 * e);
             const anchor = -radius * Math.sin(tilt * RAD) + 460 * Math.sin(-22 * RAD) * (1 - e);
             const perspective = 1000 + (760 - 1000) * e;
             const cardScale = isMobileRing ? 1.15 : 0.52 + (2.3 - 0.52) * e * e;
