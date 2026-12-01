@@ -589,6 +589,10 @@
                   class="hero-nav-item">Contact</a></nav>
             </div>
           </div>
+          <button id="hero-mobile-nav-toggle" class="hero-hamburger" type="button" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <span></span><span></span><span></span>
+          </button>
           <div class="hero_navbar sp-e84" style="justify-content: flex-end; width: auto;"><span id="enquire-fuse-btn"
               tabindex="-1" class="fuse-button" data-phase="idle" data-fuse="outline"
               style="--fb-ink: #010d18; --fb-bg: #ffffff; --fb-fuse: #f5d782; --fb-fuse-h: 1.5px; --fb-radius: 22px; --fb-fade: 200ms; --fb-h: 44px; --fb-fs: 15px; --fb-icon: 15px; --fb-px: 22px;"><button
@@ -1318,8 +1322,8 @@
       <a href="#Characteristics" class="mobile-nav-link">Services</a>
       <a href="#Choose" class="mobile-nav-link">Work</a>
       <a href="#footer" class="mobile-nav-link">Contact</a>
-      <button type="button" class="mobile-nav-link mobile-nav-enquire">Enquire</button>
     </nav>
+    <button type="button" id="mobile-drawer-enquire" class="mobile-drawer-enquire-btn">Enquire</button>
   </div>
 
 
@@ -6755,13 +6759,15 @@
       position: fixed;
       inset: 0;
       z-index: 9990;
-      background: rgba(1, 13, 24, 0.92);
+      background: rgba(1, 13, 24, 0.985);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: max(24px, env(safe-area-inset-top)) var(--page-gutter) max(32px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: max(84px, calc(env(safe-area-inset-top) + 72px)) var(--page-gutter) max(32px, env(safe-area-inset-bottom));
       opacity: 0;
       transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -6804,15 +6810,32 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .mobile-nav-enquire {
+    .mobile-drawer-enquire-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      background: transparent;
-      border-top: 0;
-      border-left: 0;
-      border-right: 0;
-      padding: 0;
-      text-align: left;
+      height: 52px;
+      margin-top: 28px;
+      padding: 0 24px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #010d18;
+      font-family: "General Sans", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-align: center;
       cursor: pointer;
+      flex: 0 0 auto;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .mobile-drawer-enquire-btn:active {
+      transform: scale(0.98);
+      opacity: 0.92;
     }
 
     /* Mobile-Only Fixed Floating Pill Navigation */
@@ -7364,7 +7387,7 @@
 
     }
 
-    /* Mobile (<= 767px): intentional grid hero + fixed floating pill nav + touch targets */
+    /* Mobile (<= 767px): original 3-item hero header + scroll-activated floating pill nav */
     @media screen and (max-width: 767px) {
       html {
         scroll-padding-top: calc(max(14px, env(safe-area-inset-top)) + 78px);
@@ -7381,42 +7404,67 @@
         height: 62px;
         padding: 0 18px;
         border-radius: 100px;
-        background: rgba(1, 13, 24, 0.94);
+        background: rgba(1, 13, 24, 0.96);
         border: 1px solid rgba(255, 253, 255, 0.14);
         box-shadow: 0 8px 24px rgba(1, 13, 24, 0.24);
         z-index: 9991;
         box-sizing: border-box;
+        opacity: 0;
+        transform: translate3d(0, -12px, 0);
+        pointer-events: none;
+        transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .mobile-nav-close {
+      .mobile-floating-nav.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        pointer-events: auto;
+      }
+
+      .mobile-floating-nav.is-visible ~ .mobile-nav-drawer .mobile-nav-close {
         display: none;
       }
 
       #hero.section-hero {
         display: grid !important;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr auto auto;
         grid-template-rows: auto 1fr auto;
         align-items: start;
         gap: 14px 10px;
         min-height: 100svh !important;
         height: auto !important;
-        padding: calc(max(14px, env(safe-area-inset-top)) + 78px) var(--page-gutter) max(24px, env(safe-area-inset-bottom)) !important;
+        padding: max(16px, env(safe-area-inset-top)) var(--page-gutter) max(24px, env(safe-area-inset-bottom)) !important;
+      }
+
+      #hero .hero_logo,
+      #hero .hero_logo>div {
+        font-size: clamp(2.25rem, 10.5vw, 3rem) !important;
+        line-height: 0.9 !important;
       }
 
       #hero .hero_logo {
-        display: none !important;
+        position: relative !important;
+        inset: auto !important;
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        width: auto !important;
+        display: inline-flex !important;
       }
 
       #hero .hero-hamburger {
-        display: none !important;
+        display: inline-flex !important;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
       }
 
       #hero .hero_navbar {
         position: relative !important;
         inset: auto !important;
-        grid-column: 1 / -1;
+        grid-column: 3;
         grid-row: 1;
-        justify-self: end;
+        justify-self: auto;
         align-self: center;
         width: auto !important;
         padding: 0 !important;
@@ -10433,24 +10481,34 @@
           goHome();
         });
 
-        // Mobile floating navigation & glass drawer
+        // Mobile scroll-activated floating navigation & glass drawer
         (function initMobileNav() {
-          const toggleBtn = document.getElementById("mobile-nav-toggle");
+          const floatingNav = document.getElementById("mobile-floating-nav");
+          const heroToggleBtn = document.getElementById("hero-mobile-nav-toggle");
+          const floatingToggleBtn = document.getElementById("mobile-nav-toggle");
           const closeBtn = document.getElementById("mobile-nav-close");
           const drawer = document.getElementById("mobile-nav-drawer");
           const floatingLogo = document.querySelector(".mobile-floating-logo");
-          if (!toggleBtn || !drawer) return;
+          const drawerEnquireBtn = document.getElementById("mobile-drawer-enquire");
+          const heroHeaderTrigger = document.querySelector("#hero .hero_navbar");
+          if (!drawer || (!heroToggleBtn && !floatingToggleBtn)) return;
 
           const getNavOffset = () => {
-            const nav = document.getElementById("mobile-floating-nav");
-            return nav ? nav.getBoundingClientRect().bottom + 14 : 90;
+            return floatingNav ? floatingNav.getBoundingClientRect().bottom + 14 : 90;
+          };
+
+          const setToggleState = (isOpen) => {
+            [heroToggleBtn, floatingToggleBtn].forEach((btn) => {
+              if (!btn) return;
+              btn.classList.toggle("is-open", isOpen);
+              btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+              btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+            });
           };
 
           const openDrawer = () => {
             drawer.hidden = false;
-            toggleBtn.classList.add("is-open");
-            toggleBtn.setAttribute("aria-expanded", "true");
-            toggleBtn.setAttribute("aria-label", "Close navigation menu");
+            setToggleState(true);
             document.documentElement.style.overflow = "hidden";
             requestAnimationFrame(() => drawer.classList.add("is-open"));
           };
@@ -10458,22 +10516,20 @@
           const closeDrawer = () => {
             if (drawer.hidden) return;
             drawer.classList.remove("is-open");
-            toggleBtn.classList.remove("is-open");
-            toggleBtn.setAttribute("aria-expanded", "false");
-            toggleBtn.setAttribute("aria-label", "Open navigation menu");
+            setToggleState(false);
             document.documentElement.style.overflow = "";
             setTimeout(() => {
               drawer.hidden = true;
             }, 260);
           };
 
-          toggleBtn.addEventListener("click", () => {
-            if (drawer.hidden) {
-              openDrawer();
-            } else {
-              closeDrawer();
-            }
-          });
+          const toggleDrawer = () => {
+            if (drawer.hidden) openDrawer();
+            else closeDrawer();
+          };
+
+          heroToggleBtn?.addEventListener("click", toggleDrawer);
+          floatingToggleBtn?.addEventListener("click", toggleDrawer);
           closeBtn?.addEventListener("click", closeDrawer);
 
           floatingLogo?.addEventListener("click", (e) => {
@@ -10481,19 +10537,19 @@
             goHome(e);
           });
 
+          drawerEnquireBtn?.addEventListener("click", () => {
+            closeDrawer();
+            setTimeout(() => {
+              if (typeof window.__openEnquiryModal === "function") {
+                window.__openEnquiryModal();
+              } else {
+                document.getElementById("enquire-idle")?.click();
+              }
+            }, 140);
+          });
+
           drawer.querySelectorAll(".mobile-nav-link").forEach((link) => {
             link.addEventListener("click", (e) => {
-              if (link.classList.contains("mobile-nav-enquire")) {
-                closeDrawer();
-                setTimeout(() => {
-                  if (typeof window.__openEnquiryModal === "function") {
-                    window.__openEnquiryModal();
-                  } else {
-                    document.getElementById("enquire-idle")?.click();
-                  }
-                }, 140);
-                return;
-              }
               const href = link.getAttribute("href");
               closeDrawer();
               if (href === "#hero") {
@@ -10514,6 +10570,19 @@
           document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && !drawer.hidden) closeDrawer();
           });
+
+          if (floatingNav && heroHeaderTrigger && "IntersectionObserver" in window) {
+            const navObserver = new IntersectionObserver((entries) => {
+              if (window.innerWidth > 767) {
+                floatingNav.classList.remove("is-visible");
+                return;
+              }
+              const entry = entries[0];
+              const showFloating = !entry.isIntersecting && window.scrollY > 20;
+              floatingNav.classList.toggle("is-visible", showFloating);
+            }, { threshold: 0 });
+            navObserver.observe(heroHeaderTrigger);
+          }
         })();
 
         // Order Popup interactivity
