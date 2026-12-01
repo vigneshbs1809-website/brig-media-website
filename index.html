@@ -11778,115 +11778,102 @@
             const textEl = wipeEl ? wipeEl.querySelector(".wp-wordmark-wipe__text") : null;
             if (!chooseSec || !photoSec || !wipeEl || !bgEl || !textEl) return;
 
-            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
             const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
-            let state = "idle"; // "idle" | "running" | "done" | "reversing"
+            let targetP = 0;
+            let currentP = 0;
             let rafId = 0;
 
-            if (!reduceMotion) photoSec.classList.add("ph-wipe-pending");
+            photoSec.classList.add("ph-wipe-pending");
+
+            function readTargetProgress() {
+              const vh = window.innerHeight || 900;
+              const pRect = photoSec.getBoundingClientRect();
+              const startTop = vh * 0.94;
+              const span = Math.max(240, vh * 0.86);
+              return clamp01((startTop - pRect.top) / span);
+            }
 
             function renderWipeFrame(p) {
+              if (p <= 0.01 || p >= 0.99) {
+                wipeEl.style.visibility = "hidden";
+                bgEl.style.willChange = "";
+                textEl.style.willChange = "";
+                if (p >= 0.99) {
+                  photoSec.classList.remove("ph-wipe-pending");
+                } else {
+                  photoSec.classList.add("ph-wipe-pending");
+                }
+                return;
+              }
+
+              wipeEl.style.visibility = "visible";
+              bgEl.style.willChange = "transform";
+              textEl.style.willChange = "transform";
+
               // Phase A (0..0.15): Prepare
-              // Phase B (0.15..0.40): Background + PHOTOGRAPHY enter from right
-              // Phase C (0.40..0.70): Fullscreen wordmark wipe through center
-              // Phase D (0.70..0.90): Background + PHOTOGRAPHY exit left, reveal Photography
-              // Phase E (0.90..1.00): Settlement
+              // Phase B (0.15..0.42): Charcoal bg + PHOTOGRAPHY enter from right
+              // Phase C (0.42..0.68): Fullscreen wordmark wipe covers center
+              // Phase D (0.68..0.92): Charcoal bg + PHOTOGRAPHY exit left, revealing Photography
               let bgX = 100;
-              if (p >= 0.15 && p < 0.45) {
-                const t = easeInOut((p - 0.15) / 0.30);
+              if (p >= 0.10 && p < 0.44) {
+                const t = easeInOut((p - 0.10) / 0.34);
                 bgX = 100 * (1 - t);
-              } else if (p >= 0.45 && p < 0.70) {
+              } else if (p >= 0.44 && p < 0.68) {
                 bgX = 0;
-              } else if (p >= 0.70) {
-                const t = easeInOut(clamp01((p - 0.70) / 0.22));
+              } else if (p >= 0.68) {
+                const t = easeInOut(clamp01((p - 0.68) / 0.28));
                 bgX = -100 * t;
               }
 
               let textOffsetVw = 60;
               let textPct = 0;
-              if (p >= 0.15 && p < 0.40) {
-                const t = easeInOut((p - 0.15) / 0.25);
-                textOffsetVw = 60 * (1 - t) + 6 * t;
+              if (p >= 0.10 && p < 0.40) {
+                const t = easeInOut((p - 0.10) / 0.30);
+                textOffsetVw = 60 * (1 - t) + 8 * t;
                 textPct = -50 * t;
               } else if (p >= 0.40 && p < 0.70) {
-                const t = (p - 0.40) / 0.30; // smooth center sweep
-                textOffsetVw = 6 - 12 * t;
+                const t = (p - 0.40) / 0.30;
+                textOffsetVw = 8 - 16 * t;
                 textPct = -50;
               } else if (p >= 0.70) {
-                const t = easeInOut(clamp01((p - 0.70) / 0.22));
-                textOffsetVw = -6 - 110 * t;
+                const t = easeInOut(clamp01((p - 0.70) / 0.26));
+                textOffsetVw = -8 - 110 * t;
                 textPct = -50;
               }
 
               bgEl.style.transform = `translate3d(${bgX.toFixed(2)}%, 0, 0)`;
               textEl.style.transform = `translate3d(calc(${textPct.toFixed(1)}% + ${textOffsetVw.toFixed(2)}vw), -50%, 0)`;
 
-              if (p >= 0.70) {
+              if (p >= 0.68) {
                 photoSec.classList.remove("ph-wipe-pending");
               } else {
                 photoSec.classList.add("ph-wipe-pending");
               }
             }
 
-            function cleanupLayer(isDone) {
-              wipeEl.style.visibility = "hidden";
-              bgEl.style.willChange = "";
-              textEl.style.willChange = "";
-              if (isDone) {
-                photoSec.classList.remove("ph-wipe-pending");
-              } else {
-                photoSec.classList.add("ph-wipe-pending");
-              }
-            }
-
-            function runTimeline(direction) {
-              if (rafId) cancelAnimationFrame(rafId);
-              if (reduceMotion) {
-                photoSec.classList.remove("ph-wipe-pending");
-                state = direction > 0 ? "done" : "idle";
+            function tick() {
+              const isMobile = (window.innerWidth || 1440) < 768;
+              const k = isMobile ? 0.24 : 0.16;
+              currentP += (targetP - currentP) * k;
+              if (Math.abs(targetP - currentP) < 0.002) {
+                currentP = targetP;
+                renderWipeFrame(currentP);
+                rafId = 0;
                 return;
               }
-              const isMobile = (window.innerWidth || 1440) < 768;
-              const dur = isMobile ? 550 : 850;
-              const startTs = performance.now();
-              state = direction > 0 ? "running" : "reversing";
-              wipeEl.style.visibility = "visible";
-              bgEl.style.willChange = "transform";
-              textEl.style.willChange = "transform";
-
-              const step = (now) => {
-                const raw = clamp01((now - startTs) / dur);
-                const p = direction > 0 ? raw : 1 - raw;
-                renderWipeFrame(p);
-                if (raw < 1) {
-                  rafId = requestAnimationFrame(step);
-                } else {
-                  rafId = 0;
-                  state = direction > 0 ? "done" : "idle";
-                  cleanupLayer(direction > 0);
-                }
-              };
-              rafId = requestAnimationFrame(step);
+              renderWipeFrame(currentP);
+              rafId = requestAnimationFrame(tick);
             }
 
             const onScrollCheck = () => {
-              const vh = window.innerHeight || 900;
-              const pRect = photoSec.getBoundingClientRect();
-              if (state === "idle" && pRect.top <= vh * 0.88) {
-                if (pRect.top < -vh * 0.35) {
-                  state = "done";
-                  cleanupLayer(true);
-                } else {
-                  runTimeline(1);
-                }
-              } else if (state === "done" && pRect.top > vh * 0.94) {
-                runTimeline(-1);
-              }
+              targetP = readTargetProgress();
+              if (!rafId) rafId = requestAnimationFrame(tick);
             };
 
-            onScrollCheck();
+            currentP = targetP = readTargetProgress();
+            renderWipeFrame(currentP);
             window.addEventListener("scroll", onScrollCheck, { passive: true });
             window.addEventListener("resize", onScrollCheck, { passive: true });
           })();
