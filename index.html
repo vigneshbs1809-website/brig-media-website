@@ -7218,6 +7218,140 @@
         padding: 20px var(--page-gutter) !important;
       }
 
+      /* Mobile (< 768px): disable all page-to-page / section-to-section cinematic transitions & spacers; natural vertical flow */
+      .hero-lens-track {
+        height: auto !important;
+      }
+
+      .hero-lens-track #hero.section-hero {
+        position: relative !important;
+        top: auto !important;
+        height: 100svh !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+      }
+
+      #services-portal-track.services-portal-track {
+        height: auto !important;
+      }
+
+      #services-portal-track #Characteristics.section-feauture-scroll {
+        position: relative !important;
+        top: auto !important;
+        height: auto !important;
+        min-height: 100svh !important;
+        max-height: none !important;
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+
+      #Print.section-mask-scroll {
+        height: auto !important;
+        min-height: 100svh !important;
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+
+      #Print .mask-scroll_pin {
+        position: relative !important;
+        top: auto !important;
+        height: auto !important;
+        min-height: 100svh !important;
+      }
+
+      #Print .mask-scroll_screen.is-1 {
+        height: auto !important;
+        min-height: 100svh !important;
+      }
+
+      #Print .brig-haus-stack-wrap {
+        height: 420px !important;
+        max-height: none !important;
+      }
+
+      #Choose.section-choose {
+        height: auto !important;
+        min-height: 100svh !important;
+      }
+
+      #Choose .choose_pin {
+        position: relative !important;
+        top: auto !important;
+        height: 100svh !important;
+        min-height: 540px !important;
+      }
+
+      #photography.section-photography {
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+
+      #photography .ph-stage {
+        position: relative !important;
+        top: auto !important;
+        height: auto !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+        opacity: 1 !important;
+      }
+
+      .section-reviews {
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+
+      #presets.section-presets,
+      #presets .presets_pin {
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        position: relative !important;
+        top: auto !important;
+      }
+
+      #impact .scroll-expand__track,
+      #impact .scroll-expand__stage {
+        position: relative !important;
+        top: auto !important;
+        height: auto !important;
+        min-height: 100svh !important;
+      }
+
+      #impact .scroll-expand__frame {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100svh !important;
+        clip-path: none !important;
+        border-radius: 0 !important;
+      }
+
+      #impact .scroll-expand__title,
+      #impact .scroll-expand__hint {
+        display: none !important;
+      }
+
+      #impact .scroll-expand__overlay {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        padding: clamp(56px, 10vw, 88px) var(--page-gutter) !important;
+      }
+
+      #typo-portal,
+      #deliver-portal,
+      #faq-cutout-overlay,
+      #faq-impact-layer,
+      #stats-screen-layer,
+      #stats-mascot-silhouette {
+        display: none !important;
+      }
+
       .popup-order input,
       .popup-order select,
       .popup-order textarea {
@@ -7633,6 +7767,12 @@
 
           const syncWithPageScroll = () => {
             if (!maskSection) return;
+            if (window.innerWidth < 768) {
+              maskSection.style.opacity = "";
+              maskSection.style.pointerEvents = "";
+              if (deliverPortal) deliverPortal.style.opacity = "0";
+              return;
+            }
             const rect = maskSection.getBoundingClientRect();
             const scrollable = Math.max(1, maskSection.offsetHeight - window.innerHeight);
             const transSpan = Math.min(scrollable * 0.35, Math.max(120, deliverGeo.transSpan));
@@ -8803,8 +8943,22 @@
             if (e.key === "Escape" && sgState.openIdx !== -1) closeCard();
           });
 
-          sgRoot.setAttribute("data-ring-phase", "forming");
+          const isMobileNoPreRot = window.innerWidth < 768;
+          if (isMobileNoPreRot) {
+            sgState.phase = "done";
+            sgState.m = 0;
+            sgState.g = 0;
+            sgRoot.removeAttribute("data-ring-phase");
+          } else {
+            sgRoot.setAttribute("data-ring-phase", "forming");
+          }
           window.__brigRestartWorkRing = () => {
+            if (window.innerWidth < 768) {
+              sgState.phase = "done";
+              sgRoot.removeAttribute("data-ring-phase");
+              if (typeof resumeGalleryRaf === "function") resumeGalleryRaf();
+              return;
+            }
             sgState.phase = "forming";
             sgState.startTime = performance.now();
             sgState.m = 0;
@@ -9627,7 +9781,7 @@
 
         function updateHeroLens() {
           if (!heroSection || !heroBg || !servicesSection) return;
-          if (heroReduceMotion) {
+          if (heroReduceMotion || window.innerWidth < 768) {
             heroBg.style.transform = "none";
             heroSection.style.maskImage = "";
             heroSection.style.webkitMaskImage = "";
@@ -9740,6 +9894,17 @@
 
         function updateTypographyPortal() {
           if (!portalTrack || !servicesSection || !portalLayer || !portalBg || !portalWord) return;
+          if (window.innerWidth < 768) {
+            servicesSection.style.opacity = "1";
+            servicesSection.style.backgroundColor = "#000000";
+            servicesSection.style.pointerEvents = "";
+            if (svcHeader) svcHeader.style.opacity = "";
+            svcControls.forEach((el) => { el.style.opacity = ""; });
+            if (svcStage) { svcStage.style.opacity = ""; svcStage.style.transform = ""; }
+            portalLayer.style.opacity = "0";
+            portalLayer.style.visibility = "hidden";
+            return;
+          }
           const rawP = clamp((window.scrollY - portalGeo.startY) / Math.max(1, portalGeo.span), 0, 1);
           const holdEnd = 0.20;
           const p = clamp((rawP - holdEnd) / (1 - holdEnd), 0, 1);
@@ -11152,13 +11317,34 @@
               applyProgress(current);
             };
 
-            measure();
-            target = readProgress();
-            current = target;
-            applyProgress(current);
+            if (window.innerWidth < 768) {
+              track.style.height = "auto";
+              stage.style.height = "auto";
+              if (overlay) {
+                overlay.style.opacity = "1";
+                overlay.style.transform = "none";
+                overlay.classList.add("is-interactive");
+              }
+              if ("IntersectionObserver" in window) {
+                const impObs = new IntersectionObserver((entries) => {
+                  if (entries.some((e) => e.isIntersecting)) {
+                    triggerCounters();
+                    impObs.disconnect();
+                  }
+                }, { threshold: 0.18 });
+                impObs.observe(section);
+              } else {
+                triggerCounters();
+              }
+            } else {
+              measure();
+              target = readProgress();
+              current = target;
+              applyProgress(current);
 
-            window.addEventListener("scroll", onScroll, { passive: true });
-            window.addEventListener("resize", onResize, { passive: true });
+              window.addEventListener("scroll", onScroll, { passive: true });
+              window.addEventListener("resize", onResize, { passive: true });
+            }
 
             // Cursor-responsive spotlight + subtle 3D perspective tilt on Impact cards
             cards.forEach((card) => {
@@ -11184,6 +11370,7 @@
           // Editorial Match Cut Transition (Work #Choose -> Client Stories #client-reviews)
           // Continuous Moving Card Portal Transition (Work #Choose -> Photography #photography)
           (function initWorkToPhotographyPortal() {
+            if (window.innerWidth < 768) return;
             function setupPortal() {
               const chooseSec = document.getElementById("Choose");
               const choosePin = chooseSec ? chooseSec.querySelector(".choose_pin") : null;
@@ -11489,6 +11676,7 @@
 
           // Continuous Masonry Image Portal Transition (Photography #photography -> Clients #client-reviews)
           (function initPhotographyToClientsPortal() {
+            if (window.innerWidth < 768) return;
             function setupClientsPortal() {
               const photoSec = document.getElementById("photography");
               const photoGrid = document.getElementById("ph-exhibition-grid");
@@ -11751,6 +11939,13 @@
             const maskText = document.getElementById("faq-cutout-mask-text");
             const maskClear = document.getElementById("faq-mask-clear");
             if (!presetsSec || !overlay || !maskText || !maskClear) return;
+            if (window.innerWidth < 768) {
+              overlay.style.opacity = "0";
+              overlay.style.visibility = "hidden";
+              const pp = presetsSec.querySelector(".presets_pin");
+              if (pp) pp.style.opacity = "1";
+              return;
+            }
 
             const presetsPin = presetsSec.querySelector(".presets_pin");
             const realTitle = presetsSec.querySelector(".presets_title");
@@ -11928,6 +12123,7 @@
 
           // Folder-to-Impact Cinematic Match Cut Transition (FAQ #presets -> Impact #impact)
           (function initFaqToImpactTransition() {
+            if (window.innerWidth < 768) return;
             const presetsSec = document.getElementById("presets");
             const impactSec = document.getElementById("impact");
             const layer = document.getElementById("faq-impact-layer");
@@ -12108,6 +12304,7 @@
 
           // Statistics-to-Screen Cinematic Transition (Impact #impact -> Workflow #mobile-app)
           (function initStatsToScreenTransition() {
+            if (window.innerWidth < 768) return;
             const impactSec = document.getElementById("impact");
             const mobSec = document.getElementById("mobile-app");
             const layer = document.getElementById("stats-screen-layer");
