@@ -179,8 +179,8 @@
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/asset-011.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/asset-013.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/hero-clean.webp" media="(min-width: 769px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/hero-clean-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-clean.webp?v=3" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-clean-mobile.webp?v=3" media="(max-width: 768px)" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500&family=Space+Grotesk:wght@700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
@@ -1396,12 +1396,12 @@
     }
 
     .hero_bg {
-      background-image: url("assets/hero-clean.webp") !important;
+      background-image: url("assets/hero-clean.webp?v=3") !important;
     }
 
     @media (max-width: 768px) {
       .hero_bg {
-        background-image: url("assets/hero-clean-mobile.webp") !important;
+        background-image: url("assets/hero-clean-mobile.webp?v=3") !important;
       }
     }
 
@@ -9753,7 +9753,7 @@
             updateHeroLens();
           }
         };
-        heroProbeImg.src = window.innerWidth <= 768 ? "assets/hero-clean-mobile.webp" : "assets/hero-clean.webp";
+        heroProbeImg.src = window.innerWidth <= 768 ? "assets/hero-clean-mobile.webp?v=3" : "assets/hero-clean.webp?v=3";
 
         let lensGeo = { x: 0, y: 0, maxR: 1200, span: 600 };
         function measureHeroLens() {
