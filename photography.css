@@ -66,13 +66,13 @@
 
 .ph-container {
   width: 100%;
-  max-width: 1520px;
+  max-width: min(1760px, 100%);
   margin: 0 auto;
 }
 
 /* Header & Typography */
 .ph-header {
-  max-width: 1120px;
+  max-width: 100%;
   margin-bottom: clamp(16px, 2.2vh, 24px);
 }
 

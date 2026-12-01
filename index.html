@@ -179,8 +179,8 @@
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/asset-011.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/asset-013.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/hero-clean.webp?v=3" media="(min-width: 769px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/hero-clean-mobile.webp?v=3" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-clean.webp?v=4" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-clean-mobile.webp?v=4" media="(max-width: 768px)" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500&family=Space+Grotesk:wght@700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
@@ -768,9 +768,6 @@
               </div>
             </div>
           </div>
-          <div id="deliver-portal" class="deliver-portal" aria-hidden="true">
-            <div id="deliver-portal-card" class="deliver-portal__card"></div>
-          </div>
           <div class="mask-scroll_screen is-2 is-next sp-e159">
             <h2 class="scroll-mask_title sp-e160" aria-label="Editorial Photography">
               <div class="scrollMaskTitleLine-mask sp-e154" aria-hidden="true"
@@ -910,117 +907,6 @@
           </div>
         </div>
       </section>
-      <section id="client-reviews" class="section-reviews" aria-labelledby="reviews-heading">
-        <div class="reviews-transition-top" aria-hidden="true"></div>
-        <div class="reviews-portal-stage">
-          <div class="reviews-container">
-          <header class="reviews-header">
-            <div class="reviews-header-left">
-              <div class="reviews-eyebrow"><span class="reviews-eyebrow-mask"><span class="reviews-eyebrow-line">CLIENT
-                    STORIES</span></span></div>
-              <h2 id="reviews-heading" class="reviews-heading">
-                <span class="reviews-line-mask"><span class="reviews-line" style="--rv-delay: 0ms;">Our
-                    work.</span></span>
-                <span class="reviews-line-mask"><span class="reviews-line" style="--rv-delay: 130ms;">Their
-                    words.</span></span>
-              </h2>
-            </div>
-            <p class="reviews-desc">Hear directly from the people behind the brands we've worked with.</p>
-          </header>
-
-          <div class="reviews-accordion-shell">
-            <div class="reviews-controls-bar">
-              <div class="reviews-progress-group">
-                <span id="reviews-counter" class="reviews-counter">01 / 04</span>
-                <div class="reviews-progress-track" aria-hidden="true">
-                  <div id="reviews-progress-fill" class="reviews-progress-fill"></div>
-                </div>
-              </div>
-              <div class="reviews-nav-btns">
-                <button id="reviews-prev" class="reviews-nav-btn" type="button" aria-label="Previous client story">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                      stroke-linejoin="round" />
-                  </svg>
-                </button>
-                <button id="reviews-next" class="reviews-nav-btn" type="button" aria-label="Next client story">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                      stroke-linejoin="round" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div id="reviews-accordion" class="reviews-accordion" role="region"
-              aria-label="Client stories video accordion"></div>
-          </div>
-        </div>
-        </div>
-        <div class="reviews-transition-bottom" aria-hidden="true"></div>
-      </section>
-
-      <!-- Cinematic Screening Room Video Modal -->
-      <div id="cinema-modal" class="cinema-modal" role="dialog" aria-modal="true" aria-labelledby="cinema-modal-title"
-        hidden>
-        <div class="cinema-backdrop" data-cinema-close></div>
-        <div class="cinema-dialog">
-          <div class="cinema-topbar">
-            <div class="cinema-title-wrap">
-              <span class="cinema-eyebrow">CLIENT STORY</span>
-              <h3 id="cinema-modal-title" class="cinema-title"></h3>
-            </div>
-            <button id="cinema-close" class="cinema-close" type="button" aria-label="Close video player">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" />
-              </svg>
-            </button>
-          </div>
-          <div id="cinema-player-box" class="cinema-player-box">
-            <video id="cinema-video" class="cinema-video" playsinline preload="none"></video>
-            <div id="cinema-error" class="cinema-error" hidden>Unable to load this video right now. Please try again
-              shortly.</div>
-          </div>
-          <div class="cinema-controls">
-            <button id="cinema-play" class="cinema-ctrl-btn" type="button" aria-label="Play or pause">
-              <svg id="cinema-icon-play" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor" />
-              </svg>
-              <svg id="cinema-icon-pause" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
-                hidden>
-                <rect x="3.5" y="2.5" width="3" height="11" rx="0.75" fill="currentColor" />
-                <rect x="9.5" y="2.5" width="3" height="11" rx="0.75" fill="currentColor" />
-              </svg>
-            </button>
-            <span id="cinema-time" class="cinema-time">0:00 / 0:00</span>
-            <input id="cinema-seek" class="cinema-seek" type="range" min="0" max="100" step="0.1" value="0"
-              aria-label="Seek video">
-            <div class="cinema-vol-wrap">
-              <button id="cinema-mute" class="cinema-ctrl-btn" type="button" aria-label="Mute or unmute">
-                <svg id="cinema-icon-vol" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M2.5 6H5.5L9.5 2.8V13.2L5.5 10H2.5V6Z" fill="currentColor" />
-                  <path d="M11.8 5.2C12.6 6 13 7 13 8C13 9 12.6 10 11.8 10.8" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" />
-                </svg>
-                <svg id="cinema-icon-muted" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
-                  hidden>
-                  <path d="M2.5 6H5.5L9.5 2.8V13.2L5.5 10H2.5V6Z" fill="currentColor" />
-                  <path d="M11.5 6L14.5 10M14.5 6L11.5 10" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" />
-                </svg>
-              </button>
-              <input id="cinema-vol" class="cinema-vol" type="range" min="0" max="1" step="0.05" value="1"
-                aria-label="Volume">
-            </div>
-            <button id="cinema-fs" class="cinema-ctrl-btn" type="button" aria-label="Toggle fullscreen">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2.5 6V2.5H6M10 2.5H13.5V6M13.5 10V13.5H10M6 13.5H2.5V10" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
       <section id="presets" class="section-presets sp-e219">
         <div class="presets_pin sp-e220" style="opacity: 1;">
           <div class="presets_text-row sp-e223">
@@ -1407,12 +1293,12 @@
     }
 
     .hero_bg {
-      background-image: url("assets/hero-clean.webp?v=3") !important;
+      background-image: url("assets/hero-clean.webp?v=4") !important;
     }
 
     @media (max-width: 768px) {
       .hero_bg {
-        background-image: url("assets/hero-clean-mobile.webp?v=3") !important;
+        background-image: url("assets/hero-clean-mobile.webp?v=4") !important;
       }
     }
 
@@ -1936,7 +1822,7 @@
     /* React Bits ScrollStack inside Brig Haus slide */
     .brig-haus-stack-wrap {
       width: 100%;
-      max-width: 1080px;
+      max-width: min(1320px, 92vw);
       height: clamp(360px, 50vh, 470px);
       margin: clamp(1rem, 2.2vh, 1.75rem) auto 0;
       position: relative;
@@ -4012,7 +3898,7 @@
 
     .impact-inner {
       width: 100%;
-      max-width: 1200px;
+      max-width: min(1440px, 92vw);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -5425,20 +5311,47 @@
       background-color: #0d0c14;
     }
 
-    /* ============================================================
-       Client Video Reviews — Cinematic Screening Room
-       ============================================================ */
+    /* Work Section (#Choose) + Editorial Stagger + Soft Overlap with Photography */
     #Choose.section-choose {
-      height: 220svh !important;
+      height: auto !important;
+      min-height: 100svh !important;
       background-color: #000000 !important;
       overflow: clip;
+      position: relative;
+      z-index: 4;
     }
 
     #Choose .choose_pin {
-      position: sticky !important;
-      top: 0 !important;
+      position: relative !important;
+      top: auto !important;
       height: 100svh !important;
       background-color: #000000 !important;
+      will-change: transform, opacity;
+      transform-origin: center top;
+    }
+
+    #Choose.work-editorial-pending .work-header-bar {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+    }
+
+    #Choose.work-editorial-pending #straight-gallery {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+    }
+
+    #Choose .work-header-bar {
+      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #Choose #straight-gallery {
+      transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, transform 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+    }
+
+    #photography.section-photography {
+      position: relative;
+      z-index: 6;
+      will-change: transform, opacity;
     }
 
     .section-reviews {
@@ -6572,10 +6485,10 @@
       overflow-x: clip;
     }
 
-    /* Camera Lens Zoom Transition (Hero -> Services) */
+    /* Camera Lens Zoom Transition (Hero -> Services): ~2 deliberate scrolls */
     .hero-lens-track {
       position: relative;
-      height: 165svh;
+      height: 124svh;
       background-color: #000000;
     }
 
@@ -6597,11 +6510,11 @@
       margin-top: -100svh;
     }
 
-    /* Typography Portal Transition (Services -> BRIG HAUS) */
+    /* Typography Portal Transition (Services -> BRIG HAUS): ~2 deliberate scrolls */
     .services-portal-track {
       position: relative;
       z-index: 5;
-      height: 215svh;
+      height: 130svh;
       background-color: transparent;
     }
 
@@ -6671,6 +6584,13 @@
       position: relative;
       z-index: 2;
       margin-top: -100svh !important;
+      height: 210svh !important;
+      min-height: 210svh !important;
+    }
+
+    #mobile-app.section-control {
+      height: 250svh !important;
+      min-height: 250svh !important;
     }
 
     /* Deliver Card-to-Portfolio Transition (BRIG HAUS -> Work) */
@@ -6696,13 +6616,13 @@
 
     @media screen and (max-width: 1023px) {
       .services-portal-track {
-        height: 200svh;
+        height: 126svh;
       }
     }
 
     @media screen and (max-width: 767px) {
       .services-portal-track {
-        height: 185svh;
+        height: 122svh;
       }
 
       .typo-portal__wordmark {
@@ -6713,7 +6633,7 @@
 
     @media screen and (max-width: 767px) {
       .hero-lens-track {
-        height: 150svh;
+        height: 120svh;
       }
     }
 
@@ -7192,12 +7112,12 @@
         font-size: clamp(12px, 3.4vw, 14px) !important;
       }
 
-      /* iPhone Scroll Section (#mobile-app): sticky scroll-driven 4 stages without grid overflow */
+      /* iPhone Scroll Section (#mobile-app): sticky scroll-driven 4 stages (~2 scrolls/stage) */
       #mobile-app.section-control {
         display: block !important;
         grid-template-rows: none !important;
-        height: 260svh !important;
-        min-height: 260svh !important;
+        height: 210svh !important;
+        min-height: 210svh !important;
         position: relative !important;
         overflow: clip !important;
       }
@@ -7520,31 +7440,27 @@
         padding: 20px var(--page-gutter) !important;
       }
 
-      /* Mobile (< 768px): disable all page-to-page / section-to-section cinematic transitions & spacers; natural vertical flow */
+      /* Mobile (< 768px): lightweight scroll-activated transitions (Lens Zoom, Services->Brig Haus, Editorial Stagger, Soft Overlap) */
       .hero-lens-track {
-        height: auto !important;
+        height: 120svh !important;
       }
 
       .hero-lens-track #hero.section-hero {
-        position: relative !important;
-        top: auto !important;
+        position: sticky !important;
+        top: 0 !important;
         height: 100svh !important;
-        mask-image: none !important;
-        -webkit-mask-image: none !important;
       }
 
       #services-portal-track.services-portal-track {
-        height: auto !important;
+        height: 122svh !important;
       }
 
       #services-portal-track #Characteristics.section-feauture-scroll {
-        position: relative !important;
-        top: auto !important;
-        height: auto !important;
+        position: sticky !important;
+        top: 0 !important;
+        height: 100svh !important;
         min-height: 100svh !important;
-        max-height: none !important;
         margin-top: 0 !important;
-        opacity: 1 !important;
         pointer-events: auto !important;
       }
 
@@ -7554,7 +7470,7 @@
         z-index: 4 !important;
         height: auto !important;
         min-height: auto !important;
-        margin-top: 0 !important;
+        margin-top: -100svh !important;
         overflow: visible !important;
         opacity: 1 !important;
         pointer-events: auto !important;
@@ -7977,195 +7893,41 @@
             });
           });
 
-          // Sync stack progression + Deliver Card-to-Portfolio transition with main page scroll through #Print
+          // Sync stack progression cleanly with main page scroll through #Print (1 scroll gesture per tab)
           const maskSection = document.querySelector(".section-mask-scroll");
-          const brigTitleEl = maskSection ? maskSection.querySelector(".scroll-mask_title") : null;
-          const brigSubEl = maskSection ? maskSection.querySelector(".brig-haus_subhead") : null;
-          const brigDescEl = maskSection ? maskSection.querySelector(".brig-haus_desc") : null;
-          const deliverPortal = document.getElementById("deliver-portal");
-          const deliverPortalCard = document.getElementById("deliver-portal-card");
-          const chooseSection = document.getElementById("Choose");
-          const deliverSlot = slots[slots.length - 1];
-          const deliverCard = deliverSlot ? deliverSlot.firstElementChild : null;
-          const deliverInnerParts = deliverCard
-            ? Array.from(deliverCard.querySelectorAll(".scroll-stack-card__top, .scroll-stack-card__title, .scroll-stack-card__desc"))
-            : [];
-
-          let deliverGeo = {
-            top: 320, right: 180, bottom: 120, left: 180, radius: 28,
-            transSpan: 360
-          };
-
-          const measureDeliverPortal = () => {
-            if (!maskSection) return;
-            const pinEl = maskSection.querySelector(".mask-scroll_pin") || maskSection;
-            const pinRect = pinEl.getBoundingClientRect();
-            const vw = pinRect.width || window.innerWidth;
-            const vh = pinRect.height || window.innerHeight;
-            const transSpan = vw >= 1024 ? vh * 0.45 : (vw >= 768 ? vh * 0.35 : vh * 0.30);
-
-            let top = vh * 0.42;
-            let right = Math.max(16, vw * 0.08);
-            let bottom = vh * 0.14;
-            let left = Math.max(16, vw * 0.08);
-            let radius = 28;
-
-            if (deliverCard) {
-              const cr = deliverCard.getBoundingClientRect();
-              const rr = root.getBoundingClientRect();
-              const stackTopPx = root.clientHeight * 0.04;
-              const finalTopInPin = (rr.top - pinRect.top) + stackTopPx + (slots.length - 1) * settings.itemStackDistance;
-              const cardH = deliverCard.offsetHeight || cr.height;
-              if (cr.width > 40 && cardH > 40) {
-                top = Math.max(0, finalTopInPin);
-                left = Math.max(0, cr.left - pinRect.left);
-                right = Math.max(0, pinRect.right - cr.right);
-                bottom = Math.max(0, vh - finalTopInPin - cardH);
-                radius = parseFloat(getComputedStyle(deliverCard).borderTopLeftRadius) || 28;
-              }
-            }
-
-            deliverGeo = {
-              top, right, bottom, left, radius,
-              transSpan
-            };
-          };
-
-          const applyDeliverToWork = (p, rect) => {
-            if (!maskSection) return;
-            const clampedP = Math.min(1, Math.max(0, p));
-
-            if (clampedP <= 0.001) {
-              maskSection.style.opacity = "";
-              maskSection.style.pointerEvents = "";
-              maskSection.style.zIndex = rect && rect.top <= 0 ? "7" : "";
-              if (brigTitleEl) brigTitleEl.style.opacity = "";
-              if (brigSubEl) brigSubEl.style.opacity = "";
-              if (brigDescEl) brigDescEl.style.opacity = "";
-              slots.forEach((slot, i) => {
-                if (i < slots.length - 1) {
-                  slot.style.opacity = "";
-                  slot.style.transform = "";
-                }
-              });
-              deliverInnerParts.forEach((el) => { el.style.opacity = ""; });
-              if (deliverPortal) deliverPortal.style.opacity = "0";
-              return;
-            }
-
-            maskSection.style.zIndex = "7";
-
-            // 1. Fade BRIG HAUS heading, subtitle, and description (0 -> 0.32)
-            const hdrFade = Math.min(1, clampedP / 0.32);
-            const hdrOpacity = (1 - hdrFade).toFixed(3);
-            if (brigTitleEl) brigTitleEl.style.opacity = hdrOpacity;
-            if (brigSubEl) brigSubEl.style.opacity = hdrOpacity;
-            if (brigDescEl) brigDescEl.style.opacity = hdrOpacity;
-
-            // 2. Subtly merge Shoot & Edit into Deliver (0 -> 0.32)
-            const mergeP = Math.min(1, clampedP / 0.32);
-            slots.forEach((slot, i) => {
-              if (i < slots.length - 1) {
-                const shiftDown = (slots.length - 1 - i) * settings.itemStackDistance * mergeP;
-                slot.style.transform = `translate3d(0, ${shiftDown.toFixed(1)}px, 0)`;
-                slot.style.opacity = (1 - mergeP).toFixed(3);
-              }
-            });
-
-            // 3. Fade Deliver inner number, title, description (0 -> 0.24)
-            const innerFade = Math.min(1, clampedP / 0.24);
-            deliverInnerParts.forEach((el) => {
-              el.style.opacity = (1 - innerFade).toFixed(3);
-            });
-
-            // 4. Expand Deliver card to full-screen pure black #000000 Work background (0.04 -> 0.72)
-            if (deliverPortal && deliverPortalCard) {
-              const portalShow = Math.min(1, clampedP / 0.08);
-              deliverPortal.style.opacity = portalShow.toFixed(3);
-              const expP = Math.min(1, Math.max(0, (clampedP - 0.04) / 0.68));
-              const inv = 1 - expP;
-              const t = (deliverGeo.top * inv).toFixed(1);
-              const r = (deliverGeo.right * inv).toFixed(1);
-              const b = (deliverGeo.bottom * inv).toFixed(1);
-              const l = (deliverGeo.left * inv).toFixed(1);
-              const rad = (deliverGeo.radius * inv).toFixed(1);
-              deliverPortalCard.style.clipPath = expP >= 0.995
-                ? "inset(0px round 0px)"
-                : `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
-
-              const red = Math.round(16 * (1 - expP));
-              const green = Math.round(23 * (1 - expP));
-              const blue = Math.round(29 * (1 - expP));
-              deliverPortalCard.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
-            }
-
-            if (clampedP >= 0.68 && window.__brigRestartWorkRing) {
-              window.__brigRestartWorkRing();
-              window.__brigRestartWorkRing = null;
-            }
-
-            const chooseTop = chooseSection ? chooseSection.getBoundingClientRect().top : 0;
-            const handoff = chooseTop <= 2
-              ? Math.min(1, Math.max(0, (clampedP - 0.72) / 0.24))
-              : 0;
-            maskSection.style.opacity = (1 - handoff).toFixed(3);
-            if (handoff >= 0.99 || clampedP >= 0.98) {
-              maskSection.style.opacity = "0";
-              maskSection.style.pointerEvents = "none";
-              maskSection.style.zIndex = "";
-            } else {
-              maskSection.style.pointerEvents = "";
-            }
-          };
-
           const syncWithPageScroll = () => {
             if (!maskSection) return;
             if (window.innerWidth < 768) {
               maskSection.style.opacity = "";
               maskSection.style.pointerEvents = "";
-              if (deliverPortal) deliverPortal.style.opacity = "0";
               return;
             }
             const rect = maskSection.getBoundingClientRect();
             const scrollable = Math.max(1, maskSection.offsetHeight - window.innerHeight);
-            const transSpan = Math.min(scrollable * 0.35, Math.max(120, deliverGeo.transSpan));
-            const stackScrollable = Math.max(1, scrollable - transSpan);
 
             if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
               const scrollIntoPrint = -rect.top;
-              const stackProgress = Math.min(1, Math.max(0, scrollIntoPrint / stackScrollable));
+              const stackProgress = Math.min(1, Math.max(0, scrollIntoPrint / scrollable));
               const maxS = maxScroll();
               if (!pressed && maxS > 0) {
                 glideTo(stackProgress * maxS);
               }
-              const transP = Math.min(1, Math.max(0, (scrollIntoPrint - stackScrollable) / transSpan));
-              applyDeliverToWork(transP, rect);
             } else if (rect.top > 0) {
-              applyDeliverToWork(0, rect);
+              if (!pressed) glideTo(0);
             } else {
-              applyDeliverToWork(1, rect);
+              const maxS = maxScroll();
+              if (!pressed && maxS > 0) glideTo(maxS);
             }
           };
 
           if (maskSection) {
-            measureDeliverPortal();
             syncWithPageScroll();
             window.addEventListener("scroll", syncWithPageScroll, { passive: true });
-            window.addEventListener("resize", () => {
-              measureDeliverPortal();
-              syncWithPageScroll();
-            }, { passive: true });
-            if (document.fonts && document.fonts.ready) {
-              document.fonts.ready.then(() => {
-                measureDeliverPortal();
-                syncWithPageScroll();
-              });
-            }
+            window.addEventListener("resize", syncWithPageScroll, { passive: true });
           }
 
           const ro = new ResizeObserver(() => {
             schedule();
-            measureDeliverPortal();
           });
           ro.observe(root);
           ro.observe(inner);
@@ -8922,7 +8684,7 @@
               clearInterval(autoplayTimer);
               autoplayTimer = null;
             }
-            if (userPaused || hovered || focusInside || !inViewport || document.hidden || drag) return;
+            if (userPaused || !inViewport || document.hidden || drag) return;
             autoplayTimer = setInterval(() => {
               setFocus(focus + 1, true, false);
             }, AUTOPLAY_MS);
@@ -8940,7 +8702,6 @@
             });
             if (animate) tweenTo(pos + delta);
             else { pos = idx; layout(pos); }
-            if (manual) syncAutoplay();
           }
 
           function onResize() {
@@ -10134,9 +9895,9 @@
             updateHeroLens();
           }
         };
-        heroProbeImg.src = window.innerWidth <= 768 ? "assets/hero-clean-mobile.webp?v=3" : "assets/hero-clean.webp?v=3";
+        heroProbeImg.src = window.innerWidth <= 768 ? "assets/hero-clean-mobile.webp?v=4" : "assets/hero-clean.webp?v=4";
 
-        let lensGeo = { x: 0, y: 0, maxR: 1200, span: 600 };
+        let lensGeo = { x: 0, y: 0, maxR: 1200, span: 300 };
         function measureHeroLens() {
           if (!heroSection || !heroBg || !heroTrack) return;
           const W = heroBg.clientWidth || window.innerWidth;
@@ -10162,7 +9923,7 @@
 
         function updateHeroLens() {
           if (!heroSection || !heroBg || !servicesSection) return;
-          if (heroReduceMotion || window.innerWidth < 768) {
+          if (heroReduceMotion) {
             heroBg.style.transform = "none";
             heroSection.style.maskImage = "";
             heroSection.style.webkitMaskImage = "";
@@ -10173,8 +9934,9 @@
           }
           const p = clamp(window.scrollY / lensGeo.span, 0, 1);
 
-          // 0..100%: immediate 1:1 camera zoom centered on the lens
-          const zoomScale = 1 + p * 3.8;
+          // 0..100%: crisp HD camera zoom centered on the lens (bounded max scale for razor-sharp clarity)
+          const maxZoomAdd = window.innerWidth < 768 ? 1.15 : 1.55;
+          const zoomScale = 1 + p * maxZoomAdd;
           heroBg.style.transform = `scale3d(${zoomScale.toFixed(4)}, ${zoomScale.toFixed(4)}, 1)`;
 
           // 0..32%: fade hero typography, logo & nav smoothly
@@ -10275,19 +10037,8 @@
 
         function updateTypographyPortal() {
           if (!portalTrack || !servicesSection || !portalLayer || !portalBg || !portalWord) return;
-          if (window.innerWidth < 768) {
-            servicesSection.style.opacity = "1";
-            servicesSection.style.backgroundColor = "#000000";
-            servicesSection.style.pointerEvents = "";
-            if (svcHeader) svcHeader.style.opacity = "";
-            svcControls.forEach((el) => { el.style.opacity = ""; });
-            if (svcStage) { svcStage.style.opacity = ""; svcStage.style.transform = ""; }
-            portalLayer.style.opacity = "0";
-            portalLayer.style.visibility = "hidden";
-            return;
-          }
           const rawP = clamp((window.scrollY - portalGeo.startY) / Math.max(1, portalGeo.span), 0, 1);
-          const holdEnd = 0.20;
+          const holdEnd = 0.12;
           const p = clamp((rawP - holdEnd) / (1 - holdEnd), 0, 1);
 
           if (p <= 0.001) {
@@ -11810,574 +11561,77 @@
             });
           })();
 
-          // Editorial Match Cut Transition (Work #Choose -> Client Stories #client-reviews)
-          // Continuous Moving Card Portal Transition (Work #Choose -> Photography #photography)
-          (function initWorkToPhotographyPortal() {
-            if (window.innerWidth < 768) return;
-            function setupPortal() {
-              const chooseSec = document.getElementById("Choose");
-              const choosePin = chooseSec ? chooseSec.querySelector(".choose_pin") : null;
-              const workHeader = chooseSec ? chooseSec.querySelector(".work-header-bar") : null;
-              const straightGallery = document.getElementById("straight-gallery");
-              const photoSec = document.getElementById("photography");
-              const photoStage = photoSec ? photoSec.querySelector(".ph-stage") : null;
-              const reviewsSec = document.getElementById("client-reviews");
-              if (!chooseSec || !photoSec || !photoStage) return;
+          // Editorial Stagger (BRIG HAUS -> Work #Choose) on desktop & mobile
+          (function initWorkEditorialStagger() {
+            const chooseSec = document.getElementById("Choose");
+            if (!chooseSec) return;
+            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduceMotion) return;
 
-              if (reviewsSec) {
-                reviewsSec.style.opacity = "";
-                reviewsSec.style.pointerEvents = "";
-                reviewsSec.style.backgroundColor = "";
+            chooseSec.classList.add("work-editorial-pending");
+            const reveal = () => {
+              chooseSec.classList.remove("work-editorial-pending");
+              if (window.__brigRestartWorkRing) {
+                window.__brigRestartWorkRing();
+                window.__brigRestartWorkRing = null;
               }
-              const transTop = reviewsSec ? reviewsSec.querySelector(".reviews-transition-top") : null;
-              if (transTop) transTop.style.opacity = "0";
+            };
 
-              // Clean up any prior ScrollTrigger / timeline instance
-              if (window.__brigFocusPullTL) {
-                try {
-                  if (window.__brigFocusPullTL.scrollTrigger) window.__brigFocusPullTL.scrollTrigger.kill();
-                  window.__brigFocusPullTL.kill();
-                } catch (_) {}
-                window.__brigFocusPullTL = null;
-              }
-              if (window.__brigFocusPullCleanup) {
-                try { window.__brigFocusPullCleanup(); } catch (_) {}
-                window.__brigFocusPullCleanup = null;
-              }
-
-              const reduceMotion = false;
-              const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-              const smoothstep = (t) => t * t * (3 - 2 * t);
-
-              const portalState = (window.__brigPortal = window.__brigPortal || { p: 0, targetIdx: -1, syncMask: null, resume: null });
-
-              const syncMask = (p, frameEl, corners) => {
-                const vw = window.innerWidth || 1440;
-                const vh = window.innerHeight || 900;
-                const expandEase = smoothstep(clamp01((p - 0.04) / 0.88));
-
-                let pts = corners;
-                if (!pts || pts.length !== 4) {
-                  const cards = straightGallery ? straightGallery.querySelectorAll(".sg-card-frame") : [];
-                  const idx = portalState.targetIdx >= 0 ? portalState.targetIdx : 0;
-                  const f = frameEl || cards[idx] || cards[0];
-                  if (f) {
-                    const tl = f.querySelector(".sg-c-tl")?.getBoundingClientRect();
-                    const tr = f.querySelector(".sg-c-tr")?.getBoundingClientRect();
-                    const br = f.querySelector(".sg-c-br")?.getBoundingClientRect();
-                    const bl = f.querySelector(".sg-c-bl")?.getBoundingClientRect();
-                    if (tl && tr && br && bl) {
-                      pts = [
-                        { x: tl.left, y: tl.top },
-                        { x: tr.left, y: tr.top },
-                        { x: br.left, y: br.top },
-                        { x: bl.left, y: bl.top }
-                      ];
-                    }
-                  }
+            if ("IntersectionObserver" in window) {
+              const obs = new IntersectionObserver((entries) => {
+                if (entries.some((e) => e.isIntersecting)) {
+                  reveal();
+                  obs.disconnect();
                 }
-                if (!pts || pts.length !== 4) {
-                  pts = [
-                    { x: vw * 0.36, y: vh * 0.22 },
-                    { x: vw * 0.64, y: vh * 0.22 },
-                    { x: vw * 0.64, y: vh * 0.78 },
-                    { x: vw * 0.36, y: vh * 0.78 }
-                  ];
-                }
-
-                // Interpolate the 4 projected 3D card corners directly toward the 4 viewport corners
-                const vp = [
-                  { x: 0, y: 0 },
-                  { x: vw, y: 0 },
-                  { x: vw, y: vh },
-                  { x: 0, y: vh }
-                ];
-                const cur = pts.map((pt, i) => ({
-                  x: pt.x + (vp[i].x - pt.x) * expandEase,
-                  y: pt.y + (vp[i].y - pt.y) * expandEase
-                }));
-
-                const minX = Math.min(cur[0].x, cur[3].x);
-                const maxX = Math.max(cur[1].x, cur[2].x);
-                const minY = Math.min(cur[0].y, cur[1].y);
-                const maxY = Math.max(cur[2].y, cur[3].y);
-                const cardW = Math.max(120, maxX - minX);
-                const cardH = Math.max(140, maxY - minY);
-                const cardCx = (minX + maxX) * 0.5;
-
-                const poly = cur.map((pt) => `${pt.x.toFixed(1)}px ${pt.y.toFixed(1)}px`).join(", ");
-
-                photoSec.style.position = "fixed";
-                photoSec.style.inset = "0";
-                photoSec.style.zIndex = "25";
-                photoSec.style.marginTop = "0";
-                photoSec.style.opacity = "1";
-                photoSec.style.pointerEvents = p >= 0.65 ? "" : "none";
-                photoSec.style.clipPath = `polygon(${poly})`;
-                photoSec.style.webkitClipPath = `polygon(${poly})`;
-
-                // Reveal Photography inside the moving card frame: align & scale .ph-container cleanly inside the card bounds
-                if (p > 0.01 && !photoSec.classList.contains("is-inview")) {
-                  photoSec.classList.add("is-inview");
-                }
-                const revealOp = smoothstep(clamp01(p / 0.14));
-                const padLeft = Math.min(72, Math.max(20, vw * 0.05));
-                const contentW = Math.min(1120, Math.max(300, vw - padLeft * 2));
-                const fitScale = Math.min(1, Math.max(0.20, (cardW * 0.88) / contentW));
-                const innerScale = fitScale + (1 - fitScale) * expandEase;
-                const targetLeft = minX + cardW * 0.06;
-                const targetTop = minY + Math.min(16, cardH * 0.05);
-                const tx = (targetLeft - padLeft * fitScale) * (1 - expandEase);
-                const ty = targetTop * (1 - expandEase);
-
-                photoStage.style.opacity = revealOp.toFixed(3);
-                photoStage.style.transformOrigin = "left top";
-                photoStage.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${innerScale.toFixed(4)})`;
-                photoStage.style.filter = "";
-              };
-
-              portalState.syncMask = syncMask;
-
-              const applyPortal = (rawP) => {
-                const p = clamp01(rawP);
-                portalState.p = p;
-
-                if (reduceMotion) {
-                  const rmFade = smoothstep(clamp01((p - 0.15) / 0.70));
-                  const r = Math.round(36 * rmFade);
-                  const g = Math.round(36 * rmFade);
-                  const b = Math.round(34 * rmFade);
-                  const bgCol = `rgb(${r}, ${g}, ${b})`;
-                  if (workHeader) workHeader.style.opacity = (1 - rmFade).toFixed(3);
-                  if (straightGallery) straightGallery.style.opacity = (1 - rmFade).toFixed(3);
-                  chooseSec.style.setProperty("background-color", bgCol, "important");
-                  if (choosePin) {
-                    choosePin.style.setProperty("background-color", bgCol, "important");
-                    choosePin.style.opacity = p >= 0.995 ? "0" : "";
-                    choosePin.style.pointerEvents = p >= 0.995 ? "none" : "";
-                  }
-                  photoSec.style.position = "";
-                  photoSec.style.inset = "";
-                  photoSec.style.zIndex = "";
-                  photoSec.style.marginTop = "";
-                  photoSec.style.clipPath = "";
-                  photoSec.style.webkitClipPath = "";
-                  photoSec.style.opacity = p >= 0.995 ? "1" : (0.2 + 0.8 * rmFade).toFixed(3);
-                  photoSec.style.pointerEvents = p >= 0.35 ? "" : "none";
-                  photoStage.style.opacity = "1";
-                  photoStage.style.transform = "";
-                  photoStage.style.filter = "";
-                  return;
-                }
-
-                // Rest state BEFORE portal (Work 3D carousel active, Photography hidden)
-                if (p <= 0.001) {
-                  portalState.targetIdx = -1;
-                  if (choosePin) {
-                    choosePin.style.opacity = "";
-                    choosePin.style.pointerEvents = "";
-                  }
-                  if (workHeader) {
-                    workHeader.style.opacity = "";
-                    workHeader.style.transform = "";
-                  }
-                  if (straightGallery) straightGallery.style.opacity = "";
-                  photoSec.style.position = "";
-                  photoSec.style.inset = "";
-                  photoSec.style.zIndex = "";
-                  photoSec.style.marginTop = "";
-                  photoSec.style.clipPath = "";
-                  photoSec.style.webkitClipPath = "";
-                  photoSec.style.opacity = "0";
-                  photoSec.style.pointerEvents = "none";
-                  photoStage.style.opacity = "1";
-                  photoStage.style.transform = "";
-                  photoStage.style.filter = "";
-                  return;
-                }
-
-                // Rest state AFTER portal (Photography fills screen cleanly in normal flow)
-                if (p >= 0.995) {
-                  if (choosePin) {
-                    choosePin.style.opacity = "0";
-                    choosePin.style.pointerEvents = "none";
-                  }
-                  if (workHeader) {
-                    workHeader.style.opacity = "0";
-                    workHeader.style.transform = "";
-                  }
-                  photoSec.style.position = "";
-                  photoSec.style.inset = "";
-                  photoSec.style.zIndex = "";
-                  photoSec.style.marginTop = "";
-                  photoSec.style.clipPath = "";
-                  photoSec.style.webkitClipPath = "";
-                  photoSec.style.opacity = "1";
-                  photoSec.style.pointerEvents = "";
-                  photoStage.style.opacity = "1";
-                  photoStage.style.transform = "";
-                  photoStage.style.filter = "";
-                  return;
-                }
-
-                // Active Moving Card Portal (0.001 < p < 0.995)
-                if (choosePin) {
-                  choosePin.style.opacity = "1";
-                  choosePin.style.pointerEvents = p >= 0.65 ? "none" : "";
-                }
-                if (workHeader) {
-                  const hdrFade = smoothstep(clamp01((p - 0.65) / 0.25));
-                  workHeader.style.opacity = (1 - hdrFade).toFixed(3);
-                  workHeader.style.transform = `translate3d(0, ${(-28 * hdrFade).toFixed(1)}px, 0)`;
-                }
-                if (typeof portalState.resume === "function") portalState.resume();
-                syncMask(p, null);
-              };
-
-              // Prefer GSAP + ScrollTrigger when available
-              if (window.gsap && window.ScrollTrigger && !reduceMotion) {
-                window.gsap.registerPlugin(window.ScrollTrigger);
-                const proxy = { p: 0 };
-                const tl = window.gsap.timeline({
-                  scrollTrigger: {
-                    trigger: chooseSec,
-                    start: () => `top+=${Math.round((window.innerHeight || 900) * 0.18)} top`,
-                    end: "bottom bottom",
-                    scrub: 0.5,
-                    invalidateOnRefresh: true,
-                    onRefresh: () => applyPortal(proxy.p)
-                  }
-                });
-                tl.to(proxy, {
-                  p: 1,
-                  duration: 1,
-                  ease: "none",
-                  onUpdate: () => applyPortal(proxy.p)
-                });
-                window.__brigFocusPullTL = tl;
-                applyPortal(tl.scrollTrigger ? tl.scrollTrigger.progress : 0);
-                window.addEventListener("load", () => {
-                  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-                }, { once: true });
-                return;
-              }
-
-              // Smooth RAF scroll-scrub fallback if GSAP/ScrollTrigger is unavailable or reduced-motion is active
-              let targetP = 0;
-              let smoothP = 0;
-              let rafId = 0;
-
-              const computeProgress = () => {
-                const vh = window.innerHeight || 900;
-                const cRect = chooseSec.getBoundingClientRect();
-                const startPx = vh * 0.18;
-                const endPx = Math.max(startPx + 120, chooseSec.offsetHeight - vh);
-                const scrolled = -cRect.top;
-                return clamp01((scrolled - startPx) / Math.max(1, endPx - startPx));
-              };
-
-              const tick = () => {
-                const diff = targetP - smoothP;
-                if (Math.abs(diff) < 0.001) {
-                  smoothP = targetP;
-                  applyPortal(smoothP);
-                  rafId = 0;
-                  return;
-                }
-                smoothP += diff * 0.18;
-                applyPortal(smoothP);
-                rafId = requestAnimationFrame(tick);
-              };
-
-              const onScroll = () => {
-                targetP = computeProgress();
-                if (reduceMotion) {
-                  smoothP = targetP;
-                  applyPortal(smoothP);
-                  return;
-                }
-                if (!rafId) rafId = requestAnimationFrame(tick);
-              };
-
-              smoothP = targetP = computeProgress();
-              applyPortal(smoothP);
-              window.addEventListener("scroll", onScroll, { passive: true });
-              window.addEventListener("resize", onScroll, { passive: true });
-              window.__brigFocusPullCleanup = () => {
-                window.removeEventListener("scroll", onScroll);
-                window.removeEventListener("resize", onScroll);
-                if (rafId) cancelAnimationFrame(rafId);
-              };
-            }
-
-            if (document.readyState === "loading") {
-              document.addEventListener("DOMContentLoaded", setupPortal, { once: true });
+              }, { threshold: 0.08 });
+              obs.observe(chooseSec);
             } else {
-              setupPortal();
+              reveal();
             }
           })();
 
-          // Continuous Masonry Image Portal Transition (Photography #photography -> Clients #client-reviews)
-          (function initPhotographyToClientsPortal() {
-            if (window.innerWidth < 768) return;
-            function setupClientsPortal() {
-              const photoSec = document.getElementById("photography");
-              const photoGrid = document.getElementById("ph-exhibition-grid");
-              const reviewsSec = document.getElementById("client-reviews");
-              const reviewsStage = reviewsSec ? reviewsSec.querySelector(".reviews-portal-stage") : null;
-              const reviewsContainer = reviewsSec ? reviewsSec.querySelector(".reviews-container") : null;
-              const reviewsHeader = reviewsSec ? reviewsSec.querySelector(".reviews-header") : null;
-              const controlsBar = reviewsSec ? reviewsSec.querySelector(".reviews-controls-bar") : null;
-              const panels = reviewsSec ? Array.from(reviewsSec.querySelectorAll(".rv-acc-panel")) : [];
-              if (!photoSec || !photoGrid || !reviewsSec || !reviewsStage || !reviewsContainer) return;
+          // Soft Overlap Transition (Work #Choose -> Photography #photography) on desktop & mobile
+          (function initWorkToPhotographyOverlap() {
+            const chooseSec = document.getElementById("Choose");
+            const choosePin = chooseSec ? chooseSec.querySelector(".choose_pin") : null;
+            const photoSec = document.getElementById("photography");
+            if (!chooseSec || !photoSec) return;
 
-              if (panels.length === 0 && !setupClientsPortal._retried) {
-                setupClientsPortal._retried = true;
-                requestAnimationFrame(setupClientsPortal);
-                return;
-              }
+            const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+            const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
-              // Clean up prior GSAP / ScrollTrigger / listener instances
-              if (window.__brigClientsRevealTL) {
-                try {
-                  if (window.__brigClientsRevealTL.scrollTrigger) window.__brigClientsRevealTL.scrollTrigger.kill();
-                  window.__brigClientsRevealTL.kill();
-                } catch (_) {}
-                window.__brigClientsRevealTL = null;
-              }
-              if (window.__brigClientsRevealCleanup) {
-                try { window.__brigClientsRevealCleanup(); } catch (_) {}
-                window.__brigClientsRevealCleanup = null;
-              }
+            const applyOverlap = () => {
+              const vw = window.innerWidth || 1440;
+              const vh = window.innerHeight || 900;
+              const isMobile = vw < 768;
+              const pRect = photoSec.getBoundingClientRect();
+              const span = Math.max(180, vh * (isMobile ? 0.55 : 0.72));
+              const rawP = clamp01((vh - pRect.top) / span);
+              const p = easeOut(rawP);
 
-              const reduceMotion = false;
-              const lowPower = (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 2)
-                || (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2);
-              const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-              const smoothstep = (t) => t * t * (3 - 2 * t);
+              const inShift = (isMobile ? 24 : 56) * (1 - p);
+              photoSec.style.opacity = (0.9 + 0.1 * p).toFixed(3);
+              photoSec.style.transform = p >= 0.995 ? "" : `translate3d(0, ${inShift.toFixed(1)}px, 0)`;
 
-              reviewsSec.classList.add("gs-clients-reveal");
-              if (reviewsHeader) { reviewsHeader.style.opacity = "1"; reviewsHeader.style.transform = ""; }
-              if (controlsBar) { controlsBar.style.opacity = "1"; controlsBar.style.transform = ""; }
-              panels.forEach((p) => { p.style.opacity = "1"; p.style.transform = ""; });
-
-              let lockedTile = null;
-
-              const getTargetTile = () => {
-                if (lockedTile && document.contains(lockedTile)) return lockedTile;
-                const tiles = photoGrid.querySelectorAll(".ph-tile__btn");
-                return tiles.length ? tiles[tiles.length - 1] : null;
-              };
-
-              const clearTileFade = () => {
-                const tiles = photoGrid.querySelectorAll(".ph-tile__btn");
-                tiles.forEach((t) => {
-                  const img = t.querySelector(".ph-tile__img");
-                  const ov = t.querySelector(".ph-tile__overlay");
-                  const ex = t.querySelector(".ph-tile__expand");
-                  if (img && img.style.opacity !== "") img.style.opacity = "";
-                  if (ov && ov.style.opacity !== "") ov.style.opacity = "";
-                  if (ex && ex.style.opacity !== "") ex.style.opacity = "";
-                });
-              };
-
-              const applyClientsPortal = (rawP) => {
-                const p = clamp01(rawP);
-                const vw = window.innerWidth || 1440;
-                const vh = window.innerHeight || 900;
-                const isMobile = vw < 768;
-                window.__brigClientsPortalP = p;
-
-                if (reduceMotion) {
-                  const rm = smoothstep(p);
-                  clearTileFade();
-                  reviewsStage.style.position = "";
-                  reviewsStage.style.inset = "";
-                  reviewsStage.style.zIndex = "";
-                  reviewsStage.style.backgroundColor = "";
-                  reviewsStage.style.padding = "";
-                  reviewsStage.style.clipPath = "";
-                  reviewsStage.style.webkitClipPath = "";
-                  reviewsStage.style.opacity = rm.toFixed(3);
-                  reviewsStage.style.pointerEvents = rm >= 0.4 ? "" : "none";
-                  reviewsContainer.style.transform = "";
-                  reviewsContainer.style.opacity = "1";
-                  return;
-                }
-
-                // Rest state BEFORE portal
-                if (p <= 0.001) {
-                  lockedTile = null;
-                  clearTileFade();
-                  reviewsSec.style.minHeight = "";
-                  reviewsStage.style.position = "";
-                  reviewsStage.style.inset = "";
-                  reviewsStage.style.zIndex = "";
-                  reviewsStage.style.backgroundColor = "";
-                  reviewsStage.style.padding = "";
-                  reviewsStage.style.clipPath = "";
-                  reviewsStage.style.webkitClipPath = "";
-                  reviewsStage.style.opacity = "0";
-                  reviewsStage.style.pointerEvents = "none";
-                  reviewsContainer.style.transform = "";
-                  reviewsContainer.style.opacity = "1";
-                  return;
-                }
-
-                // Rest state AFTER portal (aligned at top: 0 in normal flow)
-                if (p >= 0.995) {
-                  clearTileFade();
-                  reviewsSec.style.minHeight = "";
-                  reviewsStage.style.position = "";
-                  reviewsStage.style.inset = "";
-                  reviewsStage.style.zIndex = "";
-                  reviewsStage.style.backgroundColor = "";
-                  reviewsStage.style.padding = "";
-                  reviewsStage.style.clipPath = "";
-                  reviewsStage.style.webkitClipPath = "";
-                  reviewsStage.style.opacity = "1";
-                  reviewsStage.style.pointerEvents = "";
-                  reviewsContainer.style.transform = "";
-                  reviewsContainer.style.opacity = "1";
-                  return;
-                }
-
-                // Active Masonry Image Portal (0.001 < p < 0.995)
-                const tile = getTargetTile();
-                if (!lockedTile && tile) lockedTile = tile;
-
-                const expandEase = smoothstep(clamp01((p - 0.04) / 0.88));
-                let rect = tile ? tile.getBoundingClientRect() : null;
-                if (!rect || rect.width < 20 || rect.height < 20) {
-                  rect = {
-                    top: vh * 0.45,
-                    left: vw * 0.55,
-                    right: vw * 0.92,
-                    bottom: vh * 0.88,
-                    width: vw * 0.37,
-                    height: vh * 0.43
-                  };
-                }
-
-                // Fade selected tile's inner image so Clients content appears directly inside its frame
-                if (tile) {
-                  const mediaFade = 1 - smoothstep(clamp01((p - 0.04) / 0.24));
-                  const img = tile.querySelector(".ph-tile__img");
-                  const ov = tile.querySelector(".ph-tile__overlay");
-                  const ex = tile.querySelector(".ph-tile__expand");
-                  if (img) img.style.opacity = mediaFade.toFixed(3);
-                  if (ov) ov.style.opacity = mediaFade.toFixed(3);
-                  if (ex) ex.style.opacity = mediaFade.toFixed(3);
-                }
-
-                const startTop = Math.max(0, rect.top);
-                const startRight = Math.max(0, vw - rect.right);
-                const startBottom = Math.max(0, vh - rect.bottom);
-                const startLeft = Math.max(0, rect.left);
-                const startRad = isMobile ? 14 : 18;
-
-                const t = (startTop * (1 - expandEase)).toFixed(1);
-                const r = (startRight * (1 - expandEase)).toFixed(1);
-                const b = (startBottom * (1 - expandEase)).toFixed(1);
-                const l = (startLeft * (1 - expandEase)).toFixed(1);
-                const rad = (startRad * (1 - expandEase)).toFixed(1);
-
-                if (!reviewsSec.style.minHeight) {
-                  const h = reviewsSec.offsetHeight;
-                  if (h > 100) reviewsSec.style.minHeight = h + "px";
-                }
-                reviewsStage.style.position = "fixed";
-                reviewsStage.style.inset = "0";
-                reviewsStage.style.zIndex = "26";
-                reviewsStage.style.backgroundColor = "#15171B";
-                reviewsStage.style.padding = "clamp(64px, 8.5vw, 136px) clamp(20px, 6vw, 6%) clamp(28px, 3vw, 48px)";
-                reviewsStage.style.opacity = "1";
-                reviewsStage.style.pointerEvents = "none";
-                reviewsStage.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
-                reviewsStage.style.webkitClipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
-
-                // Scale & position Clients content inside the expanding photograph frame
-                const revealOp = smoothstep(clamp01(p / 0.06));
-                const cardCx = (rect.left + rect.right) * 0.5;
-                const fitScale = lowPower ? 1 : Math.min(1, Math.max(0.26, (rect.width * 0.92) / Math.max(320, vw - 80)));
-                const innerScale = fitScale + (1 - fitScale) * expandEase;
-                const tx = lowPower ? 0 : (cardCx - vw * 0.5) * (1 - expandEase);
-                const ty = lowPower ? 0 : (rect.top + Math.min(18, rect.height * 0.06)) * (1 - expandEase);
-
-                reviewsContainer.style.opacity = revealOp.toFixed(3);
-                reviewsContainer.style.transformOrigin = "top center";
-                reviewsContainer.style.transform = lowPower
+              if (choosePin) {
+                const outShift = (isMobile ? 8 : 18) * p;
+                const outScale = 1 - (isMobile ? 0.01 : 0.02) * p;
+                const outOp = 1 - 0.14 * p;
+                choosePin.style.opacity = outOp.toFixed(3);
+                choosePin.style.transform = p <= 0.005
                   ? ""
-                  : `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${innerScale.toFixed(4)})`;
-              };
+                  : `translate3d(0, -${outShift.toFixed(1)}px, 0) scale(${outScale.toFixed(4)})`;
+              }
+            };
 
-              // Live 60fps scroll-scrub driver (reads live reviewsSec.top so dynamic Masonry height & async CSS never cause stale offsets)
-              let targetP = 0;
-              let smoothP = 0;
-              let rafId = 0;
-              let tickerFn = null;
-
-              const computeProgress = () => {
-                const vh = window.innerHeight || 900;
-                const rTop = reviewsSec.getBoundingClientRect().top;
-                const startY = vh * 1.18;
-                const endY = 0;
-                return clamp01((startY - rTop) / Math.max(1, startY - endY));
-              };
-
-              const step = () => {
-                const diff = targetP - smoothP;
-                if (Math.abs(diff) < 0.001) {
-                  smoothP = targetP;
-                  applyClientsPortal(smoothP);
-                  if (tickerFn && window.gsap) {
-                    window.gsap.ticker.remove(tickerFn);
-                    tickerFn = null;
-                  }
-                  rafId = 0;
-                  return;
-                }
-                smoothP += diff * 0.22;
-                applyClientsPortal(smoothP);
-                if (!tickerFn) rafId = requestAnimationFrame(step);
-              };
-
-              const onScroll = () => {
-                targetP = computeProgress();
-                if (window.gsap && window.gsap.ticker) {
-                  if (!tickerFn) {
-                    tickerFn = step;
-                    window.gsap.ticker.add(tickerFn);
-                  }
-                } else if (!rafId) {
-                  rafId = requestAnimationFrame(step);
-                }
-              };
-
-              smoothP = targetP = computeProgress();
-              applyClientsPortal(smoothP);
-              window.addEventListener("scroll", onScroll, { passive: true });
-              window.addEventListener("resize", onScroll, { passive: true });
-              window.__brigClientsRevealCleanup = () => {
-                window.removeEventListener("scroll", onScroll);
-                window.removeEventListener("resize", onScroll);
-                if (tickerFn && window.gsap) window.gsap.ticker.remove(tickerFn);
-                if (rafId) cancelAnimationFrame(rafId);
-              };
-            }
-
-            if (document.readyState === "loading") {
-              document.addEventListener("DOMContentLoaded", setupClientsPortal, { once: true });
-            } else {
-              setupClientsPortal();
-            }
+            applyOverlap();
+            window.addEventListener("scroll", applyOverlap, { passive: true });
+            window.addEventListener("resize", applyOverlap, { passive: true });
           })();
 
           // Typography Cutout Transition (Client Stories #client-reviews -> FAQ #presets using literal "FAQ")
           (function initFaqTypographyCutout() {
-            const reviewsSec = document.getElementById("client-reviews");
-            const reviewsContainer = reviewsSec ? reviewsSec.querySelector(".reviews-container") : null;
-            const presetsSec = document.getElementById("presets");
+                        const presetsSec = document.getElementById("presets");
             const overlay = document.getElementById("faq-cutout-overlay");
             const maskText = document.getElementById("faq-cutout-mask-text");
             const maskClear = document.getElementById("faq-mask-clear");
@@ -12443,15 +11697,9 @@
                 maskClear.setAttribute("opacity", "0");
                 resetFixedPin();
                 presetsSec.style.zIndex = "";
-                presetsSec.style.backgroundColor = "#15171B";
+                presetsSec.style.backgroundColor = "#242422";
                 if (presetsPin) presetsPin.style.opacity = "0";
-                if (reviewsSec) reviewsSec.style.backgroundColor = "";
-                if (reviewsContainer) {
-                  reviewsContainer.style.opacity = "";
-                  reviewsContainer.style.visibility = "";
-                  reviewsContainer.style.transform = "";
-                }
-                return;
+                                                return;
               }
 
               // Once #presets itself reaches top: 0, release fixed pin seamlessly into normal document flow
@@ -12475,16 +11723,7 @@
                   faqFolder.style.opacity = "";
                   faqFolder.style.transform = "";
                 }
-                if (reviewsSec) {
-                  reviewsSec.style.opacity = "1";
-                  reviewsSec.style.backgroundColor = "#E8DCCB";
-                }
-                if (reviewsContainer) {
-                  reviewsContainer.style.opacity = "0";
-                  reviewsContainer.style.visibility = "hidden";
-                  reviewsContainer.style.transform = "";
-                }
-                return;
+                                                return;
               }
 
               // Keep the REAL FAQ page pinned at top: 0 behind the FAQ cutout while #presets scrolls up to top: 0
@@ -12510,18 +11749,7 @@
               overlay.style.opacity = exitOp.toFixed(3);
               overlay.style.visibility = exitOp > 0.005 ? "visible" : "hidden";
 
-              if (reviewsContainer) {
-                const revFade = Math.min(1, p / 0.36);
-                const revShift = (isMobile ? 18 : 28) * revFade;
-                reviewsContainer.style.opacity = (1 - revFade).toFixed(3);
-                reviewsContainer.style.visibility = revFade >= 0.99 ? "hidden" : "visible";
-                reviewsContainer.style.transform = `translate3d(0, -${revShift.toFixed(1)}px, 0)`;
-              }
-              if (reviewsSec) {
-                reviewsSec.style.opacity = "1";
-                reviewsSec.style.backgroundColor = p >= 0.62 ? "#E8DCCB" : "#15171B";
-              }
-
+                            
               // Phase 1-3 (0 -> 0.75): expand FAQ cutout hole smoothly from 0.92x -> beyond viewport
               const p12 = Math.min(1, p / 0.45);
               const p3 = Math.min(1, Math.max(0, (p - 0.45) / 0.30));
@@ -12961,377 +12189,6 @@
             }
           })();
 
-          // Client Video Reviews — Cinematic Screening Room (#client-reviews)
-          (function initClientReviews() {
-            const section = document.getElementById("client-reviews");
-            if (!section) return;
-
-            // Replace url, poster, clientName, brand, and designation with your uploaded Cloudinary client review links
-            const CLIENT_REVIEWS = [
-              {
-                id: "01",
-                brand: "Island Cafe",
-                clientName: "",
-                designation: "",
-                url: "https://res.cloudinary.com/dkkfzrysh/video/upload/v1781084511/2026_05_12_23_20_IMG_8153_prbjbn.mp4",
-                poster: "https://res.cloudinary.com/dkkfzrysh/video/upload/so_0.5,w_720,q_auto:good,f_auto/v1781084511/2026_05_12_23_20_IMG_8153_prbjbn.jpg",
-                duration: "0:17"
-              },
-              {
-                id: "02",
-                brand: "HOD Pub",
-                clientName: "",
-                designation: "",
-                url: "https://res.cloudinary.com/dkkfzrysh/video/upload/v1781084792/hod-4K_knvpmv.mp4",
-                poster: "https://res.cloudinary.com/dkkfzrysh/video/upload/so_0.5,w_720,q_auto:good,f_auto/v1781084792/hod-4K_knvpmv.jpg",
-                duration: "0:10"
-              },
-              {
-                id: "03",
-                brand: "Posture Gym",
-                clientName: "",
-                designation: "",
-                url: "https://res.cloudinary.com/dkkfzrysh/video/upload/v1781083893/2026_06_02_20_04_IMG_8156_menvqp.mp4",
-                poster: "https://res.cloudinary.com/dkkfzrysh/video/upload/so_0.5,w_720,q_auto:good,f_auto/v1781083893/2026_06_02_20_04_IMG_8156_menvqp.jpg",
-                duration: "0:16"
-              },
-              {
-                id: "04",
-                brand: "Spin Doctor Promo",
-                clientName: "",
-                designation: "",
-                url: "https://res.cloudinary.com/dkkfzrysh/video/upload/v1781092311/SPIN_DOCTOR-PROMO_rdtcrf.mp4",
-                poster: "https://res.cloudinary.com/dkkfzrysh/video/upload/so_0.5,w_720,q_auto:good,f_auto/v1781092311/SPIN_DOCTOR-PROMO_rdtcrf.jpg",
-                duration: "0:20"
-              }
-            ];
-
-            const accordionEl = document.getElementById("reviews-accordion");
-            const counterEl = document.getElementById("reviews-counter");
-            const progressFill = document.getElementById("reviews-progress-fill");
-            const prevBtn = document.getElementById("reviews-prev");
-            const nextBtn = document.getElementById("reviews-next");
-
-            const modal = document.getElementById("cinema-modal");
-            const modalTitle = document.getElementById("cinema-modal-title");
-            const closeBtn = document.getElementById("cinema-close");
-            const videoEl = document.getElementById("cinema-video");
-            const errorEl = document.getElementById("cinema-error");
-            const playBtn = document.getElementById("cinema-play");
-            const iconPlay = document.getElementById("cinema-icon-play");
-            const iconPause = document.getElementById("cinema-icon-pause");
-            const timeEl = document.getElementById("cinema-time");
-            const seekEl = document.getElementById("cinema-seek");
-            const muteBtn = document.getElementById("cinema-mute");
-            const iconVol = document.getElementById("cinema-icon-vol");
-            const iconMuted = document.getElementById("cinema-icon-muted");
-            const volEl = document.getElementById("cinema-vol");
-            const fsBtn = document.getElementById("cinema-fs");
-            const playerBox = document.getElementById("cinema-player-box");
-
-            let activeIdx = 0;
-            let lastFocused = null;
-            const total = CLIENT_REVIEWS.length;
-            const pad2 = (n) => String(n).padStart(2, "0");
-            const fmtTime = (sec) => {
-              if (!Number.isFinite(sec) || sec <= 0) return "0:00";
-              const m = Math.floor(sec / 60);
-              const s = Math.floor(sec % 60);
-              return `${m}:${String(s).padStart(2, "0")}`;
-            };
-
-            const panels = [];
-            const panelVideos = [];
-            const isMobileAcc = window.innerWidth <= 768;
-            const optAccVideo = (u) => {
-              if (!u || u.indexOf("res.cloudinary.com") === -1) return u;
-              return u.replace("/upload/", isMobileAcc ? "/upload/q_auto:eco,w_480/" : "/upload/q_auto:good,w_720/");
-            };
-            let reviewsInView = false;
-            let accordionHovered = false;
-            let autoAdvanceTimer = null;
-
-            const syncInlineVideos = () => {
-              const allowPlay = reviewsInView && !document.hidden && (!modal || modal.hidden);
-              const nextIdx = (activeIdx + 1) % total;
-              const isMobileDec = window.innerWidth <= 991;
-              panelVideos.forEach((v, i) => {
-                if (!v) return;
-                if (i === activeIdx && allowPlay) {
-                  if (!v.getAttribute("src") && v.dataset.src) {
-                    v.preload = "auto";
-                    v.muted = true;
-                    v.playsInline = true;
-                    v.src = v.dataset.src;
-                  }
-                  if (v.paused) v.play().catch(() => { });
-                } else if (i === nextIdx && reviewsInView && !document.hidden) {
-                  // Pre-warm the next incoming video so the 3s transition plays instantly without lag
-                  if (!v.paused) v.pause();
-                  if (!v.getAttribute("src") && v.dataset.src) {
-                    v.preload = "auto";
-                    v.muted = true;
-                    v.playsInline = true;
-                    v.src = v.dataset.src;
-                  }
-                } else {
-                  if (!v.paused) v.pause();
-                  if (v.getAttribute("src") && (isMobileDec || !reviewsInView)) {
-                    v.classList.remove("is-playing");
-                    v.removeAttribute("src");
-                    v.load();
-                  }
-                }
-              });
-            };
-            document.addEventListener("visibilitychange", () => {
-              if (document.hidden && videoEl && !videoEl.paused) videoEl.pause();
-              syncInlineVideos();
-            });
-
-            const resetAutoAdvance = () => {
-              if (autoAdvanceTimer) {
-                clearInterval(autoAdvanceTimer);
-                autoAdvanceTimer = null;
-              }
-              if (!reviewsInView || accordionHovered || (modal && !modal.hidden)) return;
-              autoAdvanceTimer = setInterval(() => {
-                selectReview(activeIdx + 1, false, true);
-              }, 3000);
-            };
-
-            const renderList = () => {
-              if (!accordionEl) return;
-              accordionEl.innerHTML = "";
-              panels.length = 0;
-              panelVideos.length = 0;
-              CLIENT_REVIEWS.forEach((item, idx) => {
-                const panel = document.createElement("div");
-                panel.className = "rv-acc-panel" + (idx === activeIdx ? " is-active" : "");
-                panel.tabIndex = 0;
-                panel.setAttribute("role", "button");
-                panel.setAttribute("aria-expanded", idx === activeIdx ? "true" : "false");
-                panel.setAttribute("aria-label", `${item.id} — ${item.brand} (${item.duration})`);
-                panel.style.setProperty("--rv-stagger", `${140 + idx * 80}ms`);
-                const previewSrc = optAccVideo(item.url);
-                panel.innerHTML = `
-              <img class="rv-acc-poster" src="${item.poster}" alt="${item.brand}" loading="lazy" decoding="async">
-              <video class="rv-acc-video" autoplay muted playsinline loop preload="none" data-src="${previewSrc}"></video>
-              <div class="rv-acc-scrim" aria-hidden="true"></div>
-              <span class="rv-acc-badge">FEATURED CLIENT STORY</span>
-              <button type="button" class="rv-acc-play" aria-label="Play ${item.brand} client story">
-                <svg width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true">
-                  <path d="M3 2.4L19.5 12L3 21.6V2.4Z" fill="currentColor" />
-                </svg>
-              </button>
-              <div class="rv-acc-active-info">
-                <div class="rv-acc-title-mask">
-                  <div class="rv-acc-active-left">
-                    <span class="rv-acc-seq">${item.id}</span>
-                    <span class="rv-acc-brand">${item.brand}</span>
-                  </div>
-                </div>
-                <div class="rv-acc-title-mask">
-                  <span class="rv-acc-duration">${item.duration}</span>
-                </div>
-              </div>
-              <div class="rv-acc-collapsed" aria-hidden="true">
-                <span class="rv-acc-c-seq">${item.id}</span>
-                <span class="rv-acc-c-name">${item.brand}</span>
-                <span class="rv-acc-c-indicator">
-                  <svg width="11" height="11" viewBox="0 0 10 10" fill="none"><path d="M2 1.5L8.5 5L2 8.5V1.5Z" fill="currentColor"/></svg>
-                </span>
-              </div>
-            `;
-
-                const inlineVid = panel.querySelector(".rv-acc-video");
-                inlineVid.defaultMuted = true;
-                inlineVid.muted = true;
-                inlineVid.addEventListener("playing", () => { inlineVid.classList.add("is-playing"); });
-
-                const playCircle = panel.querySelector(".rv-acc-play");
-                playCircle.addEventListener("click", (ev) => {
-                  ev.stopPropagation();
-                  if (activeIdx !== idx) selectReview(idx);
-                  openModal();
-                });
-
-                panel.addEventListener("click", () => {
-                  if (activeIdx !== idx) selectReview(idx);
-                });
-
-                panel.addEventListener("keydown", (ev) => {
-                  if (ev.key === "Enter" || ev.key === " ") {
-                    ev.preventDefault();
-                    if (activeIdx !== idx) selectReview(idx);
-                    else openModal();
-                  } else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
-                    ev.preventDefault();
-                    const nxt = (idx + 1) % total;
-                    selectReview(nxt);
-                    panels[nxt]?.focus();
-                  } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
-                    ev.preventDefault();
-                    const prv = (idx - 1 + total) % total;
-                    selectReview(prv);
-                    panels[prv]?.focus();
-                  }
-                });
-
-                accordionEl.appendChild(panel);
-                panels.push(panel);
-                panelVideos.push(inlineVid);
-              });
-            };
-
-            if (accordionEl) {
-              accordionEl.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { accordionHovered = true; resetAutoAdvance(); } });
-              accordionEl.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { accordionHovered = false; resetAutoAdvance(); } });
-            }
-
-            const updateProgressUI = () => {
-              if (counterEl) counterEl.textContent = `${pad2(activeIdx + 1)} / ${pad2(total)}`;
-              if (progressFill) progressFill.style.width = `${((activeIdx + 1) / total) * 100}%`;
-              panels.forEach((pEl, i) => {
-                const isAct = i === activeIdx;
-                pEl.classList.toggle("is-active", isAct);
-                pEl.setAttribute("aria-expanded", isAct ? "true" : "false");
-              });
-            };
-
-            const selectReview = (idx, immediate = false, fromAuto = false) => {
-              const nextIdx = (idx + total) % total;
-              if (!immediate && nextIdx === activeIdx) return;
-              activeIdx = nextIdx;
-              updateProgressUI();
-              if (videoEl && !videoEl.paused) videoEl.pause();
-              syncInlineVideos();
-              if (!fromAuto) resetAutoAdvance();
-            };
-
-            prevBtn?.addEventListener("click", () => selectReview(activeIdx - 1));
-            nextBtn?.addEventListener("click", () => selectReview(activeIdx + 1));
-
-            // Scroll entrance & out-of-viewport video pause observer
-            const io = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                reviewsInView = entry.isIntersecting;
-                if (entry.isIntersecting) {
-                  section.classList.add("is-inview");
-                } else if (videoEl && !videoEl.paused && (!modal || modal.hidden)) {
-                  videoEl.pause();
-                }
-                syncInlineVideos();
-                resetAutoAdvance();
-              });
-            }, { rootMargin: "250px 0px", threshold: 0.05 });
-            io.observe(section);
-
-            // Cinema Modal controls
-            const syncPlayIcons = () => {
-              const playing = !videoEl.paused && !videoEl.ended;
-              if (iconPlay) iconPlay.hidden = playing;
-              if (iconPause) iconPause.hidden = !playing;
-            };
-
-            const syncMuteIcons = () => {
-              const muted = videoEl.muted || videoEl.volume === 0;
-              if (iconVol) iconVol.hidden = muted;
-              if (iconMuted) iconMuted.hidden = !muted;
-            };
-
-            const openModal = () => {
-              if (!modal || !videoEl) return;
-              const item = CLIENT_REVIEWS[activeIdx];
-              lastFocused = document.activeElement;
-              if (modalTitle) {
-                modalTitle.textContent = item.clientName ? `${item.brand} — ${item.clientName}` : item.brand;
-              }
-              if (errorEl) errorEl.hidden = true;
-              videoEl.poster = item.poster;
-              videoEl.src = item.url;
-              videoEl.currentTime = 0;
-              if (seekEl) seekEl.value = "0";
-              if (timeEl) timeEl.textContent = `0:00 / ${item.duration || "0:00"}`;
-
-              modal.hidden = false;
-              syncInlineVideos();
-              resetAutoAdvance();
-              document.documentElement.style.overflow = "hidden";
-              requestAnimationFrame(() => modal.classList.add("is-open"));
-              closeBtn?.focus();
-              videoEl.play().catch(() => syncPlayIcons());
-            };
-
-            const closeModal = () => {
-              if (!modal || modal.hidden) return;
-              videoEl.pause();
-              modal.classList.remove("is-open");
-              document.documentElement.style.overflow = "";
-              setTimeout(() => {
-                modal.hidden = true;
-                videoEl.removeAttribute("src");
-                videoEl.load();
-                syncPlayIcons();
-                syncInlineVideos();
-                resetAutoAdvance();
-                if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
-              }, 300);
-            };
-
-            closeBtn?.addEventListener("click", closeModal);
-            modal?.querySelector("[data-cinema-close]")?.addEventListener("click", closeModal);
-
-            document.addEventListener("keydown", (e) => {
-              if (!modal || modal.hidden) return;
-              if (e.key === "Escape") closeModal();
-              else if (e.key === " " && document.activeElement?.tagName !== "BUTTON" && document.activeElement?.tagName !== "INPUT") {
-                e.preventDefault();
-                videoEl.paused ? videoEl.play().catch(() => { }) : videoEl.pause();
-              }
-            });
-
-            playBtn?.addEventListener("click", () => {
-              videoEl.paused ? videoEl.play().catch(() => { }) : videoEl.pause();
-            });
-
-            videoEl?.addEventListener("click", () => {
-              videoEl.paused ? videoEl.play().catch(() => { }) : videoEl.pause();
-            });
-            videoEl?.addEventListener("play", syncPlayIcons);
-            videoEl?.addEventListener("pause", syncPlayIcons);
-            videoEl?.addEventListener("ended", syncPlayIcons);
-            videoEl?.addEventListener("error", () => {
-              if (errorEl && videoEl.getAttribute("src")) errorEl.hidden = false;
-            });
-            videoEl?.addEventListener("timeupdate", () => {
-              if (!videoEl.duration) return;
-              if (seekEl) seekEl.value = String((videoEl.currentTime / videoEl.duration) * 100);
-              if (timeEl) timeEl.textContent = `${fmtTime(videoEl.currentTime)} / ${fmtTime(videoEl.duration)}`;
-            });
-            seekEl?.addEventListener("input", () => {
-              if (videoEl.duration) videoEl.currentTime = (Number(seekEl.value) / 100) * videoEl.duration;
-            });
-            muteBtn?.addEventListener("click", () => {
-              videoEl.muted = !videoEl.muted;
-              syncMuteIcons();
-            });
-            volEl?.addEventListener("input", () => {
-              videoEl.volume = Number(volEl.value);
-              videoEl.muted = videoEl.volume === 0;
-              syncMuteIcons();
-            });
-            fsBtn?.addEventListener("click", () => {
-              if (!document.fullscreenElement) {
-                playerBox?.requestFullscreen?.().catch(() => { });
-              } else {
-                document.exitFullscreen?.().catch(() => { });
-              }
-            });
-
-            renderList();
-            selectReview(0, true);
-          })();
         })();
       }
       if ("requestIdleCallback" in window) {
