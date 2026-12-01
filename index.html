@@ -12745,15 +12745,27 @@
 
             const syncInlineVideos = () => {
               const allowPlay = reviewsInView && !document.hidden && (!modal || modal.hidden);
+              const nextIdx = (activeIdx + 1) % total;
               const isMobileDec = window.innerWidth <= 991;
               panelVideos.forEach((v, i) => {
                 if (!v) return;
                 if (i === activeIdx && allowPlay) {
                   if (!v.getAttribute("src") && v.dataset.src) {
-                    v.preload = isMobileDec ? "metadata" : "auto";
+                    v.preload = "auto";
+                    v.muted = true;
+                    v.playsInline = true;
                     v.src = v.dataset.src;
                   }
                   if (v.paused) v.play().catch(() => { });
+                } else if (i === nextIdx && reviewsInView && !document.hidden) {
+                  // Pre-warm the next incoming video so the 3s transition plays instantly without lag
+                  if (!v.paused) v.pause();
+                  if (!v.getAttribute("src") && v.dataset.src) {
+                    v.preload = "auto";
+                    v.muted = true;
+                    v.playsInline = true;
+                    v.src = v.dataset.src;
+                  }
                 } else {
                   if (!v.paused) v.pause();
                   if (v.getAttribute("src") && (isMobileDec || !reviewsInView)) {
@@ -12777,7 +12789,7 @@
               if (!reviewsInView || accordionHovered || (modal && !modal.hidden)) return;
               autoAdvanceTimer = setInterval(() => {
                 selectReview(activeIdx + 1, false, true);
-              }, 3500);
+              }, 3000);
             };
 
             const renderList = () => {
@@ -12796,7 +12808,7 @@
                 const previewSrc = optAccVideo(item.url);
                 panel.innerHTML = `
               <img class="rv-acc-poster" src="${item.poster}" alt="${item.brand}" loading="lazy" decoding="async">
-              <video class="rv-acc-video" muted playsinline loop preload="none" data-src="${previewSrc}"></video>
+              <video class="rv-acc-video" autoplay muted playsinline loop preload="none" data-src="${previewSrc}"></video>
               <div class="rv-acc-scrim" aria-hidden="true"></div>
               <span class="rv-acc-badge">FEATURED CLIENT STORY</span>
               <button type="button" class="rv-acc-play" aria-label="Play ${item.brand} client story">
@@ -12865,8 +12877,8 @@
             };
 
             if (accordionEl) {
-              accordionEl.addEventListener("pointerenter", () => { accordionHovered = true; resetAutoAdvance(); });
-              accordionEl.addEventListener("pointerleave", () => { accordionHovered = false; resetAutoAdvance(); });
+              accordionEl.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { accordionHovered = true; resetAutoAdvance(); } });
+              accordionEl.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { accordionHovered = false; resetAutoAdvance(); } });
             }
 
             const updateProgressUI = () => {
@@ -12904,7 +12916,7 @@
                 syncInlineVideos();
                 resetAutoAdvance();
               });
-            }, { threshold: 0.14 });
+            }, { rootMargin: "250px 0px", threshold: 0.05 });
             io.observe(section);
 
             // Cinema Modal controls
