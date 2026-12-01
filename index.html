@@ -5354,13 +5354,13 @@
       background-color: #0d0c14;
     }
 
-    /* Work Section (#Choose) + Layered Rise (Brig Haus -> Work) + Wordmark Wipe with Photography */
+    /* Work Section (#Choose) + Centre Expansion (Brig Haus -> Work) + Wordmark Wipe */
     #Choose.section-choose {
       display: block !important;
       grid-template-rows: none !important;
-      margin-top: 0 !important;
-      height: 185svh !important;
-      min-height: 185svh !important;
+      margin-top: -100svh !important;
+      height: 215svh !important;
+      min-height: 215svh !important;
       background-color: transparent !important;
       overflow: clip !important;
       position: relative;
@@ -5372,104 +5372,69 @@
       top: 0 !important;
       height: 100svh !important;
       background-color: #000000 !important;
-      transform-origin: center top;
+      transform-origin: center center;
+    }
+
+    #Choose .choose_pin.is-centre-expanding {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100svh !important;
+      z-index: 24 !important;
+      will-change: clip-path, transform, opacity;
     }
 
     #Print .mask-scroll_pin {
-      transition: transform 620ms cubic-bezier(0.42, 0, 0.58, 1), opacity 620ms cubic-bezier(0.42, 0, 0.58, 1);
+      transform-origin: center center;
     }
 
-    #Print.is-layered-exiting .mask-scroll_pin {
-      transform: translate3d(0, -40px, 0);
-      opacity: 0.95;
-      will-change: transform, opacity;
-    }
-
-    #Choose.work-layered-pending .choose_pin {
-      transform: translate3d(0, 100%, 0);
-      opacity: 1;
-    }
-
-    #Choose.work-layered-active .choose_pin {
-      will-change: transform;
-      transition: transform 620ms cubic-bezier(0.42, 0, 0.58, 1);
-    }
-
-    #Choose.work-layered-pending .choose_title {
+    #Choose.work-centre-pending .choose_title {
       opacity: 0;
-      transform: translate3d(0, 32px, 0);
+      transform: translate3d(0, 28px, 0);
     }
 
-    #Choose.work-layered-pending .work-counter {
+    #Choose.work-centre-pending .work-counter,
+    #Choose.work-centre-pending #straight-gallery {
       opacity: 0;
-      transform: translate3d(0, 24px, 0);
-    }
-
-    #Choose.work-layered-pending #straight-gallery {
-      opacity: 0;
-      transform: translate3d(0, 24px, 0);
+      transform: translate3d(0, 20px, 0);
     }
 
     #Choose .choose_title {
-      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, transform 400ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #Choose .work-counter {
-      transition: opacity 420ms cubic-bezier(0.25, 1, 0.5, 1) 160ms, transform 420ms cubic-bezier(0.25, 1, 0.5, 1) 160ms;
+      transition: opacity 300ms cubic-bezier(0.25, 1, 0.5, 1) 45ms, transform 300ms cubic-bezier(0.25, 1, 0.5, 1) 45ms;
     }
 
     #Choose #straight-gallery {
-      transition: opacity 430ms cubic-bezier(0.25, 1, 0.5, 1) 200ms, transform 430ms cubic-bezier(0.25, 1, 0.5, 1) 200ms;
+      transition: opacity 320ms cubic-bezier(0.25, 1, 0.5, 1) 85ms, transform 320ms cubic-bezier(0.25, 1, 0.5, 1) 85ms;
     }
 
     @media screen and (max-width: 767px) {
-      #Print .mask-scroll_pin {
-        transition-duration: 400ms;
+      #Choose.work-centre-pending .choose_title {
+        transform: translate3d(0, 14px, 0);
       }
 
-      #Print.is-layered-exiting .mask-scroll_pin {
-        transform: translate3d(0, -16px, 0);
-      }
-
-      #Choose.work-layered-active .choose_pin {
-        transition-duration: 400ms;
-      }
-
-      #Choose.work-layered-pending .choose_title {
-        transform: translate3d(0, 18px, 0);
-      }
-
-      #Choose.work-layered-pending #straight-gallery {
-        transform: translate3d(0, 12px, 0);
+      #Choose.work-centre-pending #straight-gallery {
+        transform: translate3d(0, 10px, 0);
       }
 
       #Choose .choose_title {
-        transition-duration: 360ms;
-        transition-delay: 70ms;
+        transition-duration: 220ms;
       }
 
       #Choose #straight-gallery {
-        transition-duration: 380ms;
-        transition-delay: 100ms;
+        transition-duration: 220ms;
+        transition-delay: 25ms;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-
-      #Print.is-layered-exiting .mask-scroll_pin,
-      #Choose.work-layered-pending .choose_pin,
-      #Choose.work-layered-pending .choose_title,
-      #Choose.work-layered-pending .work-counter,
-      #Choose.work-layered-pending #straight-gallery {
+      #Choose.work-centre-pending .choose_title,
+      #Choose.work-centre-pending .work-counter,
+      #Choose.work-centre-pending #straight-gallery {
         transform: none !important;
-      }
-
-      #Choose.work-layered-pending .choose_pin {
-        opacity: 0;
-      }
-
-      #Choose.work-layered-active .choose_pin {
-        transition: opacity 250ms ease;
       }
     }
 
@@ -11742,48 +11707,138 @@
             });
           })();
 
-          // Layered Rise Transition (BRIG HAUS #Print -> Work #Choose) on desktop & mobile
-          (function initBrigToWorkLayeredRise() {
+          // 18 — Centre Expansion Transition (Brig Haus #Print -> Work #Choose) on desktop & mobile
+          (function initBrigToWorkCentreExpansion() {
             const printSec = document.getElementById("Print");
+            const printPin = printSec ? printSec.querySelector(".mask-scroll_pin") : null;
             const chooseSec = document.getElementById("Choose");
-            if (!chooseSec) return;
+            const choosePin = chooseSec ? chooseSec.querySelector(".choose_pin") : null;
+            if (!chooseSec || !choosePin) return;
 
-            let revealed = false;
-            let settleTimer = 0;
-            chooseSec.classList.add("work-layered-pending");
+            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+            const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-            const syncLayeredRise = () => {
+            let targetP = 0;
+            let currentP = 0;
+            let rafId = 0;
+            let ringRestarted = false;
+
+            function readProgress() {
               const vh = window.innerHeight || 900;
-              const isMobile = (window.innerWidth || 1440) < 768;
               const cRect = chooseSec.getBoundingClientRect();
+              const startTop = vh * 0.94;
+              return clamp01((startTop - cRect.top) / Math.max(200, startTop));
+            }
 
-              if (!revealed && cRect.top <= vh * 0.88) {
-                revealed = true;
-                clearTimeout(settleTimer);
-                chooseSec.classList.add("work-layered-active");
-                requestAnimationFrame(() => {
-                  if (printSec) printSec.classList.add("is-layered-exiting");
-                  chooseSec.classList.remove("work-layered-pending");
-                  if (window.__brigRestartWorkRing) {
-                    window.__brigRestartWorkRing();
-                    window.__brigRestartWorkRing = null;
-                  }
-                });
-                settleTimer = setTimeout(() => {
-                  chooseSec.classList.remove("work-layered-active");
-                }, isMobile ? 500 : 720);
-              } else if (revealed && cRect.top > vh * 0.96) {
-                revealed = false;
-                clearTimeout(settleTimer);
-                chooseSec.classList.remove("work-layered-active");
-                if (printSec) printSec.classList.remove("is-layered-exiting");
-                chooseSec.classList.add("work-layered-pending");
+            function renderFrame(p) {
+              const isMobile = (window.innerWidth || 1440) < 768;
+
+              if (p <= 0.01) {
+                choosePin.classList.remove("is-centre-expanding");
+                choosePin.style.clipPath = isMobile ? "inset(36% 14% 36% 14% round 16px)" : "inset(35% 31% 35% 31% round 24px)";
+                choosePin.style.opacity = "0";
+                choosePin.style.transform = "";
+                choosePin.style.pointerEvents = "none";
+                chooseSec.classList.add("work-centre-pending");
+                if (printPin) {
+                  printPin.style.transform = "";
+                  printPin.style.willChange = "";
+                }
+                return;
               }
+
+              if (p >= 0.96) {
+                choosePin.classList.remove("is-centre-expanding");
+                choosePin.style.clipPath = "";
+                choosePin.style.opacity = "1";
+                choosePin.style.transform = "";
+                choosePin.style.pointerEvents = "";
+                chooseSec.classList.remove("work-centre-pending");
+                if (printPin) {
+                  printPin.style.transform = "";
+                  printPin.style.willChange = "";
+                }
+                if (!ringRestarted && window.__brigRestartWorkRing) {
+                  ringRestarted = true;
+                  window.__brigRestartWorkRing();
+                  window.__brigRestartWorkRing = null;
+                }
+                return;
+              }
+
+              if (reduceMotion) {
+                choosePin.classList.add("is-centre-expanding");
+                choosePin.style.clipPath = "";
+                choosePin.style.opacity = p.toFixed(3);
+                choosePin.style.transform = "";
+                choosePin.style.pointerEvents = "";
+                chooseSec.classList.remove("work-centre-pending");
+                return;
+              }
+
+              choosePin.classList.add("is-centre-expanding");
+              choosePin.style.pointerEvents = "";
+
+              // Phase 01 (0..0.75): Subtle outgoing Brig Haus depth
+              if (printPin) {
+                const outP = easeInOutCubic(clamp01(p / 0.75));
+                const outScale = 1 - (isMobile ? 0.01 : 0.015) * outP;
+                const outTy = -(isMobile ? 6 : 12) * outP;
+                printPin.style.willChange = "transform";
+                printPin.style.transform = `translate3d(0, ${outTy.toFixed(1)}px, 0) scale(${outScale.toFixed(4)})`;
+              }
+
+              // Phase 02 (0.05..0.28): Centred rectangle appears (opacity 0->1, scale 0.96->1)
+              const appP = clamp01((p - 0.04) / 0.22);
+              const rectOp = appP;
+              const rectScale = 0.96 + 0.04 * appP;
+
+              // Phase 03 (0.25..0.85): Centre expansion 38vw x 30vh (72vw x 28vh mobile) -> 100%
+              const expP = easeInOutCubic(clamp01((p - 0.22) / 0.66));
+              const topBotStart = isMobile ? 36 : 35;
+              const leftRightStart = isMobile ? 14 : 31;
+              const radStart = isMobile ? 16 : 24;
+
+              const tb = topBotStart * (1 - expP);
+              const lr = leftRightStart * (1 - expP);
+              const rad = radStart * (1 - expP);
+
+              choosePin.style.opacity = rectOp.toFixed(3);
+              choosePin.style.transform = appP < 0.999 ? `scale(${rectScale.toFixed(4)})` : "";
+              choosePin.style.clipPath = `inset(${tb.toFixed(2)}% ${lr.toFixed(2)}% ${tb.toFixed(2)}% ${lr.toFixed(2)}% round ${rad.toFixed(1)}px)`;
+
+              // Phase 04-05 (0.55..0.95): Reveal Work heading + counter + gallery
+              if (p >= 0.55) {
+                chooseSec.classList.remove("work-centre-pending");
+              } else {
+                chooseSec.classList.add("work-centre-pending");
+              }
+            }
+
+            function tick() {
+              const isMobile = (window.innerWidth || 1440) < 768;
+              const k = isMobile ? 0.28 : 0.22;
+              currentP += (targetP - currentP) * k;
+              if (Math.abs(targetP - currentP) < 0.002) {
+                currentP = targetP;
+                renderFrame(currentP);
+                rafId = 0;
+                return;
+              }
+              renderFrame(currentP);
+              rafId = requestAnimationFrame(tick);
+            }
+
+            const onScroll = () => {
+              targetP = readProgress();
+              if (!rafId) rafId = requestAnimationFrame(tick);
             };
 
-            syncLayeredRise();
-            window.addEventListener("scroll", syncLayeredRise, { passive: true });
-            window.addEventListener("resize", syncLayeredRise, { passive: true });
+            currentP = targetP = readProgress();
+            renderFrame(currentP);
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", onScroll, { passive: true });
           })();
 
           // Fullscreen Wordmark Wipe Transition (Work #Choose -> Photography #photography)
@@ -11810,8 +11865,9 @@
             function readScrollP() {
               const vh = window.innerHeight || 900;
               const cRect = chooseSec.getBoundingClientRect();
+              const restOffset = vh * 0.30;
               const span = Math.max(240, vh * 0.85);
-              return clamp01(-cRect.top / span);
+              return clamp01((-cRect.top - restOffset) / span);
             }
 
             function renderWipe(p, exitFrac) {
