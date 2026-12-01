@@ -1294,8 +1294,7 @@
                 </div>
                 <div class="footer_content-box sp-e317">
                   <div class="footer_link-title sp-e320">Email</div>
-                  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=growwithbrig@gmail.com&amp;su=Project%20Enquiry%20%E2%80%94%20Brig%20Media"
-                    target="_blank" rel="noopener noreferrer" id="footer-email-link"
+                  <a href="mailto:growwithbrig@gmail.com" id="footer-email-link"
                     class="footer_link sp-e321"><span>growwithbrig@gmail.com</span></a>
                 </div>
                 <div class="footer_content-box sp-e317">
@@ -2943,19 +2942,50 @@
       flex-direction: column;
       gap: 0.45rem;
       position: relative;
+      min-width: 0;
+      width: 100%;
+      z-index: 1;
     }
 
-    .enquiry-field[data-field="service"],
-    .enquiry-field[data-field="event-date"],
-    .enquiry-field.is-dropdown-open,
     .enquiry-field.is-calendar-open {
-      z-index: 999 !important;
+      z-index: 1010 !important;
+    }
+
+    .enquiry-field.is-dropdown-open {
+      z-index: 1020 !important;
     }
 
     .enquiry-field[data-field="details"],
     .enquiry-form>div:last-child {
       z-index: 1 !important;
       position: relative;
+    }
+
+    @media screen and (max-width: 767px) {
+      .enquiry-overlay {
+        padding: 0.75rem;
+      }
+
+      .enquiry-modal {
+        width: 100%;
+        max-width: calc(100vw - 1.5rem);
+      }
+
+      .enquiry-modal .border-glow-inner {
+        padding: 1.25rem;
+        overflow-x: clip;
+        overflow-y: auto;
+        max-height: calc(100dvh - 1.5rem);
+      }
+
+      .enquiry-input,
+      .enquiry-textarea,
+      .enquiry-select-trigger,
+      .enquiry-date-field-box,
+      .enquiry-date-input {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
     }
 
     .enquiry-date-wrap {
@@ -3374,6 +3404,10 @@
       right: 0;
       top: calc(100% + 6px);
       z-index: 9999 !important;
+      max-height: min(320px, 44svh);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
       margin: 0;
       padding: 8px;
       list-style: none;
@@ -10567,6 +10601,7 @@
 
           const setDropdown = (open) => {
             dropdownOpen = Boolean(open);
+            if (dropdownOpen && typeof setCalendar === "function") setCalendar(false);
             serviceBtn.setAttribute("aria-expanded", String(dropdownOpen));
             serviceList.classList.toggle("is-open", dropdownOpen);
             serviceBtn.closest(".enquiry-field")?.classList.toggle("is-dropdown-open", dropdownOpen);
