@@ -2075,7 +2075,7 @@
       width: 100% !important;
       min-height: 100svh !important;
       height: auto !important;
-      margin-top: -100vh;
+      margin-top: 0 !important;
       padding: clamp(28px, 3.6vw, 56px) clamp(20px, 3.2vw, 56px) max(0px, env(safe-area-inset-bottom)) !important;
       background-color: #010d18 !important;
       background-image: radial-gradient(circle at 55% 48%, rgba(22, 24, 27, 0.92), #010d18 76%) !important;
@@ -4931,7 +4931,22 @@
     }
 
     /* Option B — Warm Ivory Editorial Redesign (#mobile-app) */
+    #mobile-app.section-control {
+      height: 340svh !important;
+      min-height: 340svh !important;
+    }
+
+    @media (max-width: 767px) {
+      #mobile-app.section-control {
+        height: 280svh !important;
+        min-height: 280svh !important;
+      }
+    }
+
     #mobile-app .control_pin {
+      position: sticky !important;
+      top: 0 !important;
+      height: 100svh !important;
       background-color: #F6F0EA !important;
       color: #30251F !important;
     }
@@ -6656,8 +6671,8 @@
     }
 
     #mobile-app.section-control {
-      height: 250svh !important;
-      min-height: 250svh !important;
+      height: 340svh !important;
+      min-height: 340svh !important;
       overflow: clip !important;
     }
 
@@ -7183,8 +7198,8 @@
       #mobile-app.section-control {
         display: block !important;
         grid-template-rows: none !important;
-        height: 210svh !important;
-        min-height: 210svh !important;
+        height: 280svh !important;
+        min-height: 280svh !important;
         position: relative !important;
         overflow: clip !important;
       }
@@ -9550,16 +9565,23 @@
 
           let lastStageStepAt = 0;
           let stageCooldownTimer = 0;
-          function syncSequentialStage(targetStage) {
+          function syncSequentialStage(targetStage, forceFinal) {
             if (targetStage === activeControlStep) return;
+            if (forceFinal && targetStage === 4) {
+              clearTimeout(stageCooldownTimer);
+              stageCooldownTimer = 0;
+              lastStageStepAt = performance.now();
+              setControlStep(4);
+              return;
+            }
             const now = performance.now();
             const elapsed = now - lastStageStepAt;
-            if (elapsed < 220) {
+            if (elapsed < 120) {
               if (!stageCooldownTimer) {
                 stageCooldownTimer = setTimeout(() => {
                   stageCooldownTimer = 0;
-                  syncSequentialStage(lastTargetStage);
-                }, Math.max(20, 220 - elapsed));
+                  syncSequentialStage(lastTargetStage, currentP >= 0.86);
+                }, Math.max(20, 120 - elapsed));
               }
               return;
             }
@@ -9572,14 +9594,14 @@
               clearTimeout(stageCooldownTimer);
               stageCooldownTimer = setTimeout(() => {
                 stageCooldownTimer = 0;
-                syncSequentialStage(lastTargetStage);
-              }, 220);
+                syncSequentialStage(lastTargetStage, currentP >= 0.86);
+              }, 120);
             }
           }
           let lastTargetStage = 1;
           window.__syncControlStage = (targetStage) => {
             lastTargetStage = clamp(targetStage, 1, 4);
-            syncSequentialStage(lastTargetStage);
+            syncSequentialStage(lastTargetStage, false);
           };
 
           function updateMascotOnScroll() {
@@ -9602,9 +9624,10 @@
               }
               return;
             }
-            const targetStage = Math.min(4, Math.max(1, Math.floor(currentP * 4) + 1));
+            const stageP = clamp(currentP / 0.78, 0, 0.999);
+            const targetStage = Math.min(4, Math.max(1, Math.floor(stageP * 4) + 1));
             lastTargetStage = targetStage;
-            syncSequentialStage(targetStage);
+            syncSequentialStage(targetStage, currentP >= 0.86);
           }
 
           updateMascotOnScroll();
