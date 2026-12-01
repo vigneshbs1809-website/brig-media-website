@@ -7097,6 +7097,29 @@
         display: none !important;
       }
 
+      /* iOS WebKit GPU memory safety: disable heavy SVG displacement & multi-blur compositing layers on mobile */
+      .hero-nav-glass,
+      .mobile-nav-drawer,
+      .hero-hamburger,
+      .sg-close-btn,
+      .cinema-modal,
+      .popup-order,
+      .order_wrap,
+      .popup-order_wrap {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+
+      .typo-portal__bg,
+      .typo-portal__wordmark,
+      .deliver-portal__card,
+      #Choose .sg-card,
+      .stats-mascot-silhouette,
+      #footer .footer_bg-stage,
+      #footer .footer_bg-layer {
+        will-change: auto !important;
+      }
+
     }
 
     /* Mobile (<= 767px): intentional grid hero + hamburger menu + touch targets */
@@ -8603,6 +8626,15 @@
             vid.defaultMuted = true;
             vid.muted = true;
             vid.addEventListener("playing", () => { vid.classList.add("is-playing"); });
+            vid.addEventListener("error", () => {
+              vid.classList.remove("is-playing");
+              cardObj.playPending = false;
+            });
+            vid.addEventListener("loadedmetadata", () => {
+              if (cardObj.savedTime > 0 && sgState.openIdx !== i) {
+                try { vid.currentTime = Math.min(cardObj.savedTime, 4.8); } catch { }
+              }
+            });
             vid.addEventListener("loadeddata", () => {
               if (sgState.phase !== "waiting" && vid.paused && !cardObj.playPending) {
                 cardObj.playPending = true;
@@ -8620,6 +8652,7 @@
               vid,
               idx: i,
               srcLoaded: false,
+              savedTime: 0,
               playPending: false,
               tx: 0, ty: 0, tz: 0,
               rx: 0, ry: 0, rz: 0,
@@ -8977,19 +9010,31 @@
                 c.tiltEl.style.transform = `translateZ(${c.rz.toFixed(1)}px) rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg)`;
               }
 
-              const shouldPlay = f > 0.5 && absR <= 78 && tabVisible && inView;
+              const isMobileDec = window.innerWidth <= 991;
+              const maxPlayAngle = isMobileDec ? 20 : 78;
+              const shouldPlay = f > 0.5 && absR <= maxPlayAngle && tabVisible && inView;
               if (shouldPlay || isOpen) {
                 if (!c.srcLoaded) {
                   c.srcLoaded = true;
-                  c.vid.preload = "auto";
+                  c.vid.preload = isMobileDec ? "metadata" : "auto";
                   if (c.vid.dataset.src) c.vid.src = c.vid.dataset.src;
                 }
                 if (c.vid.paused && !c.playPending) {
                   c.playPending = true;
                   c.vid.play().catch(() => { }).finally(() => { c.playPending = false; });
                 }
-              } else if (!c.vid.paused && !c.playPending) {
-                c.vid.pause();
+              } else {
+                if (!c.vid.paused && !c.playPending) {
+                  c.vid.pause();
+                }
+                if ((c.srcLoaded || c.vid.getAttribute("src")) && !isOpen && (isMobileDec || (!inView && !portalActive))) {
+                  c.savedTime = c.vid.currentTime || 0;
+                  c.vid.classList.remove("is-playing");
+                  c.vid.removeAttribute("src");
+                  c.vid.load();
+                  c.srcLoaded = false;
+                  c.playPending = false;
+                }
               }
             });
 
@@ -9024,6 +9069,21 @@
             }
           }
 
+          function releaseAllWorkVideos() {
+            sgCards.forEach((c) => {
+              if (sgState.openIdx === c.idx) return;
+              if (!c.vid.paused) c.vid.pause();
+              if (c.srcLoaded || c.vid.getAttribute("src")) {
+                c.savedTime = c.vid.currentTime || 0;
+                c.vid.classList.remove("is-playing");
+                c.vid.removeAttribute("src");
+                c.vid.load();
+                c.srcLoaded = false;
+                c.playPending = false;
+              }
+            });
+          }
+
           let sgRafId = 0;
           function resumeGalleryRaf() {
             if (!sgRafId) {
@@ -9049,10 +9109,20 @@
             const activeObs = new IntersectionObserver((entries) => {
               if (entries.some((e) => e.isIntersecting)) {
                 resumeGalleryRaf();
+              } else if (window.innerWidth <= 991 && (!window.__brigPortal || window.__brigPortal.p <= 0.001)) {
+                releaseAllWorkVideos();
               }
             }, { rootMargin: "300px 0px" });
             activeObs.observe(chooseSection);
           }
+
+          document.addEventListener("visibilitychange", () => {
+            if (document.hidden && window.innerWidth <= 991) {
+              releaseAllWorkVideos();
+            } else if (!document.hidden) {
+              resumeGalleryRaf();
+            }
+          });
 
           resumeGalleryRaf();
         }
@@ -9116,9 +9186,14 @@
           const shell = mobSec ? mobSec.querySelector(".mascot-frame-shell") : null;
           if (!mobSec || !canvas || !shell) return;
 
+          const isMobileCanvas = window.innerWidth <= 767;
+          if (isMobileCanvas) {
+            canvas.width = 677;
+            canvas.height = 376;
+          }
           const ctx = canvas.getContext("2d");
           const FRAME_COUNT = 6;
-          const frames = new Array(FRAME_COUNT);
+          let frames = new Array(FRAME_COUNT);
           let currentP = 0;
           let lastDrawnIdx = -1;
 
@@ -9158,6 +9233,7 @@
               const im = new Image();
               im.decoding = "async";
               im.onload = () => {
+                if (!mascotFramesLoaded) return;
                 lastDrawnIdx = -1;
                 renderAt(currentP);
               };
@@ -9165,26 +9241,37 @@
               frames[i] = im;
             }
           }
+          function releaseMascotFrames() {
+            if (!mascotFramesLoaded) return;
+            mascotFramesLoaded = false;
+            lastDrawnIdx = -1;
+            shell.classList.remove("has-canvas-frame");
+            frames = new Array(FRAME_COUNT);
+          }
 
           if ("IntersectionObserver" in window) {
             const mascotObs = new IntersectionObserver((entries) => {
               if (entries.some((e) => e.isIntersecting)) {
                 loadMascotFrames();
-                mascotObs.disconnect();
+              } else if (window.innerWidth <= 991) {
+                releaseMascotFrames();
               }
             }, { rootMargin: "900px 0px" });
             mascotObs.observe(mobSec);
           } else {
             loadMascotFrames();
           }
-          setTimeout(loadMascotFrames, 1200);
 
           function updateMascotOnScroll() {
             const vh = window.innerHeight || 900;
             const r = mobSec.getBoundingClientRect();
-            if (!mascotFramesLoaded && r.top < vh + 1200 && r.bottom > -400) {
+            const near = r.top < vh + 1100 && r.bottom > -500;
+            if (!mascotFramesLoaded && near) {
               loadMascotFrames();
+            } else if (mascotFramesLoaded && window.innerWidth <= 991 && (r.bottom < -700 || r.top > vh + 1600)) {
+              releaseMascotFrames();
             }
+            if (!near) return;
             const scrollable = Math.max(1, mobSec.offsetHeight - vh);
             currentP = clamp(-r.top / scrollable, 0, 1);
             renderAt(currentP);
@@ -12325,19 +12412,30 @@
             let autoAdvanceTimer = null;
 
             const syncInlineVideos = () => {
-              const allowPlay = reviewsInView && (!modal || modal.hidden);
+              const allowPlay = reviewsInView && !document.hidden && (!modal || modal.hidden);
+              const isMobileDec = window.innerWidth <= 991;
               panelVideos.forEach((v, i) => {
                 if (!v) return;
                 if (i === activeIdx && allowPlay) {
                   if (!v.getAttribute("src") && v.dataset.src) {
+                    v.preload = isMobileDec ? "metadata" : "auto";
                     v.src = v.dataset.src;
                   }
                   if (v.paused) v.play().catch(() => { });
-                } else if (!v.paused) {
-                  v.pause();
+                } else {
+                  if (!v.paused) v.pause();
+                  if (v.getAttribute("src") && (isMobileDec || !reviewsInView)) {
+                    v.classList.remove("is-playing");
+                    v.removeAttribute("src");
+                    v.load();
+                  }
                 }
               });
             };
+            document.addEventListener("visibilitychange", () => {
+              if (document.hidden && videoEl && !videoEl.paused) videoEl.pause();
+              syncInlineVideos();
+            });
 
             const resetAutoAdvance = () => {
               if (autoAdvanceTimer) {
@@ -12859,80 +12957,15 @@
           });
         }
       });
-    })();
-  </script>
-  <script>
-    (function initBrigAnalytics() {
-      "use strict";
-      const track = (eventName, params) => {
-        const payload = Object.assign({ event: eventName }, params || {});
-        if (Array.isArray(window.dataLayer)) {
-          window.dataLayer.push(payload);
-        }
-        if (typeof window.gtag === "function") {
-          window.gtag("event", eventName, params || {});
-        }
-      };
-      window.BrigAnalytics = { track };
-
-      document.addEventListener("click", (e) => {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-
-        if (target.closest("#enquire-idle, [data-enquiry-open]")) {
-          track("enquiry_popup_opened");
-          return;
-        }
-        const serviceOpt = target.closest("#eq-service-list .enquiry-option");
-        if (serviceOpt) {
-          track("enquiry_service_selected", {
-            service_category: serviceOpt.getAttribute("data-value") || "unknown"
+      window.addEventListener("pageshow", (ev) => {
+        if (ev.persisted) {
+          document.querySelectorAll(".faq-cutout-overlay, .stats-screen-layer, .faq-impact-layer, .deliver-portal, .typo-portal").forEach((el) => {
+            el.style.opacity = "0";
+            el.style.visibility = "hidden";
           });
-          return;
-        }
-        const waLink = target.closest('a[href*="wa.me"]');
-        if (waLink) {
-          track("whatsapp_enquiry_clicked", { source: "link" });
-          return;
-        }
-        const phoneLink = target.closest('a[href^="tel:"]');
-        if (phoneLink) {
-          track("phone_link_clicked");
-          return;
-        }
-        const workCard = target.closest("#work-gallery-3d .sg-card");
-        if (workCard) {
-          const title = workCard.querySelector(".sg-card-title")?.textContent?.trim() || "portfolio_item";
-          track("portfolio_project_viewed", { project_title: title });
-          return;
-        }
-        const filterBtn = target.closest("#photography .ph-filter-btn");
-        if (filterBtn) {
-          track("photography_gallery_interaction", {
-            action: "filter",
-            category: filterBtn.textContent?.trim() || "all"
-          });
-          return;
-        }
-        const photoTile = target.closest("#photography .ph-tile, #photography .ph-card");
-        if (photoTile) {
-          track("photography_gallery_interaction", {
-            action: "view_photo",
-            category: photoTile.getAttribute("data-category") || "featured"
-          });
-        }
-      }, { capture: true, passive: true });
-
-      const eqForm = document.getElementById("brig-enquiry-form");
-      eqForm?.addEventListener("submit", () => {
-        const service = (document.getElementById("eq-service-val")?.value || "").trim();
-        const hasEventDate = Boolean((document.getElementById("eq-date-val")?.value || "").trim());
-        if (service) {
-          track("whatsapp_enquiry_clicked", {
-            source: "enquiry_form",
-            service_category: service,
-            has_event_date: hasEventDate
-          });
+          if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
+            requestAnimationFrame(() => window.ScrollTrigger.refresh());
+          }
         }
       });
     })();
