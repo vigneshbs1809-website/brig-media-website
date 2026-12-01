@@ -6501,6 +6501,12 @@
     }
 
     #hero .hero_bg {
+      position: absolute !important;
+      inset: -60% !important;
+      width: 220% !important;
+      height: 220% !important;
+      transform-origin: 50% 50% !important;
+      transform: scale3d(0.454545, 0.454545, 1);
       will-change: transform;
     }
 
@@ -9897,11 +9903,11 @@
         };
         heroProbeImg.src = window.innerWidth <= 768 ? "assets/hero-clean-mobile.webp?v=4" : "assets/hero-clean.webp?v=4";
 
-        let lensGeo = { x: 0, y: 0, maxR: 1200, span: 300 };
+        let lensGeo = { x: 0, y: 0, maxR: 1200, span: 300, W: 1440, H: 900 };
         function measureHeroLens() {
           if (!heroSection || !heroBg || !heroTrack) return;
-          const W = heroBg.clientWidth || window.innerWidth;
-          const H = heroBg.clientHeight || window.innerHeight;
+          const W = heroSection.clientWidth || window.innerWidth;
+          const H = heroSection.clientHeight || window.innerHeight;
           const posY = window.innerWidth <= 767 ? 0.44 : 0.5;
           let drawW, drawH;
           if (W / Math.max(1, H) > heroImgRatio) {
@@ -9917,14 +9923,14 @@
           const ly = offY + drawH * 0.575;
           const maxR = Math.hypot(Math.max(lx, W - lx), Math.max(ly, H - ly)) * 1.06;
           const span = Math.max(1, heroTrack.offsetHeight - heroSection.offsetHeight);
-          lensGeo = { x: lx, y: ly, maxR, span };
-          heroBg.style.transformOrigin = `${lx.toFixed(1)}px ${ly.toFixed(1)}px`;
+          lensGeo = { x: lx, y: ly, maxR, span, W, H };
+          heroBg.style.transformOrigin = "50% 50%";
         }
 
         function updateHeroLens() {
           if (!heroSection || !heroBg || !servicesSection) return;
           if (heroReduceMotion) {
-            heroBg.style.transform = "none";
+            heroBg.style.transform = "scale3d(0.454545, 0.454545, 1)";
             heroSection.style.maskImage = "";
             heroSection.style.webkitMaskImage = "";
             heroSection.style.opacity = "";
@@ -9934,10 +9940,14 @@
           }
           const p = clamp(window.scrollY / lensGeo.span, 0, 1);
 
-          // 0..100%: crisp HD camera zoom centered on the lens (bounded max scale for razor-sharp clarity)
-          const maxZoomAdd = window.innerWidth < 768 ? 1.15 : 1.55;
-          const zoomScale = 1 + p * maxZoomAdd;
-          heroBg.style.transform = `scale3d(${zoomScale.toFixed(4)}, ${zoomScale.toFixed(4)}, 1)`;
+          // 0..100%: 2.2x pre-rasterized layer scaled from 0.454545 -> 1.0 so GPU never upscales past 1:1
+          const BASE_S = 1 / 2.2;
+          const maxZoomAdd = window.innerWidth < 768 ? 1.15 : 1.20;
+          const zoomFactor = 1 + p * maxZoomAdd;
+          const s = BASE_S * zoomFactor;
+          const tx = -(lensGeo.x - lensGeo.W * 0.5) * (zoomFactor - 1);
+          const ty = -(lensGeo.y - lensGeo.H * 0.5) * (zoomFactor - 1);
+          heroBg.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale3d(${s.toFixed(5)}, ${s.toFixed(5)}, 1)`;
 
           // 0..32%: fade hero typography, logo & nav smoothly
           const uiFade = clamp(p / 0.32, 0, 1);
