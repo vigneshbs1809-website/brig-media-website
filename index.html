@@ -6740,13 +6740,20 @@
 
       /* Services */
       #Characteristics.section-feauture-scroll {
-        min-height: auto !important;
-        padding: clamp(56px, 8vw, 88px) var(--page-gutter) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        grid-template-rows: none !important;
+        height: 100svh !important;
+        min-height: 100svh !important;
+        max-height: 100svh !important;
+        overflow: hidden !important;
+        padding: clamp(24px, 5vw, 48px) var(--page-gutter) !important;
       }
 
       #Characteristics .services-depth-wrap {
         width: 100%;
-        gap: 24px;
+        gap: 18px;
       }
 
       #Characteristics .depth-carousel {
@@ -6754,10 +6761,69 @@
         overflow: hidden;
       }
 
+      /* Brig Haus (#Print) Mobile Layout & Reveal */
+      #Print.section-mask-scroll {
+        display: block !important;
+        grid-template-rows: none !important;
+        height: 220svh !important;
+        min-height: 220svh !important;
+        margin-top: -100svh !important;
+      }
+
+      #Print .mask-scroll_pin {
+        position: sticky !important;
+        top: 0 !important;
+        height: 100svh !important;
+        min-height: 540px !important;
+        overflow: hidden !important;
+      }
+
+      #Print .mask-scroll_screen.is-1 {
+        position: relative !important;
+        height: 100svh !important;
+        min-height: 540px !important;
+        padding: max(20px, env(safe-area-inset-top)) var(--page-gutter) max(18px, env(safe-area-inset-bottom)) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        box-sizing: border-box !important;
+      }
+
+      #Print .scroll-mask_title {
+        font-size: clamp(2.5rem, 11.5vw, 4.5rem) !important;
+        line-height: 0.96 !important;
+      }
+
+      #Print .brig-haus_subhead {
+        margin-top: clamp(0.75rem, 2svh, 1.5rem) !important;
+        font-size: clamp(1.35rem, 5.2vw, 2.25rem) !important;
+      }
+
+      #Print .brig-haus_desc {
+        margin-top: clamp(0.5rem, 1.2svh, 0.875rem) !important;
+        font-size: clamp(0.875rem, 3.6vw, 1.05rem) !important;
+        line-height: 1.42 !important;
+      }
+
+      #Print .brig-haus-stack-wrap {
+        flex: 1 1 auto !important;
+        min-height: 220px !important;
+        height: auto !important;
+        max-height: 50svh !important;
+        margin: clamp(0.75rem, 2svh, 1.25rem) auto 0 !important;
+      }
+
+      #Print .mask-scroll_markers {
+        display: none !important;
+      }
+
       /* Work */
       #Choose.section-choose {
+        display: block !important;
+        grid-template-rows: none !important;
         height: 200svh !important;
         min-height: 540px !important;
+        overflow: clip !important;
       }
 
       @media screen and (max-width: 767px) {
@@ -6794,6 +6860,7 @@
       /* FAQ */
       #presets.section-presets {
         min-height: auto !important;
+        margin-top: 0 !important;
       }
 
       #presets .presets_pin {
@@ -6805,7 +6872,21 @@
         min-height: auto !important;
         padding: clamp(56px, 8vw, 88px) var(--page-gutter) !important;
         justify-content: flex-start !important;
-        gap: 28px !important;
+        gap: 24px !important;
+      }
+
+      #presets .presets_pin.is-cutout-pinned {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        height: 100svh !important;
+        min-height: 100svh !important;
+        z-index: 25 !important;
+        background-color: #E8DCCB !important;
+        opacity: 1 !important;
+        overflow: hidden !important;
       }
 
       #presets .presets_title {
@@ -6815,30 +6896,60 @@
         left: auto !important;
         right: auto !important;
         order: -1;
-        margin: 0 auto 24px !important;
+        margin: 0 auto 12px !important;
         text-align: center !important;
-        font-size: clamp(36px, 12.1vw, 112px) !important;
-        line-height: 0.98 !important;
-        letter-spacing: -0.06em !important;
+        font-size: clamp(38px, 11.5vw, 56px) !important;
+        line-height: 0.96 !important;
+        letter-spacing: -0.055em !important;
       }
 
       #presets .presets_text-row,
       #presets .presets_text-row--bottom {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
+      }
+
+      #presets .presets_text {
+        font-size: clamp(16px, 4.2vw, 19px) !important;
+        line-height: 1.4 !important;
+        max-width: 100% !important;
       }
 
       #presets .faq-folder-wrap {
-        padding: 12px 0 !important;
+        padding: 72px 0 24px !important;
         max-width: 100%;
-        overflow: hidden;
+        width: 100%;
+        overflow: visible !important;
       }
 
-      /* iPhone Scroll Section (#mobile-app): sticky scroll-driven 4 stages without overlap */
+      #presets .faq-folder-hint {
+        font-size: clamp(12px, 3.4vw, 14px) !important;
+      }
+
+      /* iPhone Scroll Section (#mobile-app): sticky scroll-driven 4 stages without grid overflow */
       #mobile-app.section-control {
-        height: 320svh !important;
+        display: block !important;
+        grid-template-rows: none !important;
+        height: 260svh !important;
+        min-height: 260svh !important;
         position: relative !important;
+        overflow: clip !important;
+      }
+
+      #mobile-app .control_pin.is-stats-pinned {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 27 !important;
+      }
+
+      #footer.footer {
+        margin-top: 0 !important;
+        z-index: 30 !important;
+        min-height: auto !important;
+        height: auto !important;
       }
 
       #mobile-app .control_pin {
@@ -6983,13 +7094,7 @@
       }
 
       #mobile-app .control_markers {
-        display: flex !important;
-        flex-direction: column !important;
-        position: absolute !important;
-        inset: 0 !important;
-        height: 100% !important;
-        pointer-events: none !important;
-        visibility: hidden !important;
+        display: none !important;
       }
 
     }
@@ -7133,6 +7238,13 @@
         (function initBrigHausReveal() {
           const sec = document.querySelector(".section-mask-scroll");
           if (!sec) return;
+          const revealNow = () => {
+            if (sec.classList.contains("is-revealed")) return;
+            const r = sec.getBoundingClientRect();
+            if (r.top <= (window.innerHeight || 900) * 0.72 && r.bottom > 0) {
+              sec.classList.add("is-revealed");
+            }
+          };
           const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
@@ -7140,8 +7252,10 @@
                 io.disconnect();
               }
             });
-          }, { threshold: 0.15 });
+          }, { threshold: 0.02 });
           io.observe(sec);
+          window.addEventListener("scroll", revealNow, { passive: true });
+          revealNow();
         })();
 
         // React Bits ScrollStack (Vanilla JS port) inside Brig Haus slide
@@ -7649,7 +7763,13 @@
             return el;
           });
 
-          const getScale = () => (window.innerWidth >= 1100 ? 1.65 : window.innerWidth >= 800 ? 1.35 : window.innerWidth >= 560 ? 1.05 : 0.85);
+          const getScale = () => {
+            const vw = window.innerWidth || 1440;
+            if (vw >= 1100) return 1.65;
+            if (vw >= 800) return 1.35;
+            const targetW = Math.min(340, Math.max(240, vw * 0.78));
+            return targetW / 224;
+          };
           let g = {};
           const updateGeometry = () => {
             const scale = getScale();
@@ -7781,9 +7901,31 @@
             const floor = g.tabH + g.h - 5 * g.scale - g.docH / 2;
             const mid = (inside - 1) / 2;
             if (phase === "open") {
+              const vw = window.innerWidth || 1440;
+              if (vw < 768) {
+                const cols = 3;
+                const col = rank % cols;
+                const row = Math.floor(rank / cols);
+                const maxSpan = vw * 0.88;
+                const gap = 10 * g.scale;
+                const fit = clamp((maxSpan - gap * (cols - 1)) / (cols * g.docW), 0.56, 0.78);
+                const cardW = g.docW * fit;
+                const cardH = g.docH * fit;
+                const stepX = cardW + gap;
+                const rowStepY = cardH * 0.82;
+                const baseTop = g.tabH - cardH * 0.92;
+                return {
+                  x: g.w / 2 + (col - 1) * stepX,
+                  y: baseTop + row * rowStepY + SPREAD_DROP[rank] * g.h * 0.25,
+                  z: row * 4,
+                  r: SPREAD_TURN[rank] * 0.45,
+                  ry: 0,
+                  s: fit
+                };
+              }
               const lift = g.tabH - g.h * 0.1;
               const gap = 14 * g.scale;
-              const maxSpan = Math.min(window.innerWidth * 0.92, g.w * 3.35);
+              const maxSpan = Math.min(vw * 0.92, g.w * 3.35);
               const fit = Math.min(1.04, (maxSpan - gap * (inside - 1)) / (inside * g.docW));
               const step = g.docW * fit + gap;
               return {
@@ -7905,8 +8047,11 @@
             const hover = state.hoveredItem;
             const hovering = !drag && hover >= 0 ? state.items[hover] : null;
             const lead = hovering && hovering.place === "inside" && phase === "open" ? placeFlap(hovering.rank, inside, "open") : null;
-            const focusScale = clamp(((g.tabH + g.h) * 1.25) / g.docH, 1.35, 2.25);
-            const focusY = g.tabH + g.h * 0.36;
+            const vwNow = window.innerWidth || 1440;
+            const focusScale = vwNow < 768
+              ? clamp((vwNow * 0.84) / g.docW, 1.35, 2.15)
+              : clamp(((g.tabH + g.h) * 1.25) / g.docH, 1.35, 2.25);
+            const focusY = vwNow < 768 ? g.tabH + g.h * 0.28 : g.tabH + g.h * 0.36;
 
             state.items.forEach((item, index) => {
               let target, omega = itemOmega, damping = zeta, lift = 0, fade = 1, magnet = false;
@@ -8053,7 +8198,7 @@
             wake();
           });
 
-          window.addEventListener("pointerup", (e) => {
+          const finishPointerDrag = (e) => {
             state.pressed = false;
             const drag = state.drag;
             if (drag && e.pointerId === drag.id) {
@@ -8064,15 +8209,17 @@
                 root.removeAttribute("data-dragging");
                 const time = performance.now() / 1000;
                 const [vx, vy] = velocityOf(drag.samples);
-                if (overFolder(state.deskX, state.deskY)) {
+                if (e.type === "pointercancel" || overFolder(state.deskX, state.deskY)) {
                   const entering = it.place === "out" || it.elevated;
                   it.place = "inside";
                   if (entering && !reduce) { it.insertUntil = time + 0.24; state.receiveUntil = it.insertUntil + 0.14; }
                   it.elevated = false;
                 } else {
+                  const vwNow = window.innerWidth || 1440;
+                  const maxOffX = vwNow < 768 ? Math.max(g.w * 0.35, vwNow * 0.36) : 1200;
                   it.place = "out"; it.elevated = true;
-                  it.outX = state.deskX + drag.grabX + clamp(vx, -2400, 2400) * 0.09;
-                  it.outY = state.deskY + drag.grabY + clamp(vy, -2400, 2400) * 0.09;
+                  it.outX = clamp(state.deskX + drag.grabX + clamp(vx, -2400, 2400) * 0.09, g.w * 0.5 - maxOffX, g.w * 0.5 + maxOffX);
+                  it.outY = clamp(state.deskY + drag.grabY + clamp(vy, -2400, 2400) * 0.09, -g.h * 0.9, g.tabH + g.h * 1.1);
                   it.outR = clamp(it.r.value * 0.5 + clamp(vx, -2400, 2400) * 0.003 + DROP_TURN[drag.index % 6] * 0.6, -12, 12);
                   it.outS = drag.scale;
                   state.dropCount += 1; it.outOrder = state.dropCount;
@@ -8081,7 +8228,10 @@
               }
             }
             wake();
-          });
+          };
+          window.addEventListener("pointerup", finishPointerDrag);
+          window.addEventListener("pointercancel", finishPointerDrag);
+          root.addEventListener("lostpointercapture", finishPointerDrag);
 
           document.addEventListener("pointerdown", (e) => {
             if (root.contains(e.target)) return;
@@ -9462,7 +9612,7 @@
           const trackRect = portalTrack.getBoundingClientRect();
           const svcRect = servicesSection.getBoundingClientRect();
           const trackDocTop = trackRect.top + window.scrollY;
-          const padBottom = Math.max(1, portalTrack.offsetHeight - servicesSection.offsetHeight);
+          const padBottom = Math.max(160, portalTrack.offsetHeight - servicesSection.offsetHeight);
           const startY = trackDocTop;
           const span = padBottom;
 
@@ -9515,8 +9665,11 @@
             svcControls.forEach((el) => { el.style.opacity = ""; });
             if (svcStage) { svcStage.style.opacity = ""; svcStage.style.transform = ""; }
             portalLayer.style.opacity = "0";
+            portalLayer.style.visibility = "hidden";
             return;
           }
+
+          portalLayer.style.visibility = "visible";
 
           // Phase 1 (0-20%): fade Services header & controls, subtly scale card stack 1 -> 0.95
           const p1 = clamp(p / 0.22, 0, 1);
@@ -9568,6 +9721,8 @@
             servicesSection.style.opacity = "0";
             servicesSection.style.pointerEvents = "none";
             portalTrack.style.pointerEvents = "none";
+            portalLayer.style.opacity = "0";
+            portalLayer.style.visibility = "hidden";
           } else {
             servicesSection.style.opacity = "1";
             servicesSection.style.pointerEvents = "";
@@ -11537,6 +11692,7 @@
 
             const resetFixedPin = () => {
               if (!presetsPin) return;
+              presetsPin.classList.remove("is-cutout-pinned");
               presetsPin.style.position = "";
               presetsPin.style.top = "";
               presetsPin.style.bottom = "";
@@ -11558,6 +11714,7 @@
               // Before #presets reaches startTop, keep #client-reviews normal with zero gap
               if (pRect.top > startTop) {
                 overlay.style.opacity = "0";
+                overlay.style.visibility = "hidden";
                 maskClear.setAttribute("opacity", "0");
                 resetFixedPin();
                 presetsSec.style.zIndex = "";
@@ -11566,6 +11723,7 @@
                 if (reviewsSec) reviewsSec.style.backgroundColor = "";
                 if (reviewsContainer) {
                   reviewsContainer.style.opacity = "";
+                  reviewsContainer.style.visibility = "";
                   reviewsContainer.style.transform = "";
                 }
                 return;
@@ -11574,6 +11732,7 @@
               // Once #presets itself reaches top: 0, release fixed pin seamlessly into normal document flow
               if (pRect.top <= 0) {
                 overlay.style.opacity = "0";
+                overlay.style.visibility = "hidden";
                 maskClear.setAttribute("opacity", "0");
                 resetFixedPin();
                 presetsSec.style.zIndex = "8";
@@ -11597,6 +11756,7 @@
                 }
                 if (reviewsContainer) {
                   reviewsContainer.style.opacity = "0";
+                  reviewsContainer.style.visibility = "hidden";
                   reviewsContainer.style.transform = "";
                 }
                 return;
@@ -11605,6 +11765,7 @@
               // Keep the REAL FAQ page pinned at top: 0 behind the FAQ cutout while #presets scrolls up to top: 0
               presetsSec.style.zIndex = "25";
               if (presetsPin) {
+                presetsPin.classList.add("is-cutout-pinned");
                 presetsPin.style.position = "fixed";
                 presetsPin.style.top = "0";
                 presetsPin.style.bottom = "0";
@@ -11622,11 +11783,13 @@
               // Keep charcoal veil opaque around the FAQ cutout until Phase 4 fade-out (0.78 -> 1.0)
               const exitOp = p >= 0.78 ? 1 - Math.min(1, (p - 0.78) / 0.22) : 1;
               overlay.style.opacity = exitOp.toFixed(3);
+              overlay.style.visibility = exitOp > 0.005 ? "visible" : "hidden";
 
               if (reviewsContainer) {
-                const revFade = Math.min(1, p / 0.44);
+                const revFade = Math.min(1, p / 0.36);
                 const revShift = (isMobile ? 18 : 28) * revFade;
                 reviewsContainer.style.opacity = (1 - revFade).toFixed(3);
+                reviewsContainer.style.visibility = revFade >= 0.99 ? "hidden" : "visible";
                 reviewsContainer.style.transform = `translate3d(0, -${revShift.toFixed(1)}px, 0)`;
               }
               if (reviewsSec) {
@@ -11763,6 +11926,7 @@
               // Before #impact enters viewport, keep layer hidden & FAQ untouched
               if (iRect.top >= startTop) {
                 layer.style.opacity = "0";
+                layer.style.visibility = "hidden";
                 resetImpactStagePin();
                 if (realImpactTitle) realImpactTitle.style.opacity = "";
                 faqTexts.forEach((el) => {
@@ -11777,10 +11941,13 @@
               // Once #impact itself reaches top: 0, release fixed pin seamlessly into existing Impact ScrollExpand
               if (iRect.top <= 0) {
                 layer.style.opacity = "0";
+                layer.style.visibility = "hidden";
                 resetImpactStagePin();
                 if (realImpactTitle) realImpactTitle.style.opacity = "";
                 return;
               }
+
+              layer.style.visibility = "visible";
 
               const p = Math.min(1, Math.max(0, (startTop - iRect.top) / span));
 
@@ -11933,6 +12100,7 @@
             const resetMobPin = () => {
               mobSec.style.zIndex = "";
               if (!controlPin) return;
+              controlPin.classList.remove("is-stats-pinned");
               controlPin.style.position = "";
               controlPin.style.top = "";
               controlPin.style.left = "";
@@ -11952,6 +12120,8 @@
 
               if (mRect.top >= startTop) {
                 layer.style.opacity = "0";
+                layer.style.visibility = "hidden";
+                if (silEl) silEl.style.opacity = "0";
                 resetMobPin();
                 if (impactOverlay) {
                   impactOverlay.style.opacity = "";
@@ -11961,6 +12131,8 @@
 
               if (mRect.top <= 0) {
                 layer.style.opacity = "0";
+                layer.style.visibility = "hidden";
+                if (silEl) silEl.style.opacity = "0";
                 resetMobPin();
                 if (controlTitle) {
                   controlTitle.style.opacity = "1";
@@ -11974,6 +12146,7 @@
               // Pin #mobile-app stage at top: 0 with solid #F6F0EA canvas so #impact never bleeds through while mRect.top > 0
               mobSec.style.zIndex = "27";
               if (controlPin) {
+                controlPin.classList.add("is-stats-pinned");
                 controlPin.style.position = "fixed";
                 controlPin.style.top = "0";
                 controlPin.style.left = "0";
@@ -11986,6 +12159,7 @@
               // Keep layer visible until p = 0.96, then hand off cleanly to pinned controlPin
               const exitOp = p >= 0.90 ? 1 - Math.min(1, (p - 0.90) / 0.10) : 1;
               layer.style.opacity = exitOp.toFixed(3);
+              layer.style.visibility = exitOp > 0.005 ? "visible" : "hidden";
 
               // Phase 1-2 (0 -> 0.45): fade Impact overlay & converge left/right (or top/bottom on mobile) cards to center
               if (impactOverlay) {
@@ -12020,10 +12194,10 @@
               const pCenterY = geo.pTop + pH * 0.5;
 
               if (silEl) {
-                const silIn = Math.min(1, Math.max(0, (p - 0.30) / 0.14));
-                const silOut = p >= 0.72 ? 1 - Math.min(1, (p - 0.72) / 0.16) : 1;
-                const morphP = Math.min(1, Math.max(0, (p - 0.36) / 0.36));
-                const silScale = 0.78 + 0.34 * morphP;
+                const silIn = Math.min(1, Math.max(0, (p - 0.44) / 0.14));
+                const silOut = p >= 0.74 ? 1 - Math.min(1, (p - 0.74) / 0.16) : 1;
+                const morphP = Math.min(1, Math.max(0, (p - 0.44) / 0.30));
+                const silScale = 0.80 + 0.30 * morphP;
                 silEl.style.transform = `translate3d(-50%, -50%, 0) scale(${silScale.toFixed(4)})`;
                 silEl.style.opacity = (silIn * silOut).toFixed(3);
               }
