@@ -5334,44 +5334,84 @@
       transform-origin: center top;
     }
 
-    #Choose.work-editorial-pending .work-header-bar {
+    #Choose.work-editorial-pending .choose_title {
       opacity: 0;
-      transform: translate3d(0, 30px, 0);
+      transform: translate3d(0, 35px, 0);
+    }
+
+    #Choose.work-editorial-pending .work-counter {
+      opacity: 0;
+      transform: translate3d(0, 15px, 0);
     }
 
     #Choose.work-editorial-pending #straight-gallery {
       opacity: 0;
-      transform: translate3d(0, 24px, 0);
+      transform: translate3d(0, 25px, 0);
+    }
+
+    #Choose .choose_title {
+      transition: opacity 400ms cubic-bezier(0.215, 0.61, 0.355, 1), transform 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    #Choose .work-counter {
+      transition: opacity 250ms cubic-bezier(0.215, 0.61, 0.355, 1) 80ms, transform 250ms cubic-bezier(0.215, 0.61, 0.355, 1) 80ms;
+    }
+
+    #Choose #straight-gallery {
+      transition: opacity 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 120ms, transform 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 120ms;
     }
 
     @media screen and (max-width: 767px) {
-      #Choose.work-editorial-pending .work-header-bar {
+      #Choose.work-editorial-pending .choose_title {
         transform: translate3d(0, 18px, 0);
       }
 
       #Choose.work-editorial-pending #straight-gallery {
         transform: translate3d(0, 12px, 0);
       }
-    }
 
-    #Choose .work-header-bar {
-      transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+      #Choose .choose_title {
+        transition-duration: 320ms;
+      }
 
-    #Choose #straight-gallery {
-      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, transform 400ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+      #Choose #straight-gallery {
+        transition: opacity 360ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 90ms, transform 360ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 90ms;
+      }
     }
 
     #photography.section-photography {
       position: relative;
       z-index: 6;
-      margin-top: -48px !important;
+      margin-top: -80px !important;
       will-change: transform, opacity;
     }
 
+    #photography.ph-content-pending .ph-eyebrow,
+    #photography.ph-content-pending .ph-title,
+    #photography.ph-content-pending .ph-subtitle,
+    #photography.ph-content-pending .ph-collection-wrap,
+    #photography.ph-content-pending #ph-exhibition-grid {
+      opacity: 0;
+      transform: translate3d(0, 15px, 0);
+    }
+
+    #photography .ph-eyebrow,
+    #photography .ph-title,
+    #photography .ph-subtitle,
+    #photography .ph-collection-wrap,
+    #photography #ph-exhibition-grid {
+      transition: opacity 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    #photography .ph-eyebrow { transition-delay: 0ms; }
+    #photography .ph-title { transition-delay: 50ms; }
+    #photography .ph-subtitle { transition-delay: 100ms; }
+    #photography .ph-collection-wrap { transition-delay: 150ms; }
+    #photography #ph-exhibition-grid { transition-delay: 200ms; }
+
     @media screen and (max-width: 767px) {
       #photography.section-photography {
-        margin-top: -24px !important;
+        margin-top: -32px !important;
       }
     }
 
@@ -7592,7 +7632,7 @@
       }
 
       #photography.section-photography {
-        margin-top: -24px !important;
+        margin-top: -32px !important;
         opacity: 1 !important;
         pointer-events: auto !important;
       }
@@ -11655,6 +11695,8 @@
 
             const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
             const smoothstep = (t) => t * t * (3 - 2 * t);
+            let contentRevealed = false;
+            if (!reduceMotion) photoSec.classList.add("ph-content-pending");
 
             const applyOverlap = () => {
               if (reduceMotion) {
@@ -11664,6 +11706,7 @@
                 const p = smoothstep(clamp01((vh - cBottom) / Math.max(200, vh * 0.85)));
                 photoSec.style.opacity = (0.85 + 0.15 * p).toFixed(3);
                 photoSec.style.transform = "";
+                photoSec.classList.remove("ph-content-pending");
                 if (choosePin) {
                   choosePin.style.opacity = (1 - 0.10 * p).toFixed(3);
                   choosePin.style.transform = "";
@@ -11678,13 +11721,21 @@
               const rawP = clamp01((vh - cBottom) / span);
               const p = smoothstep(rawP);
 
-              const inShift = (isMobile ? 24 : 48) * (1 - p);
+              const inShift = (isMobile ? 32 : 80) * (1 - p);
               photoSec.style.opacity = (0.94 + 0.06 * p).toFixed(3);
               photoSec.style.transform = p >= 0.995 ? "" : `translate3d(0, ${inShift.toFixed(1)}px, 0)`;
 
+              if (!contentRevealed && rawP >= 0.18) {
+                contentRevealed = true;
+                photoSec.classList.remove("ph-content-pending");
+              } else if (contentRevealed && rawP <= 0.02) {
+                contentRevealed = false;
+                photoSec.classList.add("ph-content-pending");
+              }
+
               if (choosePin) {
-                const outShift = (isMobile ? 12 : 24) * p;
-                const outScale = 1 - (isMobile ? 0.01 : 0.015) * p;
+                const outShift = (isMobile ? 16 : 30) * p;
+                const outScale = 1 - (isMobile ? 0.012 : 0.015) * p;
                 const outOp = 1 - 0.10 * p;
                 choosePin.style.opacity = outOp.toFixed(3);
                 choosePin.style.transform = p <= 0.005
