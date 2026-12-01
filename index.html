@@ -1310,6 +1310,10 @@
             <h2 class="footer_title sp-e312">We Create <span class="no-wrap-footer sp-e313">Attention.</span></h2>
           </div>
         </div>
+        <div class="footer_copyright-bar">
+          <p class="footer_copyright">© 2026 Brig Media. Creative Media Agency.</p>
+          <p class="footer_signature">CRAFTED WITH ATTENTION.</p>
+        </div>
       </footer>
     </main>
   </div>
@@ -2179,7 +2183,7 @@
       min-height: 100svh !important;
       height: auto !important;
       margin-top: -100vh;
-      padding: clamp(28px, 3.6vw, 56px) clamp(20px, 3.2vw, 56px) max(clamp(28px, 3.4vw, 48px), env(safe-area-inset-bottom)) !important;
+      padding: clamp(28px, 3.6vw, 56px) clamp(20px, 3.2vw, 56px) max(0px, env(safe-area-inset-bottom)) !important;
       background-color: #010d18 !important;
       background-image: radial-gradient(circle at 55% 48%, rgba(22, 24, 27, 0.92), #010d18 76%) !important;
       color: #fffdff !important;
@@ -2492,6 +2496,42 @@
       letter-spacing: inherit !important;
     }
 
+    #footer .footer_copyright-bar {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-top: clamp(20px, 2.5vw, 36px);
+      padding: 52px 0;
+      border-top: 1px solid rgba(246, 240, 234, 0.14);
+      background: transparent;
+    }
+
+    #footer .footer_copyright,
+    #footer .footer_signature {
+      margin: 0;
+      font-family: "General Sans", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.4;
+      color: rgba(246, 240, 234, 0.56);
+    }
+
+    #footer .footer_copyright {
+      letter-spacing: normal;
+      text-align: left;
+    }
+
+    #footer .footer_signature {
+      letter-spacing: 3.8px;
+      text-transform: uppercase;
+      text-align: right;
+      white-space: nowrap;
+    }
+
     /* Responsive Breakpoints (320px -> 3840px) */
     @media screen and (min-width: 1024px) and (max-width: 1439px) {
       #footer .footer_wordmark {
@@ -2530,13 +2570,48 @@
       #footer .footer_bg-layer {
         background-position: 56% 48%;
       }
+
+      #footer .footer_copyright-bar {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        padding: 44px 0;
+      }
+
+      #footer .footer_copyright,
+      #footer .footer_signature {
+        font-size: 16px;
+      }
     }
 
     @media screen and (max-width: 767px) {
       #footer.footer {
-        padding: 48px 22px max(56px, env(safe-area-inset-bottom)) !important;
+        padding: 48px 20px max(0px, env(safe-area-inset-bottom)) !important;
         min-height: 92svh !important;
         height: auto !important;
+      }
+
+      #footer .footer_copyright-bar {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 22px;
+        margin-top: 28px;
+        padding: 42px 0;
+        border-top: 1px solid rgba(255, 253, 255, 0.12);
+      }
+
+      #footer .footer_copyright,
+      #footer .footer_signature {
+        font-size: 13px;
+        line-height: 1.5;
+        text-align: center;
+        width: 100%;
+      }
+
+      #footer .footer_signature {
+        letter-spacing: 2.8px;
+        white-space: normal;
       }
 
       #footer .footer_inner {
