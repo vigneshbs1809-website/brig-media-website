@@ -880,7 +880,7 @@
                   style="position: relative; display: inline-block; transform: translate(0%, 100%);">Work</div>
               </div>
             </h2>
-            <div class="work-counter"><span id="work-active-idx">01</span> / 34</div>
+            <div class="work-counter"><span id="work-active-idx">01</span> / <span id="work-total-idx">34</span></div>
           </div>
           <div id="straight-gallery" class="straight-gallery" role="region" aria-roledescription="carousel"
             aria-label="Selected Work Video Gallery">
@@ -2539,17 +2539,32 @@
       }
 
       #footer .footer_inner {
-        min-height: calc(100svh - 72px);
+        min-height: auto;
         gap: 28px;
       }
 
       #footer .footer_columns {
-        grid-template-columns: 1fr 1fr;
-        gap: 16px 20px;
+        grid-template-columns: 1fr 1.28fr;
+        gap: 16px 14px;
+      }
+
+      #footer .footer_bg-stage {
+        background-color: #16110D !important;
       }
 
       #footer .footer_bg-layer {
-        background-position: 58% 46%;
+        background-size: 138% auto !important;
+        background-position: 62% 54% !important;
+        background-color: #16110D !important;
+      }
+
+      #footer .footer_bg-scrim {
+        background: linear-gradient(180deg, #16110D 0%, rgba(22, 17, 13, 0.38) 20%, rgba(22, 17, 13, 0.25) 52%, rgba(22, 17, 13, 0.55) 82%, #16110D 100%) !important;
+      }
+
+      #footer .footer_link {
+        white-space: nowrap;
+        font-size: clamp(13px, 3.4vw, 15px) !important;
       }
 
       #footer .footer_bottom-bar {
@@ -4479,7 +4494,8 @@
       transform: translate(-50%, -50%) scale(1.08);
     }
 
-    .sg-card.is-open .sg-play-pill {
+    .sg-card.is-open .sg-play-pill,
+    .sg-card video.is-playing ~ .sg-play-pill {
       opacity: 0;
     }
 
@@ -7247,9 +7263,13 @@
       }
 
       #Print.section-mask-scroll {
+        display: block !important;
+        position: relative !important;
+        z-index: 4 !important;
         height: auto !important;
-        min-height: 100svh !important;
+        min-height: auto !important;
         margin-top: 0 !important;
+        overflow: visible !important;
         opacity: 1 !important;
         pointer-events: auto !important;
       }
@@ -7258,29 +7278,70 @@
         position: relative !important;
         top: auto !important;
         height: auto !important;
-        min-height: 100svh !important;
+        min-height: auto !important;
+        overflow: visible !important;
       }
 
       #Print .mask-scroll_screen.is-1 {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
         height: auto !important;
-        min-height: 100svh !important;
+        min-height: auto !important;
+        padding: clamp(48px, 10vw, 72px) var(--page-gutter) clamp(56px, 12vw, 80px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+      }
+
+      #Print .scroll-mask_title {
+        font-size: clamp(2.25rem, 10.5vw, 3.5rem) !important;
+        line-height: 0.98 !important;
+        letter-spacing: -0.04em !important;
       }
 
       #Print .brig-haus-stack-wrap {
-        height: 420px !important;
+        width: 100% !important;
+        height: 390px !important;
+        min-height: 360px !important;
         max-height: none !important;
+        margin-top: 24px !important;
       }
 
       #Choose.section-choose {
+        display: block !important;
+        position: relative !important;
+        z-index: 6 !important;
         height: auto !important;
-        min-height: 100svh !important;
+        min-height: 580px !important;
+        margin-top: 0 !important;
       }
 
       #Choose .choose_pin {
         position: relative !important;
         top: auto !important;
-        height: 100svh !important;
+        height: 84svh !important;
         min-height: 540px !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      #Choose .work-header-bar {
+        position: relative !important;
+        z-index: 5 !important;
+        padding: 28px var(--page-gutter) 12px !important;
+      }
+
+      #Choose .choose_title {
+        font-size: clamp(38px, 12vw, 64px) !important;
+        line-height: 1 !important;
+      }
+
+      #Choose .straight-gallery {
+        position: relative !important;
+        flex: 1 1 auto !important;
+        height: auto !important;
+        min-height: 400px !important;
       }
 
       #photography.section-photography {
@@ -8716,15 +8777,23 @@
           { text: "Plot Film", url: "assets/work-videos/plot.mp4", poster: "assets/work-posters/plot.webp" }
         ];
 
+        const isMobileWorkCarousel = window.innerWidth < 768;
+        const MOBILE_WORK_INDICES = [0, 1, 2, 3, 4, 5, 7, 9, 11, 33];
+        const ACTIVE_WORK_VIDEOS = isMobileWorkCarousel
+          ? MOBILE_WORK_INDICES.map((idx) => WORK_VIDEOS[idx]).filter(Boolean)
+          : WORK_VIDEOS;
+
         const sgRoot = document.getElementById("straight-gallery");
         const sgTrack = document.getElementById("straight-track");
         const sgCloseBtn = document.getElementById("sg-close");
         const workIdxEl = document.getElementById("work-active-idx");
+        const workTotalEl = document.getElementById("work-total-idx");
+        if (workTotalEl) workTotalEl.textContent = String(ACTIVE_WORK_VIDEOS.length).padStart(2, "0");
         const sgCards = [];
         const wrapIdx = (v, len) => ((v % len) + len) % len;
 
         if (sgRoot && sgTrack) {
-          const N_CARDS = WORK_VIDEOS.length;
+          const N_CARDS = ACTIVE_WORK_VIDEOS.length;
           const RAD = Math.PI / 180;
           const FORM_DURATION = 2.6;
           const EXP_DURATION = 1.9;
@@ -8754,17 +8823,19 @@
             return url.replace("/upload/", `/upload/${xform}/`);
           };
 
-          WORK_VIDEOS.forEach((item, i) => {
+          ACTIVE_WORK_VIDEOS.forEach((item, i) => {
             const card = document.createElement("div");
             card.className = "sg-card";
             const posterSrc = optCloudUrl(item.poster, true);
             const videoSrc = `${optCloudUrl(item.url, false)}#t=0.1`;
-            card.innerHTML = `<div class="sg-card-tilt"><div class="sg-card-frame"><span class="sg-c-tl" style="position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-tr" style="position:absolute;top:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-br" style="position:absolute;bottom:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-bl" style="position:absolute;bottom:0;left:0;width:0;height:0;pointer-events:none;"></span><img class="sg-card-poster" src="${posterSrc}" alt="${item.text}" loading="lazy" decoding="async"><video preload="none" playsinline muted loop data-src="${videoSrc}"></video><div class="sg-play-pill">▶</div></div><div class="sg-card-title">${item.text}</div></div>`;
+            card.innerHTML = `<div class="sg-card-tilt"><div class="sg-card-frame"><span class="sg-c-tl" style="position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-tr" style="position:absolute;top:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-br" style="position:absolute;bottom:0;right:0;width:0;height:0;pointer-events:none;"></span><span class="sg-c-bl" style="position:absolute;bottom:0;left:0;width:0;height:0;pointer-events:none;"></span><img class="sg-card-poster" src="${posterSrc}" alt="${item.text}" loading="lazy" decoding="async"><video autoplay preload="none" playsinline muted loop data-src="${videoSrc}"></video><div class="sg-play-pill">▶</div></div><div class="sg-card-title">${item.text}</div></div>`;
             const tiltEl = card.querySelector(".sg-card-tilt");
             const posterEl = card.querySelector(".sg-card-poster");
             const vid = card.querySelector("video");
             vid.defaultMuted = true;
             vid.muted = true;
+            vid.playsInline = true;
+            vid.autoplay = true;
             vid.addEventListener("playing", () => { vid.classList.add("is-playing"); });
             vid.addEventListener("error", () => {
               vid.classList.remove("is-playing");
@@ -8832,7 +8903,7 @@
             if (sgCloseBtn) sgCloseBtn.setAttribute("data-visible", "");
             sgCards.forEach((c, i) => {
               if (i === idx) {
-                const item = WORK_VIDEOS[i];
+                const item = ACTIVE_WORK_VIDEOS[i];
                 if (item && item.url && c.vid.getAttribute("src") !== item.url) {
                   c.vid.src = item.url;
                   c.srcLoaded = true;
@@ -8990,7 +9061,7 @@
             const k = Math.min(3, (dt * 1000) / 16.67);
 
             const rect = sgRoot.getBoundingClientRect();
-            const inView = rect.top < window.innerHeight && rect.bottom > 0;
+            const inView = rect.top < (window.innerHeight || 900) + 300 && rect.bottom > -300;
             const tabVisible = !document.hidden;
 
             let f = 1;
@@ -9046,11 +9117,12 @@
             const A = wallScale * (fit + (1 - fit) * e);
 
             const tilt = -22 * (1 - e);
+            const isMobileRing = window.innerWidth < 768;
             const roll = -20 * (1 - e);
-            const radius = (460 + 1340 * e) * (1 + 0.5 * e);
+            const radius = isMobileRing ? 820 : (460 + 1340 * e) * (1 + 0.5 * e);
             const anchor = -radius * Math.sin(tilt * RAD) + 460 * Math.sin(-22 * RAD) * (1 - e);
             const perspective = 1000 + (760 - 1000) * e;
-            const cardScale = 0.52 + (2.3 - 0.52) * e * e;
+            const cardScale = isMobileRing ? 1.15 : 0.52 + (2.3 - 0.52) * e * e;
 
             const frameCenterY = rect.top + rect.height * 0.5;
             const introOff = 0.44 * vh - frameCenterY;
@@ -9087,8 +9159,6 @@
 
             let bestIdx = 0;
             let bestAbsR = Infinity;
-            let targetFrameEl = null;
-
             sgCards.forEach((c, idx) => {
               const rawAngle = (360 * idx) / N_CARDS + sgState.g + 180;
               const r = (((rawAngle % 360) + 360) % 360) - 180;
@@ -9097,6 +9167,13 @@
                 bestAbsR = absR;
                 bestIdx = idx;
               }
+            });
+            let targetFrameEl = null;
+
+            sgCards.forEach((c, idx) => {
+              const rawAngle = (360 * idx) / N_CARDS + sgState.g + 180;
+              const r = (((rawAngle % 360) + 360) % 360) - 180;
+              const absR = Math.abs(r);
 
               const n = ((r + 180) % 360 + 360) % 360;
               const aFrac = n / 360;
@@ -9164,13 +9241,16 @@
                 c.tiltEl.style.transform = `translateZ(${c.rz.toFixed(1)}px) rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg)`;
               }
 
-              const isMobileDec = window.innerWidth <= 991;
-              const maxPlayAngle = isMobileDec ? 20 : 78;
-              const shouldPlay = f > 0.5 && absR <= maxPlayAngle && tabVisible && inView;
+              const isMobileDec = window.innerWidth < 768;
+              const shouldPlay = isMobileDec
+                ? (f > 0.5 && idx === bestIdx && absR <= 26 && tabVisible && inView)
+                : (f > 0.5 && absR <= 78 && tabVisible && inView);
               if (shouldPlay || isOpen) {
                 if (!c.srcLoaded) {
                   c.srcLoaded = true;
                   c.vid.preload = isMobileDec ? "metadata" : "auto";
+                  c.vid.muted = true;
+                  c.vid.playsInline = true;
                   if (c.vid.dataset.src) c.vid.src = c.vid.dataset.src;
                 }
                 if (c.vid.paused && !c.playPending) {
@@ -9269,6 +9349,14 @@
             }, { rootMargin: "300px 0px" });
             activeObs.observe(chooseSection);
           }
+
+          window.addEventListener("scroll", () => {
+            if (sgRafId) return;
+            const r = sgRoot.getBoundingClientRect();
+            if (r.top < (window.innerHeight || 900) + 250 && r.bottom > -250) {
+              resumeGalleryRaf();
+            }
+          }, { passive: true });
 
           document.addEventListener("visibilitychange", () => {
             if (document.hidden && window.innerWidth <= 991) {
