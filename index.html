@@ -193,7 +193,8 @@
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="photography.css?v=20261130d">
+  <link rel="stylesheet" href="photography.css?v=20261130d" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="photography.css?v=20261130d"></noscript>
 </head>
 
 <body class="sp-e1">
@@ -614,7 +615,7 @@
           <div class="hero_bottom sp-e89">
             <div class="hero_bottom-left sp-e90">
               <div class="hero_bottom-sub-wrap sp-e91">
-                <p class="hero_sub sp-e92" aria-label="Creative Media & Digital Marketing"></p>
+                <p class="hero_sub sp-e92"></p>
                 <div class="heroSubLine-mask sp-e93" aria-hidden="true"
                   style="position: relative; display: block; text-align: start; overflow: clip;">
                   <div class="heroSubLine sp-e94" aria-hidden="true"
@@ -718,7 +719,7 @@
                   HAUS</div>
               </div>
             </h2>
-            <div class="brig-haus_subhead" aria-label="Instant Reel Studio.">
+            <div class="brig-haus_subhead">
               <div class="brigHausSubhead-mask" aria-hidden="true"
                 style="position: relative; display: block; text-align: left; overflow: clip;">
                 <div class="brigHausSubheadLine" aria-hidden="true"
@@ -783,9 +784,7 @@
                   Photography</div>
               </div>
             </h2>
-            <p class="scroll-mask_sub sp-e156"
-              aria-label="Campaign, hospitality, product, and wedding photography engineered for brands and social feeds.">
-            </p>
+            <p class="scroll-mask_sub sp-e156"></p>
             <div class="scrollMaskSubLine-mask sp-e157" aria-hidden="true"
               style="position: relative; display: block; text-align: start; overflow: clip;">
               <div class="scrollMaskSubLine sp-e158" aria-hidden="true"
@@ -821,9 +820,7 @@
                   &amp; Social</div>
               </div>
             </h2>
-            <p class="scroll-mask_sub sp-e156"
-              aria-label="Strategic social media management and content systems that turn views into client enquiries.">
-            </p>
+            <p class="scroll-mask_sub sp-e156"></p>
             <div class="scrollMaskSubLine-mask sp-e157" aria-hidden="true"
               style="position: relative; display: block; text-align: start; overflow: clip;">
               <div class="scrollMaskSubLine sp-e158" aria-hidden="true"
@@ -921,7 +918,7 @@
             <div id="faq-folder-root" class="folder-root" data-mode="flap" data-variant="solid" data-theme="light"
               data-draggable="">
               <div class="folder-stage" role="button" tabindex="0" aria-expanded="false"
-                aria-label="Frequently Asked Questions folder"><span class="folder-layer folder-ground"
+                aria-label="Frequently Asked Questions"><span class="folder-layer folder-ground"
                   aria-hidden="true"></span>
                 <div class="folder-layer folder-back" aria-hidden="true">
                   <div class="folder-back-fill"></div><svg class="folder-back-rim">
@@ -942,19 +939,6 @@
           </div>
         </div>
       </section>
-      <div id="faq-cutout-overlay" class="faq-cutout-overlay" aria-hidden="true">
-        <svg id="faq-cutout-svg" class="faq-transition-mask" width="100%" height="100%">
-          <defs>
-            <mask id="faq-letter-mask">
-              <rect width="100%" height="100%" fill="white" />
-              <text id="faq-cutout-mask-text" x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
-                fill="black" class="faq-mask-text">FAQ</text>
-              <rect id="faq-mask-clear" width="100%" height="100%" fill="black" opacity="0" />
-            </mask>
-          </defs>
-          <rect id="faq-cutout-charcoal" width="100%" height="100%" fill="#15171B" mask="url(#faq-letter-mask)" />
-        </svg>
-      </div>
       <div id="faq-impact-layer" class="faq-impact-layer" aria-hidden="true">
         <div id="faq-impact-bg" class="faq-impact-bg"></div>
         <div id="faq-impact-frame" class="faq-impact-frame">
@@ -1017,7 +1001,7 @@
       <section id="mobile-app" class="section-control sp-e229">
         <div id="w-node-_387985ea-5902-b325-d988-17157bf1cf06-04a25b14" class="control_pin sp-e230" style="opacity: 1;">
           <div class="optb-bg-decor" aria-hidden="true">
-            <div class="optb-watermark">BRIG</div>
+            <div class="optb-watermark" aria-hidden="true">BRIG</div>
             <svg class="optb-floor-svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
               <path d="M0,150 C340,70 680,210 1060,120 C1240,78 1360,96 1440,128 L1440,240 L0,240 Z" fill="#E8DCCB"
                 opacity="0.72" />
@@ -1161,7 +1145,7 @@
                 <div class="footer_content-box sp-e317">
                   <div class="footer_link-title sp-e318">Instagram</div>
                   <a href="https://www.instagram.com/brigmedia.in/" target="_blank" rel="noopener noreferrer"
-                    aria-label="Brig Media on Instagram (@brigmedia)" class="footer_link sp-e319"><span>@brigmedia</span></a>
+                    aria-label="@brigmedia — Brig Media on Instagram" class="footer_link sp-e319"><span>@brigmedia</span></a>
                 </div>
                 <div class="footer_content-box sp-e317">
                   <div class="footer_link-title sp-e320">Email</div>
@@ -1457,7 +1441,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.92);
+      color: #ffffff;
     }
 
     .swiss-arrow {
@@ -1577,7 +1561,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.86);
+      color: #ffffff;
       padding-top: 2px;
       transition-delay: 200ms;
     }
@@ -1692,8 +1676,8 @@
       transform: translateX(-50%);
       z-index: 3000;
       display: flex;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 2px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1702,17 +1686,32 @@
     }
 
     .depth-carousel__dot {
-      width: 7px;
-      height: 7px;
+      position: relative;
+      min-width: 24px;
+      min-height: 24px;
       padding: 0;
       border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .depth-carousel__dot::after {
+      content: "";
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.32);
-      cursor: pointer;
       transition: width 0.25s ease, background 0.25s ease;
     }
 
     .depth-carousel__dot.is-active {
+      min-width: 28px;
+    }
+
+    .depth-carousel__dot.is-active::after {
       width: 22px;
       background: #de2900;
     }
@@ -4366,12 +4365,12 @@
     .work-counter {
       font-size: 0.95rem;
       font-weight: 500;
-      color: #fffdffcc;
+      color: #fffdff;
       letter-spacing: -0.02em;
     }
 
     .work-counter span {
-      color: #de2900;
+      color: #ff5c33;
     }
 
     .straight-gallery {
@@ -7660,35 +7659,8 @@
         top: auto !important;
       }
 
-      #impact .scroll-expand__track,
-      #impact .scroll-expand__stage {
-        position: relative !important;
-        top: auto !important;
-        height: auto !important;
-        min-height: 100svh !important;
-      }
-
-      #impact .scroll-expand__frame {
-        position: relative !important;
-        inset: auto !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 100svh !important;
-        clip-path: none !important;
-        border-radius: 0 !important;
-      }
-
-      #impact .scroll-expand__title,
-      #impact .scroll-expand__hint {
-        display: none !important;
-      }
-
       #impact .scroll-expand__overlay {
-        position: relative !important;
-        opacity: 1 !important;
-        transform: none !important;
-        pointer-events: auto !important;
-        padding: clamp(56px, 10vw, 88px) var(--page-gutter) !important;
+        padding: clamp(24px, 5vw, 44px) var(--page-gutter) !important;
       }
 
       #typo-portal,
@@ -9498,7 +9470,15 @@
             canvas.height = 376;
           }
           const ctx = canvas.getContext("2d");
-          const FRAME_COUNT = 6;
+          const MASCOT_FRAMES = [
+            "assets/mascot-0.webp",
+            "assets/mascot-1.webp",
+            "assets/mascot-2.webp",
+            "assets/mascot-3.webp",
+            "assets/mascot-4.webp",
+            "assets/mascot-5.webp"
+          ];
+          const FRAME_COUNT = MASCOT_FRAMES.length;
           let frames = new Array(FRAME_COUNT);
           let currentP = 0;
           let lastDrawnIdx = -1;
@@ -9535,7 +9515,7 @@
           function loadMascotFrames() {
             if (mascotFramesLoaded) return;
             mascotFramesLoaded = true;
-            for (let i = 0; i < FRAME_COUNT; i++) {
+            MASCOT_FRAMES.forEach((src, i) => {
               const im = new Image();
               im.decoding = "async";
               im.onload = () => {
@@ -9543,9 +9523,9 @@
                 lastDrawnIdx = -1;
                 renderAt(currentP);
               };
-              im.src = `assets/mascot-${i}.webp`;
+              im.src = src;
               frames[i] = im;
-            }
+            });
           }
           function releaseMascotFrames() {
             if (!mascotFramesLoaded) return;
@@ -9615,6 +9595,13 @@
             const scrollable = Math.max(1, mobSec.offsetHeight - vh);
             currentP = clamp(-r.top / scrollable, 0, 1);
             renderAt(currentP);
+            if (r.top > vh * 0.25) {
+              if (activeControlStep !== 1) {
+                lastTargetStage = 1;
+                setControlStep(1);
+              }
+              return;
+            }
             const targetStage = Math.min(4, Math.max(1, Math.floor(currentP * 4) + 1));
             lastTargetStage = targetStage;
             syncSequentialStage(targetStage);
@@ -10207,19 +10194,6 @@
               printImg.style.transform = `scale(${s.toFixed(4)}, ${s.toFixed(4)})`;
             }
 
-            // Control / Mobile App scroll
-            const mobSec = document.getElementById("mobile-app");
-            const syncStage = window.__syncControlStage || setControlStep;
-            if (mobSec && window.innerWidth <= 991) {
-              const r = mobSec.getBoundingClientRect();
-              const scrollable = Math.max(1, mobSec.offsetHeight - vh);
-              const p = clamp(-r.top / scrollable, 0, 0.999);
-              syncStage(Math.min(4, Math.floor(p * 4) + 1));
-            } else if (controlMarkers.length) {
-              const cIdx = getActiveMarkerIndex(controlMarkers, triggerY);
-              syncStage(clamp(cIdx, 1, 4));
-            }
-
             ticking = false;
           });
         }
@@ -10231,9 +10205,18 @@
         let targetY = window.scrollY;
         let currentY = window.scrollY;
         let wheelRaf = null;
+        const impactTrackEl = document.querySelector("#impact .scroll-expand__track");
+
+        function isInImpactBand() {
+          if (!impactTrackEl) return false;
+          const r = impactTrackEl.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          return r.top <= 48 && r.bottom >= vh - 48;
+        }
 
         function stepWheel() {
-          currentY += (targetY - currentY) * 0.085;
+          const factor = isInImpactBand() ? 0.18 : 0.085;
+          currentY += (targetY - currentY) * factor;
           window.scrollTo(0, currentY);
           if (Math.abs(targetY - currentY) > 0.5) {
             wheelRaf = requestAnimationFrame(stepWheel);
@@ -10251,7 +10234,12 @@
             currentY = window.scrollY;
             targetY = window.scrollY;
           }
-          targetY = clamp(targetY + e.deltaY * 0.72, 0, maxScroll);
+          let stepDelta = e.deltaY * 0.72;
+          if (isInImpactBand() && e.deltaY > 40) {
+            const minExpandPx = Math.ceil((window.innerHeight || 900) * 0.20);
+            stepDelta = Math.max(stepDelta, minExpandPx);
+          }
+          targetY = clamp(targetY + stepDelta, 0, maxScroll);
           if (!wheelRaf) wheelRaf = requestAnimationFrame(stepWheel);
         }, { passive: false });
 
@@ -11687,172 +11675,6 @@
             window.__brigApplyOverlap = applyOverlap;
             window.addEventListener("scroll", applyOverlap, { passive: true });
             window.addEventListener("resize", applyOverlap, { passive: true });
-            if (window.lenis && typeof window.lenis.on === "function") {
-              window.lenis.on("scroll", applyOverlap);
-            }
-          })();
-
-          // Typography Cutout Transition (Client Stories #client-reviews -> FAQ #presets using literal "FAQ")
-          (function initFaqTypographyCutout() {
-                        const presetsSec = document.getElementById("presets");
-            const overlay = document.getElementById("faq-cutout-overlay");
-            const maskText = document.getElementById("faq-cutout-mask-text");
-            const maskClear = document.getElementById("faq-mask-clear");
-            if (!presetsSec || !overlay || !maskText || !maskClear) return;
-            if (window.innerWidth < 768) {
-              overlay.style.opacity = "0";
-              overlay.style.visibility = "hidden";
-              const pp = presetsSec.querySelector(".presets_pin");
-              if (pp) pp.style.opacity = "1";
-              return;
-            }
-
-            const presetsPin = presetsSec.querySelector(".presets_pin");
-            const realTitle = presetsSec.querySelector(".presets_title");
-            const faqTexts = Array.from(presetsSec.querySelectorAll(".presets_text"));
-            const faqFolder = presetsSec.querySelector(".faq-folder-wrap");
-
-            let geo = {
-              transSpan: 360,
-              baseFontSize: 280
-            };
-
-            const measureCutout = () => {
-              const vw = window.innerWidth || 1440;
-              const vh = window.innerHeight || 900;
-              const transSpan = vw >= 1024 ? vh * 0.42 : (vw >= 768 ? vh * 0.33 : vh * 0.26);
-
-              // Measure "FAQ" width at 200px reference and scale so initial FAQ width is ~70% of viewport width
-              maskText.style.fontSize = "200px";
-              const refLen = maskText.getComputedTextLength() || 400;
-              const targetW = vw * (vw < 1024 ? 0.72 : 0.68);
-              const baseFontSize = Math.max(76, Math.min(1100, (200 * targetW) / Math.max(1, refLen)));
-              maskText.style.fontSize = `${baseFontSize.toFixed(1)}px`;
-
-              geo = { transSpan, baseFontSize };
-            };
-
-            const resetFixedPin = () => {
-              if (!presetsPin) return;
-              presetsPin.classList.remove("is-cutout-pinned");
-              presetsPin.style.position = "";
-              presetsPin.style.top = "";
-              presetsPin.style.bottom = "";
-              presetsPin.style.left = "";
-              presetsPin.style.right = "";
-              presetsPin.style.zIndex = "";
-              presetsPin.style.backgroundColor = "";
-            };
-
-            const updateCutout = () => {
-              const vw = window.innerWidth || 1440;
-              const vh = window.innerHeight || 900;
-              const isMobile = vw < 768;
-              const pRect = presetsSec.getBoundingClientRect();
-              const span = Math.max(1, geo.transSpan);
-              const startTop = vh * 0.88;
-              const endTop = startTop - span;
-
-              // Before #presets reaches startTop, keep #client-reviews normal with zero gap
-              if (pRect.top > startTop) {
-                overlay.style.opacity = "0";
-                overlay.style.visibility = "hidden";
-                maskClear.setAttribute("opacity", "0");
-                resetFixedPin();
-                presetsSec.style.zIndex = "";
-                presetsSec.style.backgroundColor = "#242422";
-                if (presetsPin) presetsPin.style.opacity = "0";
-                                                return;
-              }
-
-              // Once #presets itself reaches top: 0, release fixed pin seamlessly into normal document flow
-              if (pRect.top <= 0) {
-                overlay.style.opacity = "0";
-                overlay.style.visibility = "hidden";
-                maskClear.setAttribute("opacity", "0");
-                resetFixedPin();
-                presetsSec.style.zIndex = "8";
-                presetsSec.style.backgroundColor = "#E8DCCB";
-                if (presetsPin) presetsPin.style.opacity = "1";
-                if (realTitle) {
-                  realTitle.style.opacity = "";
-                  realTitle.style.transform = "";
-                }
-                faqTexts.forEach((el) => {
-                  el.style.opacity = "";
-                  el.style.transform = "";
-                });
-                if (faqFolder) {
-                  faqFolder.style.opacity = "";
-                  faqFolder.style.transform = "";
-                }
-                                                return;
-              }
-
-              // Keep the REAL FAQ page pinned at top: 0 behind the FAQ cutout while #presets scrolls up to top: 0
-              presetsSec.style.zIndex = "25";
-              if (presetsPin) {
-                presetsPin.classList.add("is-cutout-pinned");
-                presetsPin.style.position = "fixed";
-                presetsPin.style.top = "0";
-                presetsPin.style.bottom = "0";
-                presetsPin.style.left = "0";
-                presetsPin.style.right = "0";
-                presetsPin.style.zIndex = "25";
-                presetsPin.style.backgroundColor = "#E8DCCB";
-                presetsPin.style.opacity = "1";
-              }
-
-              const p = Math.min(1, Math.max(0, (startTop - pRect.top) / span));
-
-              presetsSec.style.backgroundColor = "#E8DCCB";
-
-              // Keep charcoal veil opaque around the FAQ cutout until Phase 4 fade-out (0.78 -> 1.0)
-              const exitOp = p >= 0.78 ? 1 - Math.min(1, (p - 0.78) / 0.22) : 1;
-              overlay.style.opacity = exitOp.toFixed(3);
-              overlay.style.visibility = exitOp > 0.005 ? "visible" : "hidden";
-
-                            
-              // Phase 1-3 (0 -> 0.75): expand FAQ cutout hole smoothly from 0.92x -> beyond viewport
-              const p12 = Math.min(1, p / 0.45);
-              const p3 = Math.min(1, Math.max(0, (p - 0.45) / 0.30));
-              const maskScale = isMobile
-                ? (0.92 + p12 * 2.1 + Math.pow(p3, 1.5) * 9)
-                : (0.92 + p12 * 2.8 + Math.pow(p3, 1.6) * 14);
-              maskText.style.transform = `scale(${maskScale.toFixed(3)})`;
-
-              // Phase 3 (0.45 -> 0.75): synchronized secondary clear rect erases remaining charcoal between letters
-              const clearP = Math.min(1, Math.max(0, (p - 0.45) / 0.30));
-              maskClear.setAttribute("opacity", clearP.toFixed(3));
-
-              if (realTitle) {
-                realTitle.style.opacity = "1";
-                realTitle.style.transform = "";
-              }
-              faqTexts.forEach((el) => {
-                el.style.transition = "none";
-                el.style.opacity = "1";
-                el.style.transform = "";
-              });
-              if (faqFolder) {
-                faqFolder.style.opacity = "1";
-                faqFolder.style.transform = "";
-              }
-            };
-
-            measureCutout();
-            updateCutout();
-            window.addEventListener("scroll", updateCutout, { passive: true });
-            window.addEventListener("resize", () => {
-              measureCutout();
-              updateCutout();
-            }, { passive: true });
-            if (document.fonts && document.fonts.ready) {
-              document.fonts.ready.then(() => {
-                measureCutout();
-                updateCutout();
-              });
-            }
           })();
 
           // Folder-to-Impact Cinematic Match Cut Transition (FAQ #presets -> Impact #impact)
@@ -12261,8 +12083,6 @@
       }
     })();
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="photography-data.js" defer></script>
   <script src="photography-lightbox.js" defer></script>
   <script>
@@ -12392,10 +12212,7 @@
               grid.classList.remove("is-filtering");
               requestAnimationFrame(() => {
                 sec.classList.add("is-inview");
-                if (window.ScrollTrigger) window.ScrollTrigger.refresh();
               });
-            } else if (window.ScrollTrigger) {
-              requestAnimationFrame(() => window.ScrollTrigger.refresh());
             }
           };
 
@@ -12531,13 +12348,10 @@
       });
       window.addEventListener("pageshow", (ev) => {
         if (ev.persisted) {
-          document.querySelectorAll(".faq-cutout-overlay, .stats-screen-layer, .faq-impact-layer, .deliver-portal, .typo-portal").forEach((el) => {
+          document.querySelectorAll(".stats-screen-layer, .faq-impact-layer, .deliver-portal, .typo-portal").forEach((el) => {
             el.style.opacity = "0";
             el.style.visibility = "hidden";
           });
-          if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
-            requestAnimationFrame(() => window.ScrollTrigger.refresh());
-          }
         }
       });
     })();

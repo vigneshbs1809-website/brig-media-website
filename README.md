@@ -1,27 +1,21 @@
 # Brig Media — Creative Media Agency Website
 
-A cinematic, editorial portfolio website for **Brig Media**, featuring a 3D curved Work video carousel, scroll-driven portal transitions, an asymmetric Photography Masonry gallery, a dedicated Photography Collection archive with category filtering and fullscreen lightbox viewing, client testimonials, and a WhatsApp-integrated project enquiry system.
+A cinematic, editorial portfolio website for **Brig Media**, featuring a 2.2x oversampled Hero camera lens zoom, 6-service 3D depth carousel (`2,000ms` autoplay), Brig Haus instant-reel stacked showcase, Editorial Stagger into the Work portfolio (`34` desktop / `13` mobile reels), Soft Overlap into the Photography Masonry gallery, a dedicated Photography Collection archive (`42` WebP photos across 6 categories with fullscreen lightbox), interactive FAQ folder, one-scroll Impact expansion, scroll-scrubbed Character workflow, and a WhatsApp-integrated project enquiry modal.
 
 ---
 
 ## Key Features
 
-- **Cinematic Homepage (`index.html`)**: Editorial dark-charcoal visual identity (`#141414` / `#eaeae8`) with custom typography (`General Sans` and `Kobzarks`).
-- **Curved 3D Work Video Carousel**: Interactive horizontal/3D showcase of 31 reels and showreels (`WORK_VIDEOS`), with poster previews and fullscreen video modal playback on tap/click.
-- **Scroll-Driven Portal Transitions**:
-  - *Work → Photography*: Continuous Moving Video Card Portal transition.
-  - *Photography → Clients*: Continuous Masonry Image Portal transition.
-- **Homepage Photography Masonry**: 3-column asymmetric masonry showcase featuring 10 curated photographs.
+- **Cinematic Homepage (`index.html`)**: Editorial dark-charcoal visual identity (`#141414` / `#eaeae8`) with self-hosted `General Sans` and Google/Fontshare typography.
+- **Hero Camera Lens Transition**: `2.2x` pre-oversampled WebP camera (`2560×1429` desktop, `1440×804` mobile) zooming from `0.4545x` to `1.0x` with a scroll-scrubbed radial lens mask reveal into Services.
+- **Services 3D Depth Carousel (`#Characteristics`)**: 6 creative services cycling every `2,000ms` without pausing on hover or pointer movement.
+- **Brig Haus (`#Print`) → Work (`#Choose`) Editorial Stagger**: Stacked-card studio showcase (`Shoot`, `Edit`, `Deliver`) followed by a `~550–650ms` desktop (`400–500ms` mobile) Editorial Stagger reveal into the Work circular carousel (`34` desktop videos, `13` mobile videos with counter & play pills hidden on mobile).
+- **Work → Photography (`#photography`) Soft Overlap**: Charcoal photography masonry rises over the exiting Work section (`-80px` desktop, `-32px` mobile).
 - **Dedicated Photography Collection Page (`photography.html` / `/photography`)**:
-  - Minimal editorial layout with `← BACK TO HOME` navigation returning directly to the homepage Photography section.
-  - Dynamic category pill filtering (`All Photography`, `Product & Commercial`, `Food & Hospitality`, `Fashion & Lifestyle`, `Events & Experiences`, `Automotive`).
-  - Fullscreen photography lightbox viewer (`photography-lightbox.js`) with keyboard (`Esc`, `←`, `→`) and touch navigation.
-- **Clients & Testimonials**: Brand showcase and client feedback section.
-- **Interactive Enquiry System**: Modal enquiry form with Name, Email, Phone, Service selection, custom Date of Event picker, project brief, client-side validation, and direct WhatsApp message generation (`https://wa.me/...`).
-- **Performance & SEO**:
-  - Responsive WebP photography (`-thumb.webp` + full-size `.webp` via `srcset`).
-  - Preloaded critical fonts, deferred GSAP scripts, and `faststart` web-optimised MP4 videos.
-  - `robots.txt`, `sitemap.xml`, Open Graph / Twitter cards, JSON-LD structured data, and custom `404.html`.
+  - Category filtering (`All Photography`, `Product & Commercial`, `Food & Hospitality`, `Fashion & Lifestyle`, `Events & Experiences`, `Automotive`) and fullscreen lightbox (`photography-lightbox.js`).
+- **One-Scroll Impact (`#impact`) & Sequential Character (`#mobile-app`)**: Centred rounded Impact card expanding on one deliberate scroll with odometer counters, followed by the `01 → 02 → 03 → 04` character workflow (`mascot-0.webp`..`mascot-5.webp`).
+- **Interactive FAQ Folder (`#presets`) & Enquiry Modal**: Draggable/clickable FAQ folder and WhatsApp-integrated enquiry form (`mailto:growwithbrig@gmail.com`).
+- **Clients Section**: Standalone Clients section has been removed.
 
 ---
 
