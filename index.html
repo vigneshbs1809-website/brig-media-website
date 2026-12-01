@@ -5341,13 +5341,13 @@
       background-color: #0d0c14;
     }
 
-    /* Work Section (#Choose) + Layered Rise (Brig Haus -> Work) + Soft Overlap with Photography */
+    /* Work Section (#Choose) + Layered Rise (Brig Haus -> Work) + Wordmark Wipe with Photography */
     #Choose.section-choose {
       display: block !important;
       grid-template-rows: none !important;
       margin-top: 0 !important;
-      height: 112svh !important;
-      min-height: 112svh !important;
+      height: 185svh !important;
+      min-height: 185svh !important;
       background-color: transparent !important;
       overflow: clip !important;
       position: relative;
@@ -5463,8 +5463,12 @@
     /* Work -> Photography: Fullscreen Wordmark Wipe */
     #photography.section-photography {
       position: relative;
-      z-index: 6;
-      margin-top: 0 !important;
+      z-index: 3;
+      margin-top: -100svh !important;
+    }
+
+    #photography.section-photography.is-wipe-front {
+      z-index: 10 !important;
     }
 
     .wp-wordmark-wipe {
@@ -5526,7 +5530,7 @@
 
     @media screen and (max-width: 767px) {
       #photography.section-photography {
-        margin-top: 0 !important;
+        margin-top: -100svh !important;
       }
 
       #photography.ph-wipe-pending .ph-eyebrow,
@@ -11783,28 +11787,35 @@
 
             let targetP = 0;
             let currentP = 0;
+            let exitP = 0;
+            let exitTimer = 0;
             let rafId = 0;
+            let phase = "work"; // "work" | "wiping" | "exiting" | "done"
 
             photoSec.classList.add("ph-wipe-pending");
 
-            function readTargetProgress() {
+            function readScrollP() {
               const vh = window.innerHeight || 900;
-              const pRect = photoSec.getBoundingClientRect();
-              const startTop = vh * 0.94;
-              const span = Math.max(240, vh * 0.86);
-              return clamp01((startTop - pRect.top) / span);
+              const cRect = chooseSec.getBoundingClientRect();
+              const span = Math.max(240, vh * 0.85);
+              return clamp01(-cRect.top / span);
             }
 
-            function renderWipeFrame(p) {
-              if (p <= 0.01 || p >= 0.99) {
+            function renderWipe(p, exitFrac) {
+              if (p <= 0.01 && exitFrac <= 0) {
                 wipeEl.style.visibility = "hidden";
                 bgEl.style.willChange = "";
                 textEl.style.willChange = "";
-                if (p >= 0.99) {
-                  photoSec.classList.remove("ph-wipe-pending");
-                } else {
-                  photoSec.classList.add("ph-wipe-pending");
-                }
+                photoSec.classList.remove("is-wipe-front");
+                photoSec.classList.add("ph-wipe-pending");
+                return;
+              }
+              if (exitFrac >= 0.995) {
+                wipeEl.style.visibility = "hidden";
+                bgEl.style.willChange = "";
+                textEl.style.willChange = "";
+                photoSec.classList.add("is-wipe-front");
+                photoSec.classList.remove("ph-wipe-pending");
                 return;
               }
 
@@ -11812,68 +11823,128 @@
               bgEl.style.willChange = "transform";
               textEl.style.willChange = "transform";
 
-              // Phase A (0..0.15): Prepare
-              // Phase B (0.15..0.42): Charcoal bg + PHOTOGRAPHY enter from right
-              // Phase C (0.42..0.68): Fullscreen wordmark wipe covers center
-              // Phase D (0.68..0.92): Charcoal bg + PHOTOGRAPHY exit left, revealing Photography
               let bgX = 100;
-              if (p >= 0.10 && p < 0.44) {
-                const t = easeInOut((p - 0.10) / 0.34);
-                bgX = 100 * (1 - t);
-              } else if (p >= 0.44 && p < 0.68) {
-                bgX = 0;
-              } else if (p >= 0.68) {
-                const t = easeInOut(clamp01((p - 0.68) / 0.28));
-                bgX = -100 * t;
-              }
-
               let textOffsetVw = 60;
               let textPct = 0;
-              if (p >= 0.10 && p < 0.40) {
-                const t = easeInOut((p - 0.10) / 0.30);
-                textOffsetVw = 60 * (1 - t) + 8 * t;
-                textPct = -50 * t;
-              } else if (p >= 0.40 && p < 0.70) {
-                const t = (p - 0.40) / 0.30;
-                textOffsetVw = 8 - 16 * t;
+
+              if (exitFrac > 0) {
+                // Phase D (exit left revealing Photography at top: 0)
+                const t = easeInOut(exitFrac);
+                bgX = -100 * t;
+                textOffsetVw = -8 - 115 * t;
                 textPct = -50;
-              } else if (p >= 0.70) {
-                const t = easeInOut(clamp01((p - 0.70) / 0.26));
-                textOffsetVw = -8 - 110 * t;
-                textPct = -50;
+                photoSec.classList.add("is-wipe-front");
+                if (exitFrac >= 0.15) photoSec.classList.remove("ph-wipe-pending");
+              } else {
+                // Phase A-C (0 -> 1 across Choose scroll): cover Work with charcoal + PHOTOGRAPHY
+                photoSec.classList.remove("is-wipe-front");
+                photoSec.classList.add("ph-wipe-pending");
+                if (p < 0.10) {
+                  bgX = 100;
+                  textOffsetVw = 60;
+                  textPct = 0;
+                } else if (p < 0.60) {
+                  const t = easeInOut((p - 0.10) / 0.50);
+                  bgX = 100 * (1 - t);
+                  textOffsetVw = 60 * (1 - t) + 6 * t;
+                  textPct = -50 * t;
+                } else {
+                  const t = (p - 0.60) / 0.40;
+                  bgX = 0;
+                  textOffsetVw = 6 - 14 * t;
+                  textPct = -50;
+                }
               }
 
               bgEl.style.transform = `translate3d(${bgX.toFixed(2)}%, 0, 0)`;
               textEl.style.transform = `translate3d(calc(${textPct.toFixed(1)}% + ${textOffsetVw.toFixed(2)}vw), -50%, 0)`;
+            }
 
-              if (p >= 0.68) {
-                photoSec.classList.remove("ph-wipe-pending");
-              } else {
-                photoSec.classList.add("ph-wipe-pending");
-              }
+            function runExit() {
+              if (phase === "exiting" || phase === "done") return;
+              phase = "exiting";
+              const isMobile = (window.innerWidth || 1440) < 768;
+              const dur = isMobile ? 240 : 340;
+              const startTs = performance.now();
+              const stepExit = (now) => {
+                if (targetP < 0.92) {
+                  phase = "wiping";
+                  exitP = 0;
+                  return;
+                }
+                exitP = clamp01((now - startTs) / dur);
+                renderWipe(1, exitP);
+                if (exitP < 1) {
+                  exitTimer = requestAnimationFrame(stepExit);
+                } else {
+                  phase = "done";
+                  exitTimer = 0;
+                  renderWipe(1, 1);
+                }
+              };
+              exitTimer = requestAnimationFrame(stepExit);
             }
 
             function tick() {
               const isMobile = (window.innerWidth || 1440) < 768;
-              const k = isMobile ? 0.24 : 0.16;
+              const k = isMobile ? 0.30 : 0.26;
               currentP += (targetP - currentP) * k;
               if (Math.abs(targetP - currentP) < 0.002) {
                 currentP = targetP;
-                renderWipeFrame(currentP);
+              }
+              const pTopNow = photoSec.getBoundingClientRect().top;
+              if ((currentP >= 0.90 && targetP >= 0.90) || pTopNow <= 30) {
+                if (phase !== "exiting" && phase !== "done") {
+                  renderWipe(1, 0);
+                  runExit();
+                }
                 rafId = 0;
                 return;
               }
-              renderWipeFrame(currentP);
-              rafId = requestAnimationFrame(tick);
+              if (phase === "done" || phase === "exiting") {
+                cancelAnimationFrame(exitTimer);
+                exitP = 0;
+                phase = "wiping";
+              }
+              renderWipe(currentP, 0);
+              if (Math.abs(targetP - currentP) > 0.002) {
+                rafId = requestAnimationFrame(tick);
+              } else {
+                rafId = 0;
+              }
             }
 
             const onScrollCheck = () => {
-              targetP = readTargetProgress();
+              const pRect = photoSec.getBoundingClientRect();
+              const vh = window.innerHeight || 900;
+              if (pRect.top < -vh * 0.2) {
+                targetP = 1;
+                currentP = 1;
+                exitP = 1;
+                phase = "done";
+                renderWipe(1, 1);
+                return;
+              }
+              targetP = readScrollP();
+              if (targetP <= 0.01 && currentP <= 0.01) {
+                phase = "work";
+                exitP = 0;
+                renderWipe(0, 0);
+                return;
+              }
+              if (phase === "work") phase = "wiping";
               if (!rafId) rafId = requestAnimationFrame(tick);
             };
 
-            currentP = targetP = readTargetProgress();
-            renderWipeFrame(currentP);
+            currentP = targetP = readScrollP();
+            if (photoSec.getBoundingClientRect().top <= 10) {
+              currentP = targetP = 1;
+              exitP = 1;
+              phase = "done";
+              renderWipe(1, 1);
+            } else {
+              renderWipe(currentP, 0);
+            }
             window.addEventListener("scroll", onScrollCheck, { passive: true });
             window.addEventListener("resize", onScrollCheck, { passive: true });
           })();
