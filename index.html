@@ -9249,8 +9249,19 @@
             sgState.g = 0;
             sgRoot.removeAttribute("data-ring-phase");
           } else {
-            sgRoot.setAttribute("data-ring-phase", "forming");
+            sgState.phase = "waiting";
+            sgState.m = 0;
+            sgState.g = 0;
+            sgRoot.setAttribute("data-ring-phase", "waiting");
           }
+          window.__brigResetWorkRing = () => {
+            if (window.innerWidth < 768) return;
+            sgState.phase = "waiting";
+            sgState.m = 0;
+            sgState.g = 0;
+            sgState.rotVel = 0;
+            sgRoot.setAttribute("data-ring-phase", "waiting");
+          };
           window.__brigRestartWorkRing = () => {
             if (window.innerWidth < 768) {
               sgState.phase = "done";
@@ -9294,7 +9305,10 @@
 
             let f = 1;
             let e = 1;
-            if (sgState.phase !== "done") {
+            if (sgState.phase === "waiting") {
+              f = 0;
+              e = 0;
+            } else if (sgState.phase !== "done") {
               const elapsed = Math.max(0, (now - sgState.startTime) / 1000);
               if (elapsed < FORM_DURATION) {
                 f = clamp(elapsed / FORM_DURATION, 0, 1);
@@ -9322,7 +9336,7 @@
             if (!sgState.drag && sgState.openIdx === -1 && !prefersReducedWorkMotion) {
               if (sgState.phase === "done") {
                 sgState.m += 0.3 * sgState.easeFactor * k;
-              } else {
+              } else if (sgState.phase !== "waiting") {
                 sgState.m += 0.3 * (0.5 + 0.5 * e) * clamp((78 - sgState.m) / 20, 0, 1) * sgState.easeFactor * k;
               }
             }
@@ -10360,7 +10374,7 @@
         }
 
         function stepWheel() {
-          const factor = isInImpactBand() ? 0.18 : 0.085;
+          const factor = isInImpactBand() ? 0.11 : 0.085;
           currentY += (targetY - currentY) * factor;
           window.scrollTo(0, currentY);
           if (Math.abs(targetY - currentY) > 0.5) {
@@ -10381,7 +10395,7 @@
           }
           let stepDelta = e.deltaY * 0.72;
           if (isInImpactBand() && e.deltaY > 40) {
-            const minExpandPx = Math.ceil((window.innerHeight || 900) * 0.20);
+            const minExpandPx = Math.ceil((window.innerHeight || 900) * 0.36);
             stepDelta = Math.max(stepDelta, minExpandPx);
           }
           targetY = clamp(targetY + stepDelta, 0, maxScroll);
@@ -11466,9 +11480,9 @@
               startRadius: initCfg.startRadius,
               endRadius: 0,
               mediaZoom: 1,
-              scrollDistance: 0.18,
-              holdDistance: 0,
-              smoothing: 0.14,
+              scrollDistance: 0.34,
+              holdDistance: 0.08,
+              smoothing: 0.24,
               overlayScrim: 0
             };
 
@@ -11757,6 +11771,10 @@
                 choosePin.style.transform = "";
                 choosePin.style.pointerEvents = "none";
                 chooseSec.classList.add("work-centre-pending");
+                if (ringRestarted) {
+                  ringRestarted = false;
+                  if (window.__brigResetWorkRing) window.__brigResetWorkRing();
+                }
                 if (printPin) {
                   printPin.style.transform = "";
                   printPin.style.willChange = "";
@@ -11778,7 +11796,6 @@
                 if (!ringRestarted && window.__brigRestartWorkRing) {
                   ringRestarted = true;
                   window.__brigRestartWorkRing();
-                  window.__brigRestartWorkRing = null;
                 }
                 return;
               }
