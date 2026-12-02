@@ -11717,7 +11717,7 @@
             const choosePin = chooseSec ? chooseSec.querySelector(".choose_pin") : null;
             if (!chooseSec || !choosePin) return;
 
-            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const reduceMotion = false;
             const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
             const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
