@@ -4979,6 +4979,14 @@
       color: #30251F !important;
     }
 
+    #mobile-app .control_pin.is-stats-pinned {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 27 !important;
+    }
+
     #mobile-app .optb-bg-decor {
       position: absolute;
       inset: 0;
@@ -7788,10 +7796,7 @@
 
       #typo-portal,
       #deliver-portal,
-      #faq-cutout-overlay,
-      #faq-impact-layer,
-      #stats-screen-layer,
-      #stats-mascot-silhouette {
+      #faq-impact-layer {
         display: none !important;
       }
 
@@ -8811,7 +8816,7 @@
               const el = cards[i];
               el.style.transform = `translate(-50%, -50%) scale(${scale}) translateX(${tx.toFixed(2)}px) translateZ(${tz.toFixed(2)}px) rotateY(${ry.toFixed(3)}deg)`;
               el.style.opacity = op.toFixed(3);
-              el.style.filter = `brightness(${br.toFixed(3)}) blur(${bl.toFixed(2)}px)`;
+              el.style.filter = window.innerWidth < 768 ? `brightness(${br.toFixed(3)})` : `brightness(${br.toFixed(3)}) blur(${bl.toFixed(2)}px)`;
               el.style.zIndex = String(zi);
               el.style.pointerEvents = shown && op > 0.05 ? "auto" : "none";
               if (overlays[i]) overlays[i].style.opacity = clamp(back * 0.25, 0, 0.86).toFixed(3);
@@ -9738,9 +9743,18 @@
             syncSequentialStage(targetStage, currentP >= 0.86);
           }
 
+          let mascotScrollRaf = 0;
+          function scheduleMascotScroll() {
+            if (mascotScrollRaf) return;
+            mascotScrollRaf = requestAnimationFrame(() => {
+              mascotScrollRaf = 0;
+              updateMascotOnScroll();
+            });
+          }
+
           updateMascotOnScroll();
-          window.addEventListener("scroll", updateMascotOnScroll, { passive: true });
-          window.addEventListener("resize", updateMascotOnScroll, { passive: true });
+          window.addEventListener("scroll", scheduleMascotScroll, { passive: true });
+          window.addEventListener("resize", scheduleMascotScroll, { passive: true });
         })();
 
         // The Final Cut — Automatic Day-to-Night Cinematic Footer (#footer)
@@ -12344,7 +12358,6 @@
 
           // Statistics-to-Screen Cinematic Transition (Impact #impact -> Workflow #mobile-app)
           (function initStatsToScreenTransition() {
-            if (window.innerWidth < 768) return;
             const impactSec = document.getElementById("impact");
             const mobSec = document.getElementById("mobile-app");
             const layer = document.getElementById("stats-screen-layer");
@@ -12526,11 +12539,11 @@
                 silEl.style.opacity = (silIn * silOut).toFixed(3);
               }
 
-              // Interpolate background: #222326 (34, 35, 38) -> #FBFBFD (251, 252, 253), then fade alpha to reveal controlPin
+              // Interpolate background: #222326 (34, 35, 38) -> #F6F0EA (246, 240, 234), then fade alpha to reveal controlPin
               const bgP = Math.min(1, Math.max(0, (p - 0.25) / 0.50));
-              const r = Math.round(34 + (251 - 34) * bgP);
-              const g = Math.round(35 + (252 - 35) * bgP);
-              const b = Math.round(38 + (253 - 38) * bgP);
+              const r = Math.round(34 + (246 - 34) * bgP);
+              const g = Math.round(35 + (240 - 35) * bgP);
+              const b = Math.round(38 + (234 - 38) * bgP);
               const bgAlpha = p >= 0.72 ? 1 - Math.min(1, (p - 0.72) / 0.20) : 1;
               bgEl.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${bgAlpha.toFixed(3)})`;
 
