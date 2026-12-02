@@ -6771,8 +6771,8 @@
       position: relative;
       z-index: 2;
       margin-top: -100svh !important;
-      height: 220svh !important;
-      min-height: 220svh !important;
+      height: 300svh !important;
+      min-height: 300svh !important;
       overflow: clip !important;
     }
 
@@ -7143,8 +7143,8 @@
       #Print.section-mask-scroll {
         display: block !important;
         grid-template-rows: none !important;
-        height: 220svh !important;
-        min-height: 220svh !important;
+        height: 300svh !important;
+        min-height: 300svh !important;
         margin-top: -100svh !important;
       }
 
@@ -7199,13 +7199,15 @@
       #Choose.section-choose {
         display: block !important;
         grid-template-rows: none !important;
-        margin-top: 0 !important;
-        height: 100svh !important;
-        min-height: 540px !important;
+        margin-top: -100svh !important;
+        height: 215svh !important;
+        min-height: 215svh !important;
         overflow: clip !important;
       }
 
       #Choose .choose_pin {
+        position: sticky !important;
+        top: 0 !important;
         height: 100svh !important;
         min-height: 540px !important;
         padding: 0 !important;
@@ -7655,9 +7657,9 @@
       #Print.section-mask-scroll {
         display: block !important;
         position: relative !important;
-        z-index: 4 !important;
-        height: 215svh !important;
-        min-height: 215svh !important;
+        z-index: 2 !important;
+        height: 300svh !important;
+        min-height: 300svh !important;
         margin-top: -100svh !important;
         overflow: clip !important;
         opacity: 1 !important;
@@ -7713,15 +7715,15 @@
         display: block !important;
         position: relative !important;
         z-index: 6 !important;
-        height: auto !important;
-        min-height: 580px !important;
-        margin-top: 0 !important;
+        height: 215svh !important;
+        min-height: 215svh !important;
+        margin-top: -100svh !important;
       }
 
       #Choose .choose_pin {
-        position: relative !important;
-        top: auto !important;
-        height: 84svh !important;
+        position: sticky !important;
+        top: 0 !important;
+        height: 100svh !important;
         min-height: 540px !important;
         display: flex !important;
         flex-direction: column !important;
@@ -8057,7 +8059,7 @@
             if (!maskSection) return;
             const rect = maskSection.getBoundingClientRect();
             const scrollable = Math.max(1, maskSection.offsetHeight - window.innerHeight);
-            const activeSpan = Math.max(1, scrollable * 0.78);
+            const activeSpan = Math.max(1, scrollable * 0.45);
             const maxS = maxScroll();
 
             if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
