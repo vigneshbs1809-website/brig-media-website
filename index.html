@@ -7128,22 +7128,27 @@
       #Characteristics.section-feauture-scroll {
         display: flex !important;
         flex-direction: column !important;
-        justify-content: center !important;
+        justify-content: flex-start !important;
         grid-template-rows: none !important;
         height: 100svh !important;
         min-height: 100svh !important;
         max-height: 100svh !important;
         overflow: hidden !important;
-        padding: clamp(24px, 5vw, 48px) var(--page-gutter) !important;
+        padding: max(84px, calc(env(safe-area-inset-top) + 74px)) var(--page-gutter) 16px !important;
       }
 
       #Characteristics .services-depth-wrap {
         width: 100%;
-        gap: 18px;
+        height: 100%;
+        justify-content: space-between;
+        gap: 10px;
       }
 
       #Characteristics .depth-carousel {
         max-width: 100%;
+        height: clamp(300px, 54svh, 460px);
+        min-height: 290px;
+        flex: 1 1 auto;
         overflow: hidden;
       }
 
@@ -7253,7 +7258,7 @@
         transform: none !important;
         height: auto !important;
         min-height: auto !important;
-        padding: clamp(56px, 8vw, 88px) var(--page-gutter) !important;
+        padding: max(90px, calc(env(safe-area-inset-top) + 78px)) var(--page-gutter) clamp(56px, 8vw, 88px) !important;
         justify-content: flex-start !important;
         gap: 24px !important;
       }
@@ -7300,10 +7305,15 @@
       }
 
       #presets .faq-folder-wrap {
-        padding: 72px 0 24px !important;
+        padding: 28px 0 24px !important;
         max-width: 100%;
         width: 100%;
         overflow: visible !important;
+        transition: padding-top 320ms cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #presets .faq-folder-wrap.is-open {
+        padding: 108px 0 36px !important;
       }
 
       #presets .faq-folder-hint {
@@ -7688,17 +7698,24 @@
         width: 100% !important;
         height: 100svh !important;
         min-height: 540px !important;
-        padding: max(86px, calc(env(safe-area-inset-top) + 74px)) var(--page-gutter) 20px !important;
+        padding: max(96px, calc(env(safe-area-inset-top) + 84px)) var(--page-gutter) 20px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
         overflow: hidden !important;
       }
 
-      #Print .scroll-mask_title {
-        font-size: clamp(2.25rem, 10.5vw, 3.5rem) !important;
-        line-height: 1.06 !important;
+      #Characteristics .depth-carousel__card {
+        width: min(320px, 78vw);
+        height: min(380px, 48svh);
+      }
+
+      #Print .scroll-mask_title,
+      #Print .scrollMaskTitleLine {
+        font-size: clamp(2rem, 11vw, 3.25rem) !important;
+        line-height: 0.96 !important;
         letter-spacing: -0.04em !important;
+        white-space: nowrap !important;
         margin-bottom: 6px !important;
       }
 
@@ -7713,10 +7730,11 @@
 
       #Print .brig-haus-stack-wrap {
         width: 100% !important;
-        height: 390px !important;
-        min-height: 360px !important;
-        max-height: none !important;
-        margin-top: 24px !important;
+        flex: 1 1 auto !important;
+        min-height: 200px !important;
+        height: auto !important;
+        max-height: 48svh !important;
+        margin-top: 12px !important;
       }
 
       #Choose.section-choose {
@@ -7740,7 +7758,7 @@
       #Choose .work-header-bar {
         position: relative !important;
         z-index: 5 !important;
-        padding: 28px var(--page-gutter) 12px !important;
+        padding: max(84px, calc(env(safe-area-inset-top) + 74px)) var(--page-gutter) 12px !important;
         justify-content: center !important;
       }
 
@@ -7763,6 +7781,7 @@
 
       #photography.section-photography {
         margin-top: -32px !important;
+        padding-top: max(84px, calc(env(safe-area-inset-top) + 74px)) !important;
         opacity: 1 !important;
         pointer-events: auto !important;
       }
@@ -8306,8 +8325,14 @@
 
           const setOpen = (next) => {
             isOpen = Boolean(next);
-            if (isOpen) root.setAttribute("data-open", "");
-            else root.removeAttribute("data-open");
+            const wrapEl = root.closest(".faq-folder-wrap");
+            if (isOpen) {
+              root.setAttribute("data-open", "");
+              if (wrapEl) wrapEl.classList.add("is-open");
+            } else {
+              root.removeAttribute("data-open");
+              if (wrapEl) wrapEl.classList.remove("is-open");
+            }
             stage.setAttribute("aria-expanded", String(isOpen));
             itemEls.forEach((el, idx) => {
               const interactive = isOpen || state.items[idx].place === "out";
@@ -8358,19 +8383,19 @@
                 const cols = 3;
                 const col = rank % cols;
                 const row = Math.floor(rank / cols);
-                const maxSpan = vw * 0.88;
-                const gap = 10 * g.scale;
-                const fit = clamp((maxSpan - gap * (cols - 1)) / (cols * g.docW), 0.56, 0.78);
+                const maxSpan = vw * 0.90;
+                const gap = 8 * g.scale;
+                const fit = clamp((maxSpan - gap * (cols - 1)) / (cols * g.docW), 0.50, 0.72);
                 const cardW = g.docW * fit;
                 const cardH = g.docH * fit;
                 const stepX = cardW + gap;
-                const rowStepY = cardH * 0.82;
-                const baseTop = g.tabH - cardH * 0.92;
+                const rowStepY = cardH + 10 * g.scale;
+                const baseTop = g.tabH - cardH * 0.56;
                 return {
                   x: g.w / 2 + (col - 1) * stepX,
-                  y: baseTop + row * rowStepY + SPREAD_DROP[rank] * g.h * 0.25,
+                  y: baseTop + row * rowStepY + SPREAD_DROP[rank] * g.h * 0.14,
                   z: row * 4,
-                  r: SPREAD_TURN[rank] * 0.45,
+                  r: SPREAD_TURN[rank] * 0.35,
                   ry: 0,
                   s: fit
                 };
